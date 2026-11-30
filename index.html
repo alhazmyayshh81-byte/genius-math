@@ -77,10 +77,11 @@
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #1d4ed8 100%);
     }
 
-    .ltr-math {
+    .math-sym {
       direction: ltr;
       unicode-bidi: isolate;
       font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      font-weight: 700;
     }
 
     .hero {
@@ -631,7 +632,7 @@
       </button>
       <button type="button" class="grade-tab" data-grade="sec2" onclick="selectGrade('sec2')">
         <span class="g-title">الصف الثاني ثانوي (رياضيات ٢-١)</span>
-        <span class="g-sub">رموز إنجليزية • ٤ مسائل + مسألة لفظية • شبكة إحداثية من الدرس ٣</span>
+        <span class="g-sub">عربي ورموز وأرقام إنجليزية • ٤ مسائل + مسألة لفظية • شبكة <span class="math-sym">(x, y)</span> من الدرس ٣</span>
       </button>
     </nav>
 
@@ -661,8 +662,6 @@
         id: "elem4",
         name: "الصف الرابع الابتدائي",
         themeClass: "theme-elem",
-        dir: "rtl",
-        isEnglishMath: false,
         chipText: "طابع مرح • ٦ فصول • الفصل السادس ٥ دروس",
         chapters: [
           {
@@ -1230,8 +1229,6 @@
         id: "mid2",
         name: "الصف الثاني متوسط",
         themeClass: "",
-        dir: "rtl",
-        isEnglishMath: false,
         chipText: "٥ أبواب • الفصل الثاني: الأعداد الحقيقية • أرقام وحروف عربية",
         chapters: [
           {
@@ -1496,336 +1493,334 @@
         id: "sec2",
         name: "الصف الثاني ثانوي (رياضيات ٢-١)",
         themeClass: "theme-sec",
-        dir: "rtl",
-        isEnglishMath: true,
-        chipText: "رياضيات ٢-١ • رموز إنجليزية • ٤ مسائل + مسألة لفظية • شبكة (x, y) من الدرس ٣",
+        chipText: "رياضيات ٢-١ • عربي ورموز وأرقام إنجليزية • ٤ مسائل + مسألة لفظية • شبكة (x, y) من الدرس ٣",
         chapters: [
           {
             id: "s-ch1",
-            num: "Chapter 1",
-            title: "الدوال والمتباينات (Functions & Inequalities)",
+            num: "الفصل ١",
+            title: "الدوال والمتباينات",
             lessons: [
               {
                 id: "s-ch1-l1",
-                title: "Lesson 1: Relations and Functions",
+                title: "الدرس 1: العلاقات والدوال",
                 hasGrid: false,
-                summary: "Identify domain and range of a relation, determine whether a relation represents a function, and evaluate f(x).",
+                summary: "تحديد مجال العلاقة ومداها، ومعرفة ما إذا كانت العلاقة تمثل دالة، وإيجاد قيمة الدالة عند قيمة معطاة للمتغير.",
                 teacherQuery: "عبد الوهاب العوهلي العلاقات والدوال ثاني ثانوي رياضيات 2-1",
                 exercises: [
                   {
                     type: "numeric",
-                    label: "Exercise 1",
-                    prompt: "Given f(x) = 2x + 3, find f(4) (write number only):",
+                    label: "مسألة 1",
+                    prompt: "إذا كانت f(x) = 2x + 3 ، فأوجد قيمة f(4):",
                     answers: ["11"],
-                    hint: "Substitute x = 4 into 2x + 3.",
+                    hint: "عوّض عن x بالعدد 4 في المقدار 2x + 3.",
                     steps: ["f(4) = 2(4) + 3 = 8 + 3 = 11."],
-                    alt: { prompt: "Given f(x) = 3x - 2, find f(5):", answers: ["13"], solutionText: "13" }
+                    alt: { prompt: "إذا كانت f(x) = 3x - 2 ، فأوجد قيمة f(5):", answers: ["13"], solutionText: "13" }
                   },
                   {
                     type: "numeric",
-                    label: "Exercise 2",
-                    prompt: "Find the slope m of the line passing through A(1, 2) and B(3, 6):",
+                    label: "مسألة 2",
+                    prompt: "أوجد ميل المستقيم m المار بالنقطتين A(1, 2) و B(3, 6):",
                     answers: ["2"],
-                    hint: "Use m = (y2 - y1) / (x2 - x1).",
+                    hint: "استعمل قانون الميل m = (y2 - y1) / (x2 - x1).",
                     steps: ["m = (6 - 2) / (3 - 1) = 4 / 2 = 2."],
-                    alt: { prompt: "Find the slope m through (0, 1) and (4, 9):", answers: ["2"], solutionText: "2" }
+                    alt: { prompt: "أوجد ميل المستقيم m المار بالنقطتين (0, 1) و (4, 9):", answers: ["2"], solutionText: "2" }
                   },
                   {
                     type: "numeric",
-                    label: "Exercise 3",
-                    prompt: "For g(x) = x^2 - 1, find g(-3):",
+                    label: "مسألة 3",
+                    prompt: "للدالة g(x) = x^2 - 1 ، أوجد قيمة g(-3):",
                     answers: ["8"],
-                    hint: "Square -3 carefully: (-3)^2 = 9.",
+                    hint: "ربّع العدد -3 بعناية: (-3)^2 = 9.",
                     steps: ["g(-3) = (-3)^2 - 1 = 9 - 1 = 8."],
-                    alt: { prompt: "For g(x) = x^2 + 2, find g(-2):", answers: ["6"], solutionText: "6" }
+                    alt: { prompt: "للدالة g(x) = x^2 + 2 ، أوجد قيمة g(-2):", answers: ["6"], solutionText: "6" }
                   },
                   {
                     type: "numeric",
-                    label: "Exercise 4",
-                    prompt: "If a linear function passes through (0, -4) with slope m = 3, what is f(2)?",
+                    label: "مسألة 4",
+                    prompt: "إذا كانت دالة خطية تمر بالنقطة (0, -4) وميلها m = 3 ، فما قيمة f(2)؟",
                     answers: ["2"],
-                    hint: "Equation is y = 3x - 4; substitute x = 2.",
+                    hint: "المعادلة هي y = 3x - 4 ، عوّض عن x = 2.",
                     steps: ["y = 3(2) - 4 = 6 - 4 = 2."],
-                    alt: { prompt: "If y = 2x + 1, find y when x = 3:", answers: ["7"], solutionText: "7" }
+                    alt: { prompt: "إذا كانت y = 2x + 1 ، فأوجد قيمة y عندما x = 3:", answers: ["7"], solutionText: "7" }
                   },
                   {
                     type: "higher",
-                    label: "Higher-Order Word Problem",
-                    prompt: "A technician charges a fixed call fee of $20 plus $15 per hour (h). What is the total cost C(h) for h = 4 hours?",
+                    label: "تفكير عليا • مسألة لفظية",
+                    prompt: "يتقاضى فني صيانة رسوم كشف ثابتة مقدارها 20 ريالاً بالإضافة إلى 15 ريالاً لكل ساعة عمل h . ما التكلفة الكلية C(h) عندما h = 4 ساعات؟",
                     answers: ["80"],
-                    hint: "Use C(h) = 15h + 20 with h = 4.",
+                    hint: "استعمل الصيغة C(h) = 15h + 20 مع h = 4.",
                     steps: ["C(4) = 15(4) + 20 = 60 + 20 = 80."],
-                    alt: { prompt: "A service costs $10 plus $5 per item. Find cost for 6 items:", answers: ["40"], solutionText: "40" }
+                    alt: { prompt: "خدمة تكلفتها 10 ريالات مضافاً إليها 5 ريالات لكل قطعة. أوجد التكلفة لـ 6 قطع:", answers: ["40"], solutionText: "40" }
                   }
                 ]
               },
               {
                 id: "s-ch1-l2",
-                title: "Lesson 2: Attributes of Functions",
+                title: "الدرس 2: خصائص الدوال",
                 hasGrid: false,
-                summary: "Find x-intercepts, y-intercepts, symmetry, and end behavior of functions.",
+                summary: "إيجاد المقطعين x و y ، وتحديد التماثل والسلوك الطرفي للدوال وإحداثيات الرأس.",
                 teacherQuery: "عبد الوهاب العوهلي خصائص الدوال ثاني ثانوي رياضيات 2-1",
                 exercises: [
                   {
                     type: "numeric",
-                    label: "Exercise 1",
-                    prompt: "Find the y-intercept of y = 4x - 7:",
+                    label: "مسألة 1",
+                    prompt: "أوجد المقطع y للمستقيم y = 4x - 7 :",
                     answers: ["-7"],
-                    hint: "Set x = 0 in y = 4x - 7.",
+                    hint: "ضع x = 0 في المعادلة y = 4x - 7.",
                     steps: ["y = 4(0) - 7 = -7."],
-                    alt: { prompt: "Find the y-intercept of y = 2x + 5:", answers: ["5"], solutionText: "5" }
+                    alt: { prompt: "أوجد المقطع y للمستقيم y = 2x + 5 :", answers: ["5"], solutionText: "5" }
                   },
                   {
                     type: "numeric",
-                    label: "Exercise 2",
-                    prompt: "Find the x-intercept of y = 3x - 9:",
+                    label: "مسألة 2",
+                    prompt: "أوجد المقطع x للمستقيم y = 3x - 9 :",
                     answers: ["3"],
-                    hint: "Set y = 0: 3x - 9 = 0.",
-                    steps: ["3x = 9 => x = 3."],
-                    alt: { prompt: "Find the x-intercept of y = 2x - 8:", answers: ["4"], solutionText: "4" }
+                    hint: "ضع y = 0 : 3x - 9 = 0.",
+                    steps: ["3x = 9 إذن x = 3."],
+                    alt: { prompt: "أوجد المقطع x للمستقيم y = 2x - 8 :", answers: ["4"], solutionText: "4" }
                   },
                   {
                     type: "numeric",
-                    label: "Exercise 3",
-                    prompt: "Find the slope m of the line passing through (-2, 5) and (2, -3):",
+                    label: "مسألة 3",
+                    prompt: "أوجد ميل المستقيم m المار بالنقطتين (-2, 5) و (2, -3):",
                     answers: ["-2"],
                     hint: "m = (-3 - 5) / (2 - (-2)) = -8 / 4.",
                     steps: ["m = -8 / 4 = -2."],
-                    alt: { prompt: "Find slope through (1, 4) and (3, 0):", answers: ["-2"], solutionText: "-2" }
+                    alt: { prompt: "أوجد الميل المار بالنقطتين (1, 4) و (3, 0):", answers: ["-2"], solutionText: "-2" }
                   },
                   {
                     type: "numeric",
-                    label: "Exercise 4",
-                    prompt: "For f(x) = -x^2 + 6, find the x-coordinate of the vertex (h):",
+                    label: "مسألة 4",
+                    prompt: "للدالة f(x) = -x^2 + 6 ، أوجد الإحداثي x للرأس h :",
                     answers: ["0"],
-                    hint: "In vertex/standard form a(x - h)^2 + k, h = 0.",
-                    steps: ["f(x) = -1(x - 0)^2 + 6 => h = 0."],
-                    alt: { prompt: "For f(x) = x^2 + 4, find the y-value of the vertex (k):", answers: ["4"], solutionText: "4" }
+                    hint: "في الصيغة القياسية/الرأسية a(x - h)^2 + k نجد أن h = 0.",
+                    steps: ["f(x) = -1(x - 0)^2 + 6 إذن h = 0."],
+                    alt: { prompt: "للدالة f(x) = x^2 + 4 ، أوجد الإحداثي y للرأس k :", answers: ["4"], solutionText: "4" }
                   },
                   {
                     type: "higher",
-                    label: "Higher-Order Word Problem",
-                    prompt: "A water tank starts with 120 liters and drains at a constant rate of 15 liters per minute. After how many minutes t is the tank empty?",
+                    label: "تفكير عليا • مسألة لفظية",
+                    prompt: "خزان ماء يحتوي على 120 لتراً ويفرغ بمعدل ثابت قدره 15 لتراً في الدقيقة. بعد كم دقيقة t يصبح الخزان فارغاً تماماً؟",
                     answers: ["8"],
-                    hint: "Solve 120 - 15t = 0.",
-                    steps: ["15t = 120 => t = 8 minutes."],
-                    alt: { prompt: "A 90-km trip decreases remaining distance by 30 km/h. Hours to reach 0?", answers: ["3"], solutionText: "3" }
+                    hint: "حل المعادلة 120 - 15t = 0.",
+                    steps: ["15t = 120 إذن t = 8 دقائق."],
+                    alt: { prompt: "رحلة طولها 90 كم تتناقص المسافة المتبقية بمعدل 30 كم/ساعة. كم ساعة للوصول إلى 0؟", answers: ["3"], solutionText: "3" }
                   }
                 ]
               },
               {
                 id: "s-ch1-l3",
-                title: "Lesson 3: Piecewise and Step Functions",
+                title: "الدرس 3: الدوال المعرفة بأكثر من قاعدة",
                 hasGrid: true,
-                summary: "Evaluate piecewise functions and plot ordered pairs (x, y) on the interactive coordinate grid.",
+                summary: "إيجاد قيم الدوال المعرفة بأكثر من قاعدة ودالة أكبر عدد صحيح وتمثيل الأزواج المرتبة (x, y) على الشبكة الإحداثية.",
                 teacherQuery: "عبد الوهاب العوهلي الدوال المعرفة بأكثر من قاعدة ثاني ثانوي رياضيات 2-1",
                 exercises: [
                   {
                     type: "numeric",
-                    label: "Exercise 1",
-                    prompt: "If f(x) = x + 4 for x >= 0, find f(2):",
+                    label: "مسألة 1",
+                    prompt: "إذا كانت f(x) = x + 4 عندما x >= 0 ، فأوجد قيمة f(2):",
                     answers: ["6"],
-                    hint: "Since 2 >= 0, use x + 4.",
+                    hint: "بما أن 2 >= 0 نعوّض في القاعدة x + 4.",
                     steps: ["f(2) = 2 + 4 = 6."],
-                    alt: { prompt: "If f(x) = x + 4 for x >= 0, find f(0):", answers: ["4"], solutionText: "4" }
+                    alt: { prompt: "إذا كانت f(x) = x + 4 عندما x >= 0 ، فأوجد قيمة f(0):", answers: ["4"], solutionText: "4" }
                   },
                   {
                     type: "numeric",
-                    label: "Exercise 2",
-                    prompt: "Find the slope m between points (1, 3) and (4, 9):",
+                    label: "مسألة 2",
+                    prompt: "أوجد الميل m بين النقطتين (1, 3) و (4, 9):",
                     answers: ["2"],
                     hint: "m = (9 - 3) / (4 - 1).",
                     steps: ["m = 6 / 3 = 2."],
-                    alt: { prompt: "Find slope between (2, 4) and (5, 10):", answers: ["2"], solutionText: "2" }
+                    alt: { prompt: "أوجد الميل بين النقطتين (2, 4) و (5, 10):", answers: ["2"], solutionText: "2" }
                   },
                   {
                     type: "numeric",
-                    label: "Exercise 3",
-                    prompt: "For greatest integer function [[3.7]], what is its value?",
+                    label: "مسألة 3",
+                    prompt: "ما قيمة دالة أكبر عدد صحيح [[3.7]] ؟",
                     answers: ["3"],
-                    hint: "Greatest integer less than or equal to 3.7 is 3.",
+                    hint: "أكبر عدد صحيح أقل من أو يساوي 3.7 هو 3.",
                     steps: ["[[3.7]] = 3."],
-                    alt: { prompt: "Find [[4.9]]:", answers: ["4"], solutionText: "4" }
+                    alt: { prompt: "أوجد قيمة [[4.9]] :", answers: ["4"], solutionText: "4" }
                   },
                   {
                     type: "numeric",
-                    label: "Exercise 4",
-                    prompt: "For y = 2x - 1, find y when x = 3 (then plot (3, 5) on the grid below):",
+                    label: "مسألة 4",
+                    prompt: "للمعادلة y = 2x - 1 ، أوجد قيمة y عندما x = 3 (ثم عيّن النقطة (3, 5) على الشبكة أدناه):",
                     answers: ["5"],
                     hint: "y = 2(3) - 1.",
                     steps: ["y = 6 - 1 = 5."],
-                    alt: { prompt: "For y = 2x - 1, find y when x = 2:", answers: ["3"], solutionText: "3" }
+                    alt: { prompt: "للمعادلة y = 2x - 1 ، أوجد قيمة y عندما x = 2:", answers: ["3"], solutionText: "3" }
                   },
                   {
                     type: "higher",
-                    label: "Higher-Order Word Problem",
-                    prompt: "Parking costs $4 for the first hour and $2 for each additional hour. What is the total cost for 4 hours?",
+                    label: "تفكير عليا • مسألة لفظية",
+                    prompt: "رسوم مواقف السيارات 4 ريالات للساعة الأولى وريالان لكل ساعة إضافية. ما المبلغ الكلي لـ 4 ساعات؟",
                     answers: ["10"],
-                    hint: "4 + 2 * (4 - 1).",
-                    steps: ["3 additional hours * $2 = $6; total = $4 + $6 = $10."],
-                    alt: { prompt: "Parking costs $4 for hour 1 and $2/hr after. Total for 3 hours?", answers: ["8"], solutionText: "8" }
+                    hint: "احسب 4 + 2 * (4 - 1).",
+                    steps: ["3 ساعات إضافية × 2 = 6 ريالات؛ المجموع = 4 + 6 = 10 ريالات."],
+                    alt: { prompt: "المواقف 4 ريالات للساعة الأولى وريالان لكل ساعة إضافية. المجموع لـ 3 ساعات؟", answers: ["8"], solutionText: "8" }
                   }
                 ]
               },
               {
                 id: "s-ch1-l4",
-                title: "Lesson 4: Parent Functions and Transformations",
+                title: "الدرس 4: الدوال الرئيسية والتحويلات الهندسية",
                 hasGrid: true,
-                summary: "Identify parent functions, vertex/shift parameters, and plot transformed points on the (x, y) grid.",
+                summary: "التعرف على الدوال الرئيسية ومعاملات الإزاحة (h, k) وتمثيل النقاط المحوّلة على شبكة (x, y).",
                 teacherQuery: "عبد الوهاب العوهلي الدوال الرئيسية والتحويلات الهندسية ثاني ثانوي رياضيات 2-1",
                 exercises: [
                   {
                     type: "numeric",
-                    label: "Exercise 1",
-                    prompt: "For g(x) = (x - 2)^2 + 3, find the x-coordinate of the vertex (h):",
+                    label: "مسألة 1",
+                    prompt: "للدالة g(x) = (x - 2)^2 + 3 ، أوجد الإحداثي x للرأس h :",
                     answers: ["2"],
-                    hint: "In (x - h)^2 + k, h = 2.",
-                    steps: ["Vertex is (2, 3), so h = 2."],
-                    alt: { prompt: "For g(x) = (x - 4)^2 + 1, find h:", answers: ["4"], solutionText: "4" }
+                    hint: "في الصيغة (x - h)^2 + k نجد أن h = 2.",
+                    steps: ["الرأس هو (2, 3) ، إذن h = 2."],
+                    alt: { prompt: "للدالة g(x) = (x - 4)^2 + 1 ، أوجد قيمة h :", answers: ["4"], solutionText: "4" }
                   },
                   {
                     type: "numeric",
-                    label: "Exercise 2",
-                    prompt: "For g(x) = (x - 2)^2 + 3, find the y-coordinate of the vertex (k):",
+                    label: "مسألة 2",
+                    prompt: "للدالة g(x) = (x - 2)^2 + 3 ، أوجد الإحداثي y للرأس k :",
                     answers: ["3"],
-                    hint: "k is the vertical shift (+3).",
-                    steps: ["Vertex is (2, 3), so k = 3."],
-                    alt: { prompt: "For g(x) = (x - 2)^2 + 5, find k:", answers: ["5"], solutionText: "5" }
+                    hint: "القيمة k تمثل الإزاحة الرأسية (+3).",
+                    steps: ["الرأس هو (2, 3) ، إذن k = 3."],
+                    alt: { prompt: "للدالة g(x) = (x - 2)^2 + 5 ، أوجد قيمة k :", answers: ["5"], solutionText: "5" }
                   },
                   {
                     type: "numeric",
-                    label: "Exercise 3",
-                    prompt: "Find the slope m of y = -3x + 2:",
+                    label: "مسألة 3",
+                    prompt: "أوجد ميل المستقيم m للمعادلة y = -3x + 2 :",
                     answers: ["-3"],
-                    hint: "Coefficient of x in slope-intercept form y = mx + b.",
+                    hint: "معامل x في صيغة الميل والمقطع y = mx + b.",
                     steps: ["m = -3."],
-                    alt: { prompt: "Find slope of y = 5x - 1:", answers: ["5"], solutionText: "5" }
+                    alt: { prompt: "أوجد ميل المستقيم y = 5x - 1 :", answers: ["5"], solutionText: "5" }
                   },
                   {
                     type: "numeric",
-                    label: "Exercise 4",
-                    prompt: "If f(x) = |x|, what is f(-5)?",
+                    label: "مسألة 4",
+                    prompt: "إذا كانت f(x) = |x| ، فما قيمة f(-5) ؟",
                     answers: ["5"],
-                    hint: "Absolute value of -5 is 5.",
+                    hint: "القيمة المطلقة للعدد -5 هي 5.",
                     steps: ["|-5| = 5."],
-                    alt: { prompt: "What is |-7|?", answers: ["7"], solutionText: "7" }
+                    alt: { prompt: "ما قيمة |-7| ؟", answers: ["7"], solutionText: "7" }
                   },
                   {
                     type: "higher",
-                    label: "Higher-Order Word Problem",
-                    prompt: "A quadratic path has vertex at (1, 4) and passes through (2, 5). What is y when x = 3 (using y = (x - 1)^2 + 4)?",
+                    label: "تفكير عليا • مسألة لفظية",
+                    prompt: "مسار تربيعي رأسه (1, 4) ويمر بالنقطة (2, 5). ما قيمة y عندما x = 3 باستعمال المعادلة y = (x - 1)^2 + 4 ؟",
                     answers: ["8"],
-                    hint: "Substitute x = 3 into (3 - 1)^2 + 4.",
+                    hint: "عوّض عن x = 3 في المقدار (3 - 1)^2 + 4.",
                     steps: ["y = (2)^2 + 4 = 4 + 4 = 8."],
-                    alt: { prompt: "Using y = (x - 1)^2 + 4, find y when x = 2:", answers: ["5"], solutionText: "5" }
+                    alt: { prompt: "باستعمال y = (x - 1)^2 + 4 ، أوجد قيمة y عندما x = 2:", answers: ["5"], solutionText: "5" }
                   }
                 ]
               },
               {
                 id: "s-ch1-l5",
-                title: "Lesson 5: Graphing Linear Inequalities",
+                title: "الدرس 5: تمثيل المتباينات الخطية بيانياً",
                 hasGrid: true,
-                summary: "Graph linear inequalities on the (x, y) coordinate grid and test points.",
+                summary: "تمثيل المتباينات الخطية على شبكة الإحداثيات (x, y) واختبار النقاط على المستقيم الحدودي.",
                 teacherQuery: "عبد الوهاب العوهلي تمثيل المتباينات الخطية بيانيا ثاني ثانوي رياضيات 2-1",
                 exercises: [
                   {
                     type: "numeric",
-                    label: "Exercise 1",
-                    prompt: "For boundary line y = 2x + 1, find y when x = 2:",
+                    label: "مسألة 1",
+                    prompt: "للمستقيم الحدودي y = 2x + 1 ، أوجد قيمة y عندما x = 2:",
                     answers: ["5"],
-                    hint: "Substitute x = 2 into 2x + 1.",
+                    hint: "عوّض عن x = 2 في 2x + 1.",
                     steps: ["y = 2(2) + 1 = 5."],
-                    alt: { prompt: "For y = 2x + 1, find y when x = 1:", answers: ["3"], solutionText: "3" }
+                    alt: { prompt: "للمعادلة y = 2x + 1 ، أوجد قيمة y عندما x = 1:", answers: ["3"], solutionText: "3" }
                   },
                   {
                     type: "numeric",
-                    label: "Exercise 2",
-                    prompt: "Find the slope m of the boundary line 3x + y = 6:",
+                    label: "مسألة 2",
+                    prompt: "أوجد ميل المستقيم الحدودي m للمعادلة 3x + y = 6 :",
                     answers: ["-3"],
-                    hint: "Rewrite as y = -3x + 6.",
-                    steps: ["y = -3x + 6 => slope m = -3."],
-                    alt: { prompt: "Find slope of 2x + y = 4:", answers: ["-2"], solutionText: "-2" }
+                    hint: "اكتب المعادلة على الصورة y = -3x + 6.",
+                    steps: ["y = -3x + 6 إذن الميل m = -3."],
+                    alt: { prompt: "أوجد ميل المستقيم 2x + y = 4 :", answers: ["-2"], solutionText: "-2" }
                   },
                   {
                     type: "numeric",
-                    label: "Exercise 3",
-                    prompt: "Evaluate 2x + y at point (2, 3):",
+                    label: "مسألة 3",
+                    prompt: "احسب قيمة المقدار 2x + y عند النقطة (2, 3):",
                     answers: ["7"],
                     hint: "2(2) + 3 = 4 + 3.",
                     steps: ["2(2) + 3 = 7."],
-                    alt: { prompt: "Evaluate x + 2y at (1, 3):", answers: ["7"], solutionText: "7" }
+                    alt: { prompt: "احسب قيمة x + 2y عند النقطة (1, 3):", answers: ["7"], solutionText: "7" }
                   },
                   {
                     type: "numeric",
-                    label: "Exercise 4",
-                    prompt: "For line y = x - 2, find y when x = 4:",
+                    label: "مسألة 4",
+                    prompt: "للمستقيم y = x - 2 ، أوجد قيمة y عندما x = 4:",
                     answers: ["2"],
                     hint: "4 - 2 = 2.",
                     steps: ["y = 4 - 2 = 2."],
-                    alt: { prompt: "For y = x - 2, find y when x = 5:", answers: ["3"], solutionText: "3" }
+                    alt: { prompt: "للمستقيم y = x - 2 ، أوجد قيمة y عندما x = 5:", answers: ["3"], solutionText: "3" }
                   },
                   {
                     type: "higher",
-                    label: "Higher-Order Word Problem",
-                    prompt: "Each notebook x costs $3 and each pen y costs $2. If a student buys 2 notebooks and 3 pens, what is the total spent?",
+                    label: "تفكير عليا • مسألة لفظية",
+                    prompt: "سعر الدفتر x يساوي 3 ريالات وسعر القلم y يساوي ريالين. إذا اشترت طالبة دفترين x = 2 و 3 أقلام y = 3 ، فما المبلغ الكلي؟",
                     answers: ["12"],
-                    hint: "Compute 3(2) + 2(3).",
+                    hint: "احسب 3(2) + 2(3).",
                     steps: ["3(2) + 2(3) = 6 + 6 = 12."],
-                    alt: { prompt: "3(1) + 2(4) =", answers: ["11"], solutionText: "11" }
+                    alt: { prompt: "احسب 3(1) + 2(4) :", answers: ["11"], solutionText: "11" }
                   }
                 ]
               },
               {
                 id: "s-ch1-l6",
-                title: "Lesson 6: Systems of Inequalities",
+                title: "الدرس 6: أنظمة المتباينات الخطية بيانياً",
                 hasGrid: true,
-                summary: "Analyze systems of linear inequalities and plot boundary points on the (x, y) grid.",
+                summary: "تحليل أنظمة المتباينات الخطية وتحديد نقاط التقاطع والحدود على شبكة (x, y).",
                 teacherQuery: "عبد الوهاب العوهلي أنظمة المتباينات الخطية بيانيا ثاني ثانوي رياضيات 2-1",
                 exercises: [
                   {
                     type: "numeric",
-                    label: "Exercise 1",
-                    prompt: "Find the intersection point x-value of y = x + 1 and y = 5:",
+                    label: "مسألة 1",
+                    prompt: "أوجد الإحداثي x لنقطة تقاطع المستقيمين y = x + 1 و y = 5 :",
                     answers: ["4"],
-                    hint: "Set x + 1 = 5.",
-                    steps: ["x + 1 = 5 => x = 4."],
-                    alt: { prompt: "Solve x + 2 = 6:", answers: ["4"], solutionText: "4" }
+                    hint: "ساوِ x + 1 = 5.",
+                    steps: ["x + 1 = 5 إذن x = 4."],
+                    alt: { prompt: "حل المعادلة x + 2 = 6 :", answers: ["4"], solutionText: "4" }
                   },
                   {
                     type: "numeric",
-                    label: "Exercise 2",
-                    prompt: "Find the slope m of y = (1/2)x + 3 (write as 0.5):",
+                    label: "مسألة 2",
+                    prompt: "أوجد ميل المستقيم m للمعادلة y = (1/2)x + 3 (اكتبها بصورة عشرية مثل 0.5):",
                     answers: ["0.5"],
-                    hint: "1/2 as a decimal is 0.5.",
+                    hint: "1/2 بالصورة العشرية يساوي 0.5.",
                     steps: ["m = 1/2 = 0.5."],
-                    alt: { prompt: "Find slope of y = (1/4)x + 1 as decimal:", answers: ["0.25"], solutionText: "0.25" }
+                    alt: { prompt: "أوجد ميل المستقيم y = (1/4)x + 1 بالصورة العشرية:", answers: ["0.25"], solutionText: "0.25" }
                   },
                   {
                     type: "numeric",
-                    label: "Exercise 3",
-                    prompt: "Evaluate x + y at (3, 4):",
+                    label: "مسألة 3",
+                    prompt: "احسب قيمة x + y عند النقطة (3, 4):",
                     answers: ["7"],
                     hint: "3 + 4 = 7.",
                     steps: ["3 + 4 = 7."],
-                    alt: { prompt: "Evaluate x + y at (5, 2):", answers: ["7"], solutionText: "7" }
+                    alt: { prompt: "احسب قيمة x + y عند النقطة (5, 2):", answers: ["7"], solutionText: "7" }
                   },
                   {
                     type: "numeric",
-                    label: "Exercise 4",
-                    prompt: "For y = -2x + 10, find y when x = 3:",
+                    label: "مسألة 4",
+                    prompt: "للمعادلة y = -2x + 10 ، أوجد قيمة y عندما x = 3:",
                     answers: ["4"],
                     hint: "-2(3) + 10 = -6 + 10.",
                     steps: ["y = -6 + 10 = 4."],
-                    alt: { prompt: "For y = -2x + 10, find y when x = 2:", answers: ["6"], solutionText: "6" }
+                    alt: { prompt: "للمعادلة y = -2x + 10 ، أوجد قيمة y عندما x = 2:", answers: ["6"], solutionText: "6" }
                   },
                   {
                     type: "higher",
-                    label: "Higher-Order Word Problem",
-                    prompt: "A study plan requires at least x = 3 hours of algebra and y = 4 hours of geometry. What is x + y?",
+                    label: "تفكير عليا • مسألة لفظية",
+                    prompt: "خطة مذاكرة تتطلب x = 3 ساعات للجبر و y = 4 ساعات للهندسة. ما مجموع الساعات x + y ؟",
                     answers: ["7"],
-                    hint: "Add 3 + 4.",
-                    steps: ["3 + 4 = 7 hours."],
-                    alt: { prompt: "If x = 5 and y = 2, find x + y:", answers: ["7"], solutionText: "7" }
+                    hint: "اجمع 3 + 4.",
+                    steps: ["3 + 4 = 7 ساعات."],
+                    alt: { prompt: "إذا كانت x = 5 و y = 2 ، فأوجد x + y :", answers: ["7"], solutionText: "7" }
                   }
                 ]
               }
@@ -1905,7 +1900,7 @@
       const chapter = grade.chapters[currentChapterIndex];
       const lesson = chapter.lessons[currentLessonIndex];
       const workspace = document.getElementById("lesson-workspace");
-      const isEng = grade.isEnglishMath;
+      const isSec2 = currentGradeKey === "sec2";
       const ytUrl = ytSearchUrl(lesson.teacherQuery);
 
       const exercisesHtml = lesson.exercises.map((ex, idx) => {
@@ -1915,26 +1910,26 @@
             <div class="ex-top">
               <span class="ex-badge">${ex.label}</span>
             </div>
-            <div class="ex-prompt ${isEng ? "ltr-math" : ""}">${ex.prompt}</div>
+            <div class="ex-prompt">${ex.prompt}</div>
             <div class="answer-row">
               <input
                 type="text"
                 id="ans-input-${idx}"
-                class="ans-input ${isEng ? "ltr-math" : ""}"
-                placeholder="${isEng ? "Enter answer..." : "اكتب الإجابة هنا..."}"
+                class="ans-input ${isSec2 ? "math-sym" : ""}"
+                placeholder="اكتب الإجابة هنا..."
                 onkeydown="if(event.key==='Enter'){checkExercise(${idx});}"
               />
               <button type="button" class="btn btn-primary" onclick="checkExercise(${idx})">
-                ${isEng ? "Check" : "تحقق"}
+                تحقق
               </button>
               <button type="button" class="btn btn-soft" onclick="toggleSteps(${idx})">
-                ${isEng ? "Steps" : "خطوات الحل"}
+                خطوات الحل
               </button>
             </div>
             <div id="feedback-${idx}"></div>
             <div id="steps-${idx}" class="steps-box" style="display:none;">
-              <strong>${isEng ? "Hint: " : "تلميح: "}</strong><span class="${isEng ? "ltr-math" : ""}">${ex.hint}</span>
-              <ul class="${isEng ? "ltr-math" : ""}" style="margin:6px 0 0; padding-right:18px;">
+              <strong>تلميح: </strong><span>${ex.hint}</span>
+              <ul style="margin:6px 0 0; padding-right:18px;">
                 ${ex.steps.map(s => `<li>${s}</li>`).join("")}
               </ul>
             </div>
@@ -1942,20 +1937,20 @@
         `;
       }).join("");
 
-      const gridHtml = (currentGradeKey === "sec2" && lesson.hasGrid) ? `
+      const gridHtml = (isSec2 && lesson.hasGrid) ? `
         <div class="grid-panel">
           <div class="section-head">
-            <h4 class="ltr-math" style="margin:0;">Interactive Coordinate Grid (x, y)</h4>
-            <span class="chip ltr-math">Click on grid to plot points & connect</span>
+            <h4 style="margin:0;">شبكة الرسم الإحداثية التفاعلية <span class="math-sym">(x, y)</span></h4>
+            <span class="chip">انقر على الشبكة لتعيين النقاط وتوصيلها</span>
           </div>
           <div class="grid-controls">
-            <button type="button" class="btn btn-soft ltr-math" onclick="undoGridPoint('${lesson.id}')">Undo Point</button>
-            <button type="button" class="btn btn-soft ltr-math" onclick="clearGridPoints('${lesson.id}')">Clear Grid</button>
+            <button type="button" class="btn btn-soft" onclick="undoGridPoint('${lesson.id}')">تراجع عن نقطة</button>
+            <button type="button" class="btn btn-soft" onclick="clearGridPoints('${lesson.id}')">مسح الشبكة</button>
           </div>
           <div class="grid-canvas-wrap">
             <canvas id="coord-canvas-${lesson.id}" class="coord-grid" width="340" height="340"></canvas>
             <div class="points-list">
-              <strong class="ltr-math">Plotted Points (x, y):</strong>
+              <strong>النقاط المحددة <span class="math-sym">(x, y)</span>:</strong>
               <ul id="points-list-${lesson.id}"></ul>
             </div>
           </div>
@@ -1965,19 +1960,19 @@
       workspace.innerHTML = `
         <div class="lesson-box">
           <div class="lesson-title-row">
-            <h3 class="${isEng ? "ltr-math" : ""}">${lesson.title}</h3>
+            <h3>${lesson.title}</h3>
             <span class="chip">${chapter.num} • ${chapter.title}</span>
           </div>
 
           <div class="summary-card">
             <h4>ملخص الدرس</h4>
-            <p class="${isEng ? "ltr-math" : ""}" style="margin:0;">${lesson.summary}</p>
+            <p style="margin:0;">${lesson.summary}</p>
           </div>
 
           <div class="yt-direct-card">
             <div class="yt-meta">
               <h4>شرح الدرس على يوتيوب</h4>
-              <p class="${isEng ? "ltr-math" : ""}">${lesson.teacherQuery}</p>
+              <p>${lesson.teacherQuery}</p>
             </div>
             <a
               href="${ytUrl}"
@@ -1996,7 +1991,7 @@
         </div>
       `;
 
-      if (currentGradeKey === "sec2" && lesson.hasGrid) {
+      if (isSec2 && lesson.hasGrid) {
         initCoordGrid(lesson.id);
       }
     }
@@ -2008,39 +2003,39 @@
       const ex = lesson.exercises[idx];
       const inputEl = document.getElementById("ans-input-" + idx);
       const fbEl = document.getElementById("feedback-" + idx);
-      const isEng = grade.isEnglishMath;
+      const isSec2 = currentGradeKey === "sec2";
 
       const userVal = normalizeAnswer(inputEl.value);
       const accepted = ex.answers.map(a => normalizeAnswer(a));
 
       if (!userVal) {
-        fbEl.innerHTML = `<div class="feedback diag">${isEng ? "Please enter an answer first." : "الرجاء كتابة إجابة أولاً."}</div>`;
+        fbEl.innerHTML = `<div class="feedback diag">الرجاء كتابة إجابة أولاً.</div>`;
         return;
       }
 
       if (accepted.includes(userVal)) {
         fbEl.innerHTML = `
           <div class="feedback ok">
-            <strong>${isEng ? "Correct! Great job." : "إجابة صحيحة! أحسنتِ."}</strong>
+            <strong>إجابة صحيحة! أحسنتِ.</strong>
           </div>
         `;
       } else {
         const altId = `alt-box-${idx}`;
         fbEl.innerHTML = `
           <div class="feedback diag">
-            <strong>${isEng ? "Diagnostic Feedback: " : "تغذية راجعة تشخيصية: "}</strong>
-            <span class="${isEng ? "ltr-math" : ""}">${ex.hint}</span>
+            <strong>تغذية راجعة تشخيصية: </strong>
+            <span>${ex.hint}</span>
             <div style="margin-top:8px;">
               <button type="button" class="btn btn-soft" onclick="showAltQuestion(${idx})">
-                ${isEng ? "Try Alternative Question" : "جرّب سؤالاً بديلاً"}
+                جرّب سؤالاً بديلاً
               </button>
             </div>
             <div id="${altId}" style="display:none;" class="alt-box">
-              <div class="${isEng ? "ltr-math" : ""}" style="font-weight:700; margin-bottom:6px;">${ex.alt.prompt}</div>
+              <div style="font-weight:700; margin-bottom:6px;">${ex.alt.prompt}</div>
               <div class="answer-row">
-                <input type="text" id="alt-input-${idx}" class="ans-input ${isEng ? "ltr-math" : ""}" placeholder="${isEng ? "Alternative answer..." : "إجابة السؤال البديل..."}" />
+                <input type="text" id="alt-input-${idx}" class="ans-input ${isSec2 ? "math-sym" : ""}" placeholder="إجابة السؤال البديل..." />
                 <button type="button" class="btn btn-primary" onclick="checkAltQuestion(${idx})">
-                  ${isEng ? "Check Alt" : "تحقق من البديل"}
+                  تحقق من البديل
                 </button>
               </div>
               <div id="alt-feedback-${idx}" style="margin-top:8px;"></div>
@@ -2062,12 +2057,11 @@
       const alt = lesson.exercises[idx].alt;
       const val = normalizeAnswer(document.getElementById("alt-input-" + idx).value);
       const fb = document.getElementById("alt-feedback-" + idx);
-      const isEng = grade.isEnglishMath;
 
       if (alt.answers.map(a => normalizeAnswer(a)).includes(val)) {
-        fb.innerHTML = `<span style="color:#065f46; font-weight:700;">${isEng ? "Well done! " : "ممتاز! إجابة صحيحة. "}</span><span class="${isEng ? "ltr-math" : ""}">${alt.solutionText}</span>`;
+        fb.innerHTML = `<span style="color:#065f46; font-weight:700;">ممتاز! إجابة صحيحة. </span><span>${alt.solutionText}</span>`;
       } else {
-        fb.innerHTML = `<span style="color:#92400e; font-weight:700;">${isEng ? "Solution: " : "الحل: "}</span><span class="${isEng ? "ltr-math" : ""}">${alt.solutionText}</span>`;
+        fb.innerHTML = `<span style="color:#92400e; font-weight:700;">الحل: </span><span>${alt.solutionText}</span>`;
       }
     }
 
@@ -2189,7 +2183,7 @@
       if (listEl) {
         listEl.innerHTML = pts.length
           ? pts.map((pt, i) => `<li>P${i + 1}: (${pt.x}, ${pt.y})</li>`).join("")
-          : `<li style="color:#64748b;">No points plotted yet</li>`;
+          : `<li style="color:#64748b;">لم يتم تحديد نقاط بعد</li>`;
       }
     }
 

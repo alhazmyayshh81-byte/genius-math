@@ -3,29 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة عباقرة الرياضيات - أ. عائشة جعبور</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <title>منصة عباقرة الرياضيات</title>
   <style>
     :root {
-      --bg: #f6f8fc;
+      --bg: #f4f7fb;
       --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
       --primary: #1d4ed8;
       --primary-dark: #1e3a8a;
-      --primary-soft: #eff6ff;
       --accent: #0ea5e9;
+      --text: #0f172a;
+      --muted: #475569;
       --border: #e2e8f0;
-      --ok-bg: #ecfdf5;
-      --ok-bd: #10b981;
-      --ok-ink: #065f46;
-      --warn-bg: #fffbeb;
-      --warn-bd: #f59e0b;
-      --warn-ink: #92400e;
-      --radius: 18px;
-      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
     }
 
     * {
@@ -34,2160 +22,273 @@
 
     body {
       margin: 0;
-      font-family: 'Cairo', sans-serif;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--bg);
-      color: var(--ink);
+      color: var(--text);
       line-height: 1.7;
-      -webkit-tap-highlight-color: rgba(29, 78, 216, 0.14);
     }
 
-    body.theme-elem {
-      --bg: #fff9ec;
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(251, 191, 36, 0.22) 0, transparent 26%),
-        radial-gradient(circle at 88% 14%, rgba(56, 189, 248, 0.2) 0, transparent 26%),
-        radial-gradient(circle at 80% 85%, rgba(244, 114, 182, 0.16) 0, transparent 28%);
-    }
-
-    .theme-elem .hero {
-      background: linear-gradient(135deg, #f97316 0%, #f59e0b 52%, #0ea5e9 100%);
-      border-bottom: 4px dashed rgba(255, 255, 255, 0.55);
-    }
-
-    .theme-elem .card,
-    .theme-elem .lesson-box,
-    .theme-elem .exercise-card {
-      border-width: 2px;
-      border-radius: 22px;
-    }
-
-    .theme-elem .btn-primary {
-      background: linear-gradient(135deg, #ea580c, #f59e0b);
-    }
-
-    .theme-elem .btn-primary:hover {
-      background: linear-gradient(135deg, #c2410c, #d97706);
-    }
-
-    body.theme-sec {
-      --bg: #f1f5f9;
-    }
-
-    .theme-sec .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #1d4ed8 100%);
-    }
-
-    .math-sym {
-      direction: ltr;
-      unicode-bidi: isolate;
-      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
-      font-weight: 700;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 58%, var(--accent) 100%);
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 28px 20px 36px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.8rem;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 1rem;
     }
 
     .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 16px 48px;
+      max-width: 1050px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
     }
 
-    .hero-inner {
-      max-width: 1120px;
-      margin: 0 auto;
+    .tabs {
       display: flex;
+      gap: 10px;
       flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(6px);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .hero h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
-      font-weight: 800;
-    }
-
-    .hero p {
-      margin: 0;
-      opacity: 0.94;
-      font-size: 1rem;
-    }
-
-    .author-box {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 16px;
-      padding: 12px 18px;
-      text-align: center;
-    }
-
-    .author-box .label {
-      font-size: 0.82rem;
-      opacity: 0.9;
-    }
-
-    .author-box .name {
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
-
-    .grade-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: -22px;
-      margin-bottom: 22px;
-    }
-
-    .grade-tab {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
-      text-align: right;
-      cursor: pointer;
-      font-family: inherit;
-      color: var(--ink);
-      box-shadow: var(--shadow);
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
-      touch-action: manipulation;
-    }
-
-    .grade-tab:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-    }
-
-    .grade-tab.active {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      box-shadow: 0 12px 26px rgba(29, 78, 216, 0.14);
-    }
-
-    .grade-tab .g-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      display: block;
-    }
-
-    .grade-tab .g-sub {
-      font-size: 0.85rem;
-      color: var(--muted);
-      display: block;
-      margin-top: 2px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
       margin-bottom: 20px;
     }
 
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      border: 1px solid rgba(29, 78, 216, 0.2);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .chapters-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    .chapter-btn {
-      background: #f8fafc;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      text-align: right;
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
       cursor: pointer;
-      font-family: inherit;
-      color: var(--ink);
-      transition: all 0.15s ease;
-      touch-action: manipulation;
+      transition: all 0.2s ease;
     }
 
-    .chapter-btn:hover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .chapter-btn.active {
+    .tab-btn.active {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
     }
 
-    .chapter-btn .ch-num {
-      font-size: 0.82rem;
-      font-weight: 700;
-      opacity: 0.85;
-      display: block;
-    }
-
-    .chapter-btn .ch-name {
-      font-size: 0.98rem;
-      font-weight: 800;
-      display: block;
-      margin-top: 2px;
-    }
-
-    .lessons-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .lesson-pill {
-      background: #f1f5f9;
-      border: 1.5px solid var(--border);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 7px 15px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      touch-action: manipulation;
-    }
-
-    .lesson-pill:hover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .lesson-pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .lesson-box {
+    .panel {
+      display: none;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
-    .lesson-title-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
+    .panel.active {
+      display: block;
     }
 
-    .lesson-title-row h3 {
-      margin: 0;
-      font-size: 1.4rem;
-      font-weight: 800;
-    }
-
-    .summary-card {
-      background: #f8fafc;
-      border-right: 4px solid var(--primary);
+    .chapter-card {
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      background: #fafcff;
     }
 
-    .summary-card h4 {
-      margin: 0 0 6px;
-      font-size: 1rem;
-      font-weight: 800;
+    .chapter-title {
+      margin: 0 0 10px;
       color: var(--primary-dark);
+      font-size: 1.15rem;
     }
 
-    .yt-direct-card {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      background: linear-gradient(135deg, #fff1f2 0%, #fff7ed 100%);
-      border: 1.5px solid #fecdd3;
-      border-radius: 16px;
-      padding: 16px 18px;
-      margin-bottom: 24px;
-    }
-
-    .yt-meta h4 {
-      margin: 0 0 4px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #9f1239;
-    }
-
-    .yt-meta p {
+    .lessons-list {
       margin: 0;
-      font-size: 0.9rem;
-      color: #475569;
+      padding-right: 20px;
     }
 
-    .yt-open-link {
+    .lessons-list li {
+      margin-bottom: 6px;
+    }
+
+    /* تنسيق المصفوفات بأقواس كبيرة واضحة */
+    .matrix-example {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .math-matrix-box {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: #dc2626;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.98rem;
-      padding: 12px 20px;
-      border-radius: 12px;
-      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.25);
-      transition: transform 0.14s ease, background 0.14s ease;
-      touch-action: manipulation;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .yt-open-link:hover {
-      background: #b91c1c;
-      transform: translateY(-1px);
-    }
-
-    .yt-open-link:active {
-      transform: scale(0.98);
-    }
-
-    .exercises-heading {
-      margin: 0 0 14px;
-      font-size: 1.18rem;
-      font-weight: 800;
-    }
-
-    .exercise-card {
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-
-    .exercise-card.higher-order {
-      background: #fefce8;
-      border-color: #fde047;
-    }
-
-    .ex-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .ex-badge {
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      font-weight: 800;
-      font-size: 0.85rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .higher-order .ex-badge {
-      background: #fef08a;
-      color: #854d0e;
-    }
-
-    .ex-prompt {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .answer-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .ans-input {
-      flex: 1 1 220px;
-      padding: 10px 14px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-family: inherit;
-      background: #fff;
-      color: var(--ink);
-    }
-
-    .ans-input:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
-    }
-
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      touch-action: manipulation;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-soft {
-      background: #f1f5f9;
-      color: var(--ink);
-      border: 1px solid var(--border);
-    }
-
-    .btn-soft:hover {
-      background: #e2e8f0;
-    }
-
-    .feedback {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.94rem;
-    }
-
-    .feedback.ok {
-      background: var(--ok-bg);
-      border: 1px solid var(--ok-bd);
-      color: var(--ok-ink);
-    }
-
-    .feedback.diag {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-bd);
-      color: var(--warn-ink);
-    }
-
-    .steps-box {
-      margin-top: 10px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.92rem;
-      color: var(--ink);
-    }
-
-    .alt-box {
-      margin-top: 12px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    .grid-panel {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed #cbd5e1;
-    }
-
-    .grid-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .grid-canvas-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: flex-start;
-    }
-
-    canvas.coord-grid {
-      background: #ffffff;
-      border: 2px solid #94a3b8;
-      border-radius: 12px;
-      cursor: crosshair;
-      touch-action: none;
-      max-width: 100%;
-    }
-
-    .points-list {
-      flex: 1 1 200px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 0.9rem;
-    }
-
-    .points-list ul {
-      margin: 6px 0 0;
-      padding-right: 18px;
       direction: ltr;
-      text-align: left;
+      margin: 6px 8px;
+      vertical-align: middle;
+      font-family: "Times New Roman", "Segoe UI", sans-serif;
     }
 
-    .footer-note {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-top: 24px;
+    .math-matrix-bracket {
+      width: 12px;
+      align-self: stretch;
+      border-top: 3px solid currentColor;
+      border-bottom: 3px solid currentColor;
     }
 
-    @media (max-width: 760px) {
-      .grade-tabs {
-        grid-template-columns: 1fr;
-      }
+    .math-matrix-bracket.left {
+      border-left: 3px solid currentColor;
+      border-right: none;
+      margin-right: 6px;
+    }
+
+    .math-matrix-bracket.right {
+      border-right: 3px solid currentColor;
+      border-left: none;
+      margin-left: 6px;
+    }
+
+    .math-matrix-grid {
+      display: grid;
+      gap: 6px 14px;
+      padding: 4px 2px;
+      align-items: center;
+      justify-items: center;
+      font-size: 1.08rem;
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <div>
-        <div class="brand-badge">منصة تعليمية تفاعلية • الفصل الدراسي الأول</div>
-        <h1>منصة عباقرة الرياضيات</h1>
-        <p>متابعة الفصول والدروس والتمارين المنهجية والشبكات الإحداثية بوضوح وسهولة</p>
-      </div>
-      <div class="author-box">
-        <div class="label">إعداد وتصميم</div>
-        <div class="name">أ. عائشة جعبور</div>
-      </div>
-    </div>
+  <header>
+    <h1>منصة عباقرة الرياضيات</h1>
+    <p>محتوى تعليمي منظم للصفوف: الرابع الابتدائي، الثاني المتوسط، والثاني الثانوي</p>
   </header>
 
   <main class="container">
-    <nav class="grade-tabs" aria-label="اختيار المرحلة الدراسية">
-      <button type="button" class="grade-tab active" data-grade="elem4" onclick="selectGrade('elem4')">
-        <span class="g-title">الصف الرابع الابتدائي</span>
-        <span class="g-sub">٦ فصول • الفصل السادس ٥ دروس • أرقام وحروف عربية</span>
-      </button>
-      <button type="button" class="grade-tab" data-grade="mid2" onclick="selectGrade('mid2')">
-        <span class="g-title">الصف الثاني متوسط</span>
-        <span class="g-sub">٥ أبواب • الفصل الثاني: الأعداد الحقيقية • أرقام وحروف عربية</span>
-      </button>
-      <button type="button" class="grade-tab" data-grade="sec2" onclick="selectGrade('sec2')">
-        <span class="g-title">الصف الثاني ثانوي (رياضيات ٢-١)</span>
-        <span class="g-sub">عربي ورموز وأرقام إنجليزية • ٤ مسائل + مسألة لفظية • شبكة <span class="math-sym">(x, y)</span> من الدرس ٣</span>
-      </button>
-    </nav>
-
-    <section class="card" aria-label="اختيار الفصل والدرس">
-      <div class="section-head">
-        <h2 id="chapters-heading">فصول المنهج</h2>
-        <span class="chip" id="grade-meta-chip">الفصل الدراسي الأول</span>
-      </div>
-      <div class="chapters-grid" id="chapters-container"></div>
-      <div class="lessons-bar" id="lessons-container"></div>
-    </section>
-
-    <section id="lesson-workspace"></section>
-
-    <div class="footer-note">
-      منصة عباقرة الرياضيات — إعداد وتصميم: أ. عائشة جعبور
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-target="g4">الصف الرابع الابتدائي (6 فصول - 33 درسًا)</button>
+      <button class="tab-btn" data-target="g2m">الصف الثاني المتوسط (5 فصول - 31 درسًا)</button>
+      <button class="tab-btn" data-target="g2s">الصف الثاني الثانوي (4 فصول - 26 درسًا)</button>
     </div>
+
+    <section id="g4" class="panel active"></section>
+    <section id="g2m" class="panel"></section>
+    <section id="g2s" class="panel"></section>
   </main>
 
   <script>
-    function ytSearchUrl(query) {
-      return "https://www.youtube.com/results?search_query=" + encodeURIComponent(query);
-    }
-
-    const CURRICULUM = {
-      elem4: {
-        id: "elem4",
-        name: "الصف الرابع الابتدائي",
-        themeClass: "theme-elem",
-        chipText: "طابع مرح • ٦ فصول • الفصل السادس ٥ دروس",
-        chapters: [
-          {
-            id: "e-ch1",
-            num: "الفصل ١",
-            title: "القيمة المنزلية",
-            lessons: [
-              {
-                id: "e-ch1-l1",
-                title: "القيمة المنزلية ضمن مئات الألوف",
-                summary: "تحديد القيمة المنزلية لرقم في عدد ضمن مئات الألوف وقراءة الأعداد وكتابتها بأرقام وحروف عربية.",
-                teacherQuery: "منال التويجري القيمة المنزلية ضمن مئات الألوف رابع ابتدائي",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة ١",
-                    prompt: "ما القيمة المنزلية للرقم ٧ في العدد ٤٧٢٣١٥؟",
-                    answers: ["70000", "٧٠٠٠٠"],
-                    hint: "الرقم ٧ يقع في منزلة عشرات الألوف، لذا قيمته ٧٠٠٠٠.",
-                    steps: ["نحدد موقع الرقم ٧ في العدد ٤٧٢٣١٥.", "أمامه ٤ منازل، فتكون قيمته المنزلية ٧٠٠٠٠."],
-                    alt: {
-                      prompt: "ما القيمة المنزلية للرقم ٥ في العدد ٥١٨٢٤٠؟",
-                      answers: ["500000", "٥٠٠٠٠٠"],
-                      solutionText: "٥٠٠٠٠٠ لأن الرقم ٥ في منزلة مئات الألوف."
-                    }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٢",
-                    prompt: "اكتب العدد (ثمانون ألفاً وثلاثمئة وأربعة) بالصيغة القياسية (أرقام عربية):",
-                    answers: ["80304", "٨٠٣٠٤"],
-                    hint: "ثمانون ألفاً في دورة الألوف، وثلاثمئة وأربعة في دورة الواحدات.",
-                    steps: ["دورة الألوف: ٨٠.", "دورة الواحدات: ٣٠٤.", "العدد بالصيغة القياسية هو ٨٠٣٠٤."],
-                    alt: {
-                      prompt: "اكتب العدد (ستون ألفاً وخمسة وعشرون) بالصيغة القياسية:",
-                      answers: ["60025", "٦٠٠٢٥"],
-                      solutionText: "٦٠٠٢٥"
-                    }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٣",
-                    prompt: "ما الرقم الذي يقع في منزلة عشرات الألوف في العدد ٩٣٦٤٨١؟",
-                    answers: ["3", "٣"],
-                    hint: "عد المنازل من اليمين: آحاد، عشرات، مئات، آحاد الألوف، عشرات الألوف.",
-                    steps: ["١ آحاد، ٨ عشرات، ٤ مئات، ٦ آحاد الألوف، ٣ عشرات الألوف.", "الرقم هو ٣."],
-                    alt: {
-                      prompt: "ما الرقم الذي يقع في منزلة مئات الألوف في العدد ٦٤٩٢١٠؟",
-                      answers: ["6", "٦"],
-                      solutionText: "٦"
-                    }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "جمعت طالبات الصف الرابع ٤٢٥٠ طابعاً في الشهر الأول، و٣٧٥٠ طابعاً في الشهر الثاني. كم مجموع الطوابع التي جمعتها الطالبات؟",
-                    answers: ["8000", "٨٠٠٠"],
-                    hint: "اجمع ٤٢٥٠ + ٣٧٥٠ خطوة بخطوة.",
-                    steps: ["٢٥٠ + ٧٥٠ = ١٠٠٠.", "٤٠٠٠ + ٣٠٠٠ + ١٠٠٠ = ٨٠٠٠ طابع."],
-                    alt: {
-                      prompt: "قرأت سارة ١٤٥٠ صفحة في شهر، و١٥٥٠ صفحة في الشهر التالي. كم صفحة قرأت في الشهرين؟",
-                      answers: ["3000", "٣٠٠٠"],
-                      solutionText: "٣٠٠٠ صفحة."
-                    }
-                  }
-                ]
-              },
-              {
-                id: "e-ch1-l2",
-                title: "مقارنة الأعداد وترتيبها",
-                summary: "مقارنة عددين باستعمال الرموز (< ، > ، =) وترتيب الأعداد من الأصغر إلى الأكبر أو العكس.",
-                teacherQuery: "منال التويجري مقارنة الأعداد رابع ابتدائي",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة ١",
-                    prompt: "قارن بين العددين: ٤٨٥٢٠ [ ] ٤٨٢٥٠ — اكتب الرمز المناسب (< أو > أو =):",
-                    answers: [">"],
-                    hint: "تساوت منزلتا مئات الألوف وعشرات الألوف، فقارن بين المئات: ٥ أكبر من ٢.",
-                    steps: ["الآلاف متساوية (٤٨).", "في المئات: ٥ > ٢، إذن ٤٨٥٢٠ > ٤٨٢٥٠."],
-                    alt: {
-                      prompt: "قارن بين العددين: ٢٩١٤٠ [ ] ٢٩٤١٠ — اكتب (< أو > أو =):",
-                      answers: ["<"],
-                      solutionText: "< لأن ١٤٠ أصغر من ٤١٠."
-                    }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٢",
-                    prompt: "ما العدد الأكبر من بين: ٧٤١٠٠ ، ٧٤٩٠٠ ، ٧٤٣٠٠؟",
-                    answers: ["74900", "٧٤٩٠٠"],
-                    hint: "قارن أرقام المئات في الأعداد الثلاثة: ١ ، ٩ ، ٣.",
-                    steps: ["أكبر رقم في منزلة المئات هو ٩ في العدد ٧٤٩٠٠."],
-                    alt: {
-                      prompt: "ما العدد الأصغر من بين: ٥١٢٠٠ ، ٥١٠٩٠ ، ٥١٦٠٠؟",
-                      answers: ["51090", "٥١٠٩٠"],
-                      solutionText: "٥١٠٩٠"
-                    }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٣",
-                    prompt: "قارن بين: ٣٥٠٠٠ [ ] ٣٥ ألفاً — اكتب (< أو > أو =):",
-                    answers: ["="],
-                    hint: "٣٥ ألفاً تساوي ٣٥٠٠٠.",
-                    steps: ["الطرف الأيمن ٣٥٠٠٠ والطرف الأيسر ٣٥٠٠٠، إذن العلاقة =."],
-                    alt: {
-                      prompt: "قارن بين: ٦٢٠٠٠ [ ] ٦٠٢٠٠ — اكتب (< أو > أو =):",
-                      answers: [">"],
-                      solutionText: ">"
-                    }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "زار معرض الكتاب في اليوم الأول ١٢٨٥٠ زائراً، وفي اليوم الثاني ١٢٥٨٠ زائراً، وفي اليوم الثالث ١٣١٠٠ زائر. أي الأيام كان الأكثر زيارة؟ اكتب عدد زواره:",
-                    answers: ["13100", "١٣١٠٠"],
-                    hint: "قارن أرقام عشرات الألوف أولاً: ١ في الأول والثاني، و١ في الثالث مع آلاف ٣.",
-                    steps: ["اليوم الثالث يحتوي على ٣ في منزلة الآلاف (١٣١٠٠)، وهو الأكبر."],
-                    alt: {
-                      prompt: "سجلت مدرسة في مسابقة القراءة ٩٤٠ نقطة، ومدرسة أخرى ٩٨٥ نقطة. ما أعلى نتيجة؟",
-                      answers: ["985", "٩٨٥"],
-                      solutionText: "٩٨٥ نقطة."
-                    }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            id: "e-ch2",
-            num: "الفصل ٢",
-            title: "الجمع والطرح",
-            lessons: [
-              {
-                id: "e-ch2-l1",
-                title: "خصائص الجمع وقواعد الطرح",
-                summary: "تطبيق خاصية الإبدال والتجميع في الجمع، وطرح الصفر وطرح الكل في الطرح.",
-                teacherQuery: "منال التويجري خصائص الجمع وقواعد الطرح رابع ابتدائي",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة ١",
-                    prompt: "أوجد ناتج: (١٤ + ٢٦) + ١٠",
-                    answers: ["50", "٥٠"],
-                    hint: "اجمع ما بداخل القوسين أولاً: ١٤ + ٢٦ = ٤٠.",
-                    steps: ["١٤ + ٢٦ = ٤٠.", "٤٠ + ١٠ = ٥٠."],
-                    alt: { prompt: "أوجد ناتج: (١٨ + ١٢) + ٢٠", answers: ["50", "٥٠"], solutionText: "٥٠" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٢",
-                    prompt: "أوجد ناتج: ٤٧ - ٠",
-                    answers: ["47", "٤٧"],
-                    hint: "طرح الصفر من أي عدد يعطي العدد نفسه.",
-                    steps: ["٤٧ - ٠ = ٤٧."],
-                    alt: { prompt: "أوجد ناتج: ٨٣ - ٨٣", answers: ["0", "٠"], solutionText: "٠" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٣",
-                    prompt: "ما العدد المجهول في: ٢٥ + ٠ = [ ]",
-                    answers: ["25", "٢٥"],
-                    hint: "العنصر المحايد الجمعي هو الصفر.",
-                    steps: ["٢٥ + ٠ = ٢٥."],
-                    alt: { prompt: "ما العدد المجهول في: ٦٤ + ٠ = [ ]", answers: ["64", "٦٤"], solutionText: "٦٤" }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "مع لمى ٦٥ ريالاً، اشترت دفتر ملاحظات بـ ١٥ ريالاً، ثم أهدتها والدتها ١٥ ريالاً. كم ريالاً أصبح معها؟",
-                    answers: ["65", "٦٥"],
-                    hint: "اطرح ١٥ ثم أضف ١٥ مرة أخرى.",
-                    steps: ["٦٥ - ١٥ = ٥٠.", "٥٠ + ١٥ = ٦٥ ريالاً."],
-                    alt: { prompt: "في حافلة ٣٨ راكباً، نزل ٨ ركاب ثم صعد ٨ ركاب. كم راكباً في الحافلة الآن؟", answers: ["38", "٣٨"], solutionText: "٣٨ راكباً." }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            id: "e-ch3",
-            num: "الفصل ٣",
-            title: "تنظيم البيانات وعرضها وتفسيرها",
-            lessons: [
-              {
-                id: "e-ch3-l1",
-                title: "التمثيل بالأعمدة والخطوط",
-                summary: "قراءة البيانات الممثلة بالأعمدة والخطوط وتفسيرها وإيجاد الفرق أو المجموع.",
-                teacherQuery: "منال التويجري التمثيل بالأعمدة رابع ابتدائي",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة ١",
-                    prompt: "إذا كان عدد القصص المقروءة في يوم السبت ١٢ قصة وفي الأحد ١٨ قصة، فما مجموع القصص؟",
-                    answers: ["30", "٣٠"],
-                    hint: "اجمع ١٢ + ١٨.",
-                    steps: ["١٢ + ١٨ = ٣٠ قصة."],
-                    alt: { prompt: "إذا كان عدد الأهداف في المباراة الأولى ٥ وفي الثانية ٧، فما المجموع؟", answers: ["12", "١٢"], solutionText: "١٢" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٢",
-                    prompt: "ما الفرق بين ٢٤ و١٥ في جدول بيانات؟",
-                    answers: ["9", "٩"],
-                    hint: "اطرح ٢٤ - ١٥.",
-                    steps: ["٢٤ - ١٥ = ٩."],
-                    alt: { prompt: "ما الفرق بين ٣٢ و٢٠؟", answers: ["12", "١٢"], solutionText: "١٢" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٣",
-                    prompt: "إذا مثّل كل رمز في تمثيل بالرموز ٤ طلاب، فكم طالباً يمثل ٦ رموز؟",
-                    answers: ["24", "٢٤"],
-                    hint: "اضرب ٦ × ٤.",
-                    steps: ["٦ × ٤ = ٢٤ طالباً."],
-                    alt: { prompt: "إذا كان كل رمز يمثل ٥ كتب، فكم كتاباً تمثل ٤ رموز؟", answers: ["20", "٢٠"], solutionText: "٢٠ كتاباً." }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "سجل فريق كرة السلة في ٤ مباريات: ١٠ ، ١٥ ، ٢٠ ، ١٥ نقطة. ما مجموع النقاط في المباريات الأربع؟",
-                    answers: ["60", "٦٠"],
-                    hint: "اجمع ١٠ + ١٥ + ٢٠ + ١٥.",
-                    steps: ["١٠ + ١٥ = ٢٥.", "٢٥ + ٢٠ = ٤٥.", "٤٥ + ١٥ = ٦٠ نقطة."],
-                    alt: { prompt: "ادخرت ريم في ٣ أسابيع: ٢٠ ، ٢٥ ، ١٥ ريالاً. كم ادخرت في المجموع؟", answers: ["60", "٦٠"], solutionText: "٦٠ ريالاً." }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            id: "e-ch4",
-            num: "الفصل ٤",
-            title: "الأنماط والجبر",
-            lessons: [
-              {
-                id: "e-ch4-l1",
-                title: "العبارات والجبر وجداول الدوال",
-                summary: "إيجاد قيمة عبارة جبرية عند قيمة معطاة للمتغير وإكمال جداول الدوال.",
-                teacherQuery: "منال التويجري العبارات والجبر رابع ابتدائي",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة ١",
-                    prompt: "احسب قيمة العبارة (س + ٦) إذا كانت س = ٩",
-                    answers: ["15", "١٥"],
-                    hint: "عوّض عن س بالعدد ٩ ثم أضف ٦.",
-                    steps: ["٩ + ٦ = ١٥."],
-                    alt: { prompt: "احسب قيمة (س + ٨) إذا كانت س = ٧", answers: ["15", "١٥"], solutionText: "١٥" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٢",
-                    prompt: "أكمل النمط: ٣ ، ٦ ، ٩ ، ١٢ ، [ ]",
-                    answers: ["15", "١٥"],
-                    hint: "القاعدة إضافة ٣ في كل مرة.",
-                    steps: ["١٢ + ٣ = ١٥."],
-                    alt: { prompt: "أكمل النمط: ٥ ، ١٠ ، ١٥ ، ٢٠ ، [ ]", answers: ["25", "٢٥"], solutionText: "٢٥" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٣",
-                    prompt: "إذا كانت قاعدة الدالة هي (المدخلة × ٣)، فما المخرجة إذا كانت المدخلة ٧؟",
-                    answers: ["21", "٢١"],
-                    hint: "اضرب ٧ × ٣.",
-                    steps: ["٧ × ٣ = ٢١."],
-                    alt: { prompt: "إذا كانت قاعدة الدالة (المدخلة × ٤)، فما المخرجة إذا كانت المدخلة ٦؟", answers: ["24", "٢٤"], solutionText: "٢٤" }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "في صندوق تفاح عدد من الحبات يقل بمقدار ٤ عن عدد حبات البرتقال. إذا كان عدد حبات البرتقال ١٩ حبة، فكم حبة تفاح في الصندوق؟",
-                    answers: ["15", "١٥"],
-                    hint: "اطرح ٤ من ١٩.",
-                    steps: ["١٩ - ٤ = ١٥ حبة تفاح."],
-                    alt: { prompt: "عدد أقلام التلوين يزيد بمقدار ٧ عن عدد الأقلام الرصاص. إذا كان عدد الأقلام الرصاص ١١، فكم قلم تلوين؟", answers: ["18", "١٨"], solutionText: "١٨ قلماً." }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            id: "e-ch5",
-            num: "الفصل ٥",
-            title: "الضرب في عدد من رقم واحد",
-            lessons: [
-              {
-                id: "e-ch5-l1",
-                title: "الضرب في مضاعفات ١٠ و١٠٠ و١٠٠٠",
-                summary: "إيجاد ناتج ضرب عدد في مضاعفات ١٠ و١٠٠ و١٠٠٠ باستعمال الحقائق الأساسية والأنماط.",
-                teacherQuery: "منال التويجري الضرب في مضاعفات ١٠ و١٠٠ و١٠٠٠ رابع ابتدائي",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة ١",
-                    prompt: "أوجد ناتج: ٤ × ٣٠٠",
-                    answers: ["1200", "١٢٠٠"],
-                    hint: "اضرب ٤ × ٣ = ١٢ ثم أضف صفرين.",
-                    steps: ["٤ × ٣ = ١٢.", "نضيف صفرين ليصبح الناتج ١٢٠٠."],
-                    alt: { prompt: "أوجد ناتج: ٦ × ٢٠٠", answers: ["1200", "١٢٠٠"], solutionText: "١٢٠٠" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٢",
-                    prompt: "أوجد ناتج: ٥ × ٦٠",
-                    answers: ["300", "٣٠٠"],
-                    hint: "٥ × ٦ = ٣٠ وأمامها صفر يصبح ٣٠٠.",
-                    steps: ["٥ × ٦ = ٣٠.", "نضيف صفراً ليصبح الناتج ٣٠٠."],
-                    alt: { prompt: "أوجد ناتج: ٨ × ٤٠", answers: ["320", "٣٢٠"], solutionText: "٣٢٠" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٣",
-                    prompt: "أوجد ناتج: ٢ × ٤٠٠٠",
-                    answers: ["8000", "٨٠٠٠"],
-                    hint: "٢ × ٤ = ٨ مع ثلاثة أصفار.",
-                    steps: ["٢ × ٤ = ٨.", "نضيف ثلاثة أصفار ليصبح الناتج ٨٠٠٠."],
-                    alt: { prompt: "أوجد ناتج: ٣ × ٣٠٠٠", answers: ["9000", "٩٠٠٠"], solutionText: "٩٠٠٠" }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "تنتج آلة طباعة ٥٠٠ ورقة في الدقيقة الواحدة. كم ورقة تنتج في ٦ دقائق؟",
-                    answers: ["3000", "٣٠٠٠"],
-                    hint: "اضرب ٦ × ٥٠٠.",
-                    steps: ["٦ × ٥ = ٣٠.", "نضيف صفرين ليصبح الناتج ٣٠٠٠ ورقة."],
-                    alt: { prompt: "في كل علبة ٣٠٠ ملصق، اشترت هند ٧ علب. كم ملصقاً لديها؟", answers: ["2100", "٢١٠٠"], solutionText: "٢١٠٠ ملصق." }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            id: "e-ch6",
-            num: "الفصل ٦",
-            title: "الضرب في عدد من رقمين",
-            lessons: [
-              {
-                id: "e-ch6-l1",
-                title: "الدرس ١: الضرب في مضاعفات العشرة",
-                summary: "ضرب عدد في مضاعفات العشرة باستعمال حقائق الضرب والأنماط.",
-                teacherQuery: "منال التويجري الضرب في مضاعفات العشرة رابع ابتدائي",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة ١",
-                    prompt: "أوجد ناتج: ١٢ × ٢٠",
-                    answers: ["240", "٢٤٠"],
-                    hint: "١٢ × ٢ = ٢٤ ثم أضف صفراً.",
-                    steps: ["١٢ × ٢ = ٢٤.", "نضيف صفراً ليصبح ٢٤٠."],
-                    alt: { prompt: "أوجد ناتج: ١٥ × ٢٠", answers: ["300", "٣٠٠"], solutionText: "٣٠٠" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٢",
-                    prompt: "أوجد ناتج: ٢٥ × ٣٠",
-                    answers: ["750", "٧٥٠"],
-                    hint: "٢٥ × ٣ = ٧٥ ثم أضف صفراً.",
-                    steps: ["٢٥ × ٣ = ٧٥.", "نضيف صفراً ليصبح ٧٥٠."],
-                    alt: { prompt: "أوجد ناتج: ١٤ × ٣٠", answers: ["420", "٤٢٠"], solutionText: "٤٢٠" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٣",
-                    prompt: "أوجد ناتج: ٤٠ × ٥٠",
-                    answers: ["2000", "٢٠٠٠"],
-                    hint: "٤ × ٥ = ٢٠ مع صفرين.",
-                    steps: ["٤ × ٥ = ٢٠.", "نضيف صفرين ليصبح ٢٠٠٠."],
-                    alt: { prompt: "أوجد ناتج: ٣٠ × ٤٠", answers: ["1200", "١٢٠٠"], solutionText: "١٢٠٠" }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "في مكتبة ٢٠ رفاً، وعلى كل رف ١٨ كتاباً. كم كتاباً في المكتبة؟",
-                    answers: ["360", "٣٦٠"],
-                    hint: "اضرب ٢٠ × ١٨.",
-                    steps: ["١٨ × ٢ = ٣٦.", "نضيف صفراً ليصبح ٣٦٠ كتاباً."],
-                    alt: { prompt: "تحتوي كل حزمة على ٢٤ قلماً، وفي المتجر ٢٠ حزمة. كم قلماً؟", answers: ["480", "٤٨٠"], solutionText: "٤٨٠ قلماً." }
-                  }
-                ]
-              },
-              {
-                id: "e-ch6-l2",
-                title: "الدرس ٢: تقدير ناتج الضرب",
-                summary: "تقدير ناتج ضرب عددين بتقريب كل عامل إلى أقرب عشرة أو منزلة مناسبة.",
-                teacherQuery: "منال التويجري تقدير ناتج الضرب رابع ابتدائي",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة ١",
-                    prompt: "قدّر ناتج ضرب: ٢٢ × ١٩ (بتقريب كل عدد إلى أقرب عشرة)",
-                    answers: ["400", "٤٠٠"],
-                    hint: "٢٢ تُقرّب إلى ٢٠، و١٩ تُقرّب إلى ٢٠.",
-                    steps: ["٢٢ ≈ ٢٠ و١٩ ≈ ٢٠.", "٢٠ × ٢٠ = ٤٠٠."],
-                    alt: { prompt: "قدّر ناتج: ٢٨ × ١١ لأقرب عشرة", answers: ["300", "٣٠٠"], solutionText: "٣٠٠" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٢",
-                    prompt: "قدّر ناتج: ٣١ × ١٠ لأقرب عشرة",
-                    answers: ["300", "٣٠٠"],
-                    hint: "٣١ تُقرّب إلى ٣٠، و١٠ تبقى ١٠.",
-                    steps: ["٣٠ × ١٠ = ٣٠٠."],
-                    alt: { prompt: "قدّر ناتج: ٤٢ × ١٠ لأقرب عشرة", answers: ["400", "٤٠٠"], solutionText: "٤٠٠" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٣",
-                    prompt: "قدّر ناتج: ٤٩ × ٢٠ لأقرب عشرة",
-                    answers: ["1000", "١٠٠٠"],
-                    hint: "٤٩ تُقرّب إلى ٥٠.",
-                    steps: ["٥٠ × ٢٠ = ١٠٠٠."],
-                    alt: { prompt: "قدّر ناتج: ٣٩ × ٢٠ لأقرب عشرة", answers: ["800", "٨٠٠"], solutionText: "٨٠٠" }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "اشترت سلمى ٢٩ عبوة عصير، في كل عبوة ١٠ علب. قدّر عدد العلب تقريباً:",
-                    answers: ["300", "٣٠٠"],
-                    hint: "قرّب ٢٩ إلى ٣٠ ثم اضرب في ١٠.",
-                    steps: ["٢٩ ≈ ٣٠.", "٣٠ × ١٠ = ٣٠٠ علبة تقريباً."],
-                    alt: { prompt: "في حديقة ١٩ صفاً من الأشجار، في كل صف ٢٠ شجرة. قدّر العدد:", answers: ["400", "٤٠٠"], solutionText: "٤٠٠ شجرة تقريباً." }
-                  }
-                ]
-              },
-              {
-                id: "e-ch6-l3",
-                title: "الدرس ٣: خطة حل المسألة (التمثيل)",
-                summary: "استعمال خطة التمثيل لفهم المسألة وحلها بطريقة منظمة.",
-                teacherQuery: "منال التويجري خطة حل المسألة التمثيل رابع ابتدائي",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة ١",
-                    prompt: "إذا كان ثمن تذكرة الدخول ١٥ ريالاً، فكم ثمن ٤ تذاكر؟",
-                    answers: ["60", "٦٠"],
-                    hint: "اضرب ١٥ × ٤.",
-                    steps: ["١٥ × ٤ = ٦٠ ريالاً."],
-                    alt: { prompt: "ثمن القلم ٥ ريالات، ما ثمن ١٢ قلماً؟", answers: ["60", "٦٠"], solutionText: "٦٠ ريالاً." }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٢",
-                    prompt: "تقرأ نورة ٨ صفحات يومياً، كم صفحة تقرأ في ١٠ أيام؟",
-                    answers: ["80", "٨٠"],
-                    hint: "اضرب ٨ × ١٠.",
-                    steps: ["٨ × ١٠ = ٨٠ صفحة."],
-                    alt: { prompt: "تقرأ نورة ٦ صفحات يومياً، كم صفحة في ١٥ يوماً؟", answers: ["90", "٩٠"], solutionText: "٩٠ صفحة." }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٣",
-                    prompt: "وزّعت معلمة ٢٥ بطاقة على كل طالبة، وعدد الطالبات ٤. كم بطاقة وزّعت؟",
-                    answers: ["100", "١٠٠"],
-                    hint: "اضرب ٢٥ × ٤.",
-                    steps: ["٢٥ × ٤ = ١٠٠ بطاقة."],
-                    alt: { prompt: "وزّعت معلمة ٢٠ بطاقة على ٦ طالبات، كم بطاقة؟", answers: ["120", "١٢٠"], solutionText: "١٢٠ بطاقة." }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "صفّت طالبات النشاط ١٢ مقعداً في كل صف، وعدد الصفوف ٥. كم مقعداً تم تجهيزه؟",
-                    answers: ["60", "٦٠"],
-                    hint: "اضرب ١٢ × ٥.",
-                    steps: ["١٢ × ٥ = ٦٠ مقعداً."],
-                    alt: { prompt: "صفّت طالبات ١٥ كرسياً في كل صف في ٤ صفوف، كم كرسياً؟", answers: ["60", "٦٠"], solutionText: "٦٠ كرسياً." }
-                  }
-                ]
-              },
-              {
-                id: "e-ch6-l4",
-                title: "الدرس ٤: ضرب عدد من رقمين في عدد من رقمين",
-                summary: "إيجاد ناتج ضرب عدد من رقمين في عدد من رقمين باستعمال نواتج الضرب الجزئية والخوارزمية.",
-                teacherQuery: "منال التويجري ضرب عدد من رقمين في عدد من رقمين رابع ابتدائي",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة ١",
-                    prompt: "أوجد ناتج: ١٣ × ١٢",
-                    answers: ["156", "١٥٦"],
-                    hint: "١٣ × ٢ = ٢٦، و١٣ × ١٠ = ١٣٠، ثم اجمع.",
-                    steps: ["١٣ × ٢ = ٢٦.", "١٣ × ١٠ = ١٣٠.", "٢٦ + ١٣٠ = ١٥٦."],
-                    alt: { prompt: "أوجد ناتج: ١١ × ١٤", answers: ["154", "١٥٤"], solutionText: "١٥٤" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٢",
-                    prompt: "أوجد ناتج: ١٥ × ١٢",
-                    answers: ["180", "١٨٠"],
-                    hint: "١٥ × ١٠ = ١٥٠ و١٥ × ٢ = ٣٠.",
-                    steps: ["١٥٠ + ٣٠ = ١٨٠."],
-                    alt: { prompt: "أوجد ناتج: ١٤ × ١١", answers: ["154", "١٥٤"], solutionText: "١٥٤" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٣",
-                    prompt: "أوجد ناتج: ٢١ × ١١",
-                    answers: ["231", "٢٣١"],
-                    hint: "٢١ × ١ = ٢١ و٢١ × ١٠ = ٢١٠.",
-                    steps: ["٢١٠ + ٢١ = ٢٣١."],
-                    alt: { prompt: "أوجد ناتج: ٢٢ × ١١", answers: ["242", "٢٤٢"], solutionText: "٢٤٢" }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "في مدرسة ١٤ فصلاً، وفي كل فصل ٢٥ طالبة. ما مجموع الطالبات في هذه الفصول؟",
-                    answers: ["350", "٣٥٠"],
-                    hint: "اضرب ١٤ × ٢٥.",
-                    steps: ["١٤ × ٢٠ = ٢٨٠.", "١٤ × ٥ = ٧٠.", "٢٨٠ + ٧٠ = ٣٥٠ طالبة."],
-                    alt: { prompt: "في مدرسة ١٢ فصلاً، في كل فصل ٢٥ طالبة. ما المجموع؟", answers: ["300", "٣٠٠"], solutionText: "٣٠٠ طالبة." }
-                  }
-                ]
-              },
-              {
-                id: "e-ch6-l5",
-                title: "الدرس ٥: ضرب عدد من ثلاثة أرقام في عدد من رقمين",
-                summary: "ضرب عدد من ثلاثة أرقام في عدد من رقمين بدقة وترتيب للمنازل.",
-                teacherQuery: "منال التويجري ضرب عدد من ثلاثة أرقام في عدد من رقمين رابع ابتدائي",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة ١",
-                    prompt: "أوجد ناتج: ١٢٠ × ١٠",
-                    answers: ["1200", "١٢٠٠"],
-                    hint: "أضف صفراً يمين العدد ١٢٠.",
-                    steps: ["١٢٠ × ١٠ = ١٢٠٠."],
-                    alt: { prompt: "أوجد ناتج: ١٥٠ × ١٠", answers: ["1500", "١٥٠٠"], solutionText: "١٥٠٠" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٢",
-                    prompt: "أوجد ناتج: ١٠٥ × ١٢",
-                    answers: ["1260", "١٢٦٠"],
-                    hint: "١٠٥ × ٢ = ٢١٠، و١٠٥ × ١٠ = ١٠٥٠.",
-                    steps: ["١٠٥ × ٢ = ٢١٠.", "١٠٥ × ١٠ = ١٠٥٠.", "٢١٠ + ١٠٥٠ = ١٢٦٠."],
-                    alt: { prompt: "أوجد ناتج: ١٠٢ × ١١", answers: ["1122", "١١٢٢"], solutionText: "١١٢٢" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٣",
-                    prompt: "أوجد ناتج: ٢٠٠ × ١٥",
-                    answers: ["3000", "٣٠٠٠"],
-                    hint: "٢ × ١٥ = ٣٠ وأضف صفرين.",
-                    steps: ["٢ × ١٥ = ٣٠.", "نضيف صفرين ليصبح ٣٠٠٠."],
-                    alt: { prompt: "أوجد ناتج: ٣٠٠ × ١٢", answers: ["3600", "٣٦٠٠"], solutionText: "٣٦٠٠" }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "ينتج مصنع ١٢٥ صندوقاً يومياً. كم صندوقاً ينتج في ١٢ يوماً؟",
-                    answers: ["1500", "١٥٠٠"],
-                    hint: "اضرب ١٢٥ × ١٢.",
-                    steps: ["١٢٥ × ١٠ = ١٢٥٠.", "١٢٥ × ٢ = ٢٥٠.", "١٢٥٠ + ٢٥٠ = ١٥٠٠ صندوق."],
-                    alt: { prompt: "ينتج مصنع ١٢٠ قطعة يومياً، كم ينتج في ١٥ يوماً؟", answers: ["1800", "١٨٠٠"], solutionText: "١٨٠٠ قطعة." }
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-
-      mid2: {
-        id: "mid2",
-        name: "الصف الثاني متوسط",
-        themeClass: "",
-        chipText: "٥ أبواب • الفصل الثاني: الأعداد الحقيقية • أرقام وحروف عربية",
-        chapters: [
-          {
-            id: "m-ch1",
-            num: "الفصل ١",
-            title: "الأعداد النسبية",
-            lessons: [
-              {
-                id: "m-ch1-l1",
-                title: "العمليات على الأعداد النسبية",
-                summary: "جمع وطرح وضرب وقسمة الأعداد النسبية والكسور الاعتيادية والعشرية.",
-                teacherQuery: "منال التويجري العمليات على الأعداد النسبية ثاني متوسط",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة ١",
-                    prompt: "أوجد ناتج: -٦ + ١٤",
-                    answers: ["8", "٨", "+8", "+٨"],
-                    hint: "إشارتان مختلفتان: اطرح ١٤ - ٦ وضع إشارة الأكبر.",
-                    steps: ["١٤ - ٦ = ٨.", "إشارة الأكبر (١٤) موجبة، إذن الناتج ٨."],
-                    alt: { prompt: "أوجد ناتج: -٩ + ١٥", answers: ["6", "٦"], solutionText: "٦" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٢",
-                    prompt: "أوجد ناتج: (-٣) × (-٧)",
-                    answers: ["21", "٢١"],
-                    hint: "ناتج ضرب عددين سالبين هو عدد موجب.",
-                    steps: ["(-٣) × (-٧) = +٢١."],
-                    alt: { prompt: "أوجد ناتج: (-٤) × ٦", answers: ["-24", "-٢٤"], solutionText: "-٢٤" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٣",
-                    prompt: "أوجد ناتج: ٣٦ ÷ (-٤)",
-                    answers: ["-9", "-٩"],
-                    hint: "قسمة عدد موجب على عدد سالب تعطي عدداً سالباً.",
-                    steps: ["٣٦ ÷ ٤ = ٩، والإشارة سالبة فتصبح -٩."],
-                    alt: { prompt: "أوجد ناتج: (-٤٥) ÷ (-٥)", answers: ["9", "٩"], solutionText: "٩" }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "انخفضت درجة الحرارة ٣ درجات كل ساعة لمدة ٤ ساعات متتالية. ما مقدار التغير الكلي في درجة الحرارة؟",
-                    answers: ["-12", "-١٢"],
-                    hint: "اضرب (-٣) × ٤.",
-                    steps: ["(-٣) × ٤ = -١٢ درجة."],
-                    alt: { prompt: "خسر متجر ٥ ريالات في كل يوم من ٦ أيام، ما مجموع الخسارة؟", answers: ["-30", "-٣٠"], solutionText: "-٣٠ ريالاً." }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            id: "m-ch2",
-            num: "الفصل ٢",
-            title: "الأعداد الحقيقية",
-            lessons: [
-              {
-                id: "m-ch2-l1",
-                title: "الجذور التربيعية والأعداد الحقيقية",
-                summary: "إيجاد الجذور التربيعية للتربيعات الكاملة وتصنيف الأعداد إلى نسبية وغير نسبية وحقيقية.",
-                teacherQuery: "منال التويجري الجذور التربيعية الأعداد الحقيقية ثاني متوسط",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة ١",
-                    prompt: "أوجد الجذر التربيعي الموجب للعدد ٨١",
-                    answers: ["9", "٩"],
-                    hint: "ما العدد الذي إذا ضُرب في نفسه يساوي ٨١؟",
-                    steps: ["٩ × ٩ = ٨١، إذن الجذر التربيعي هو ٩."],
-                    alt: { prompt: "أوجد الجذر التربيعي الموجب للعدد ٦٤", answers: ["8", "٨"], solutionText: "٨" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٢",
-                    prompt: "أوجد ناتج: -√١٠٠",
-                    answers: ["-10", "-١٠"],
-                    hint: "√١٠٠ = ١٠ ثم نضع الإشارة السالبة أمامه.",
-                    steps: ["√١٠٠ = ١٠.", "نضع السالب ليصبح -١٠."],
-                    alt: { prompt: "أوجد ناتج: -√١٢١", answers: ["-11", "-١١"], solutionText: "-١١" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٣",
-                    prompt: "أوجد قيمة: √(٣٦/٤٩) (اكتبها بصورة كسر مثل 6/7 أو ٦/٧)",
-                    answers: ["6/7", "٦/٧"],
-                    hint: "خذ جذر البسط وجذر المقام.",
-                    steps: ["√٣٦ = ٦ و√٤٩ = ٧، إذن الناتج ٦/٧."],
-                    alt: { prompt: "أوجد قيمة: √(١٦/٢٥)", answers: ["4/5", "٤/٥"], solutionText: "٤/٥" }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "حديقة مربعة الشكل مساحتها ١٤٤ متراً مربعاً. ما طول ضلع هذه الحديقة بالأمتار؟",
-                    answers: ["12", "١٢"],
-                    hint: "مساحة المربع = طول الضلع × نفسه، فخذ الجذر التربيعي لـ ١٤٤.",
-                    steps: ["١٢ × ١٢ = ١٤٤، إذن طول الضلع ١٢ متراً."],
-                    alt: { prompt: "لوحة مربعة مساحتها ٢٢٥ سم²، ما طول ضلعها؟", answers: ["15", "١٥"], solutionText: "١٥ سم." }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            id: "m-ch3",
-            num: "الفصل ٣",
-            title: "التناسب والتشابه",
-            lessons: [
-              {
-                id: "m-ch3-l1",
-                title: "المعدلات والتناسب وحل التناسب",
-                summary: "إيجاد معدل الوحدة وتحديد التناسب وحل التناسب باستعمال الضرب التبادلي.",
-                teacherQuery: "منال التويجري حل التناسب ثاني متوسط",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة ١",
-                    prompt: "أوجد قيمة س في التناسب: س/٦ = ٣/٩",
-                    answers: ["2", "٢"],
-                    hint: "اضرب تبادلياً: ٩ × س = ٦ × ٣.",
-                    steps: ["٩س = ١٨.", "بقسمة الطرفين على ٩ نجد أن س = ٢."],
-                    alt: { prompt: "أوجد قيمة س في: س/٨ = ١/٤", answers: ["2", "٢"], solutionText: "٢" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٢",
-                    prompt: "احسب معدل الوحدة لـ ١٨٠ ريالاً مقابل ٦ ساعات:",
-                    answers: ["30", "٣٠"],
-                    hint: "اقسم ١٨٠ ÷ ٦.",
-                    steps: ["١٨٠ ÷ ٦ = ٣٠ ريالاً لكل ساعة."],
-                    alt: { prompt: "احسب معدل الوحدة لـ ٢٤٠ كم في ٤ ساعات:", answers: ["60", "٦٠"], solutionText: "٦٠ كم/ساعة." }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٣",
-                    prompt: "إذا كان ٢/٥ = ص/١٥، فما قيمة ص؟",
-                    answers: ["6", "٦"],
-                    hint: "الـ ٥ أصبحت ١٥ بالضرب في ٣، فاضرب ٢ في ٣.",
-                    steps: ["٢ × ٣ = ٦."],
-                    alt: { prompt: "إذا كان ٣/٤ = ص/١٢، فما قيمة ص؟", answers: ["9", "٩"], solutionText: "٩" }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "تقطع سيارة ١٢٠ كيلومتراً مستهلكة ١٠ لترات من الوقود. كم كيلومتراً تقطع إذا استهلكت ١٥ لتراً بالمعدل نفسه؟",
-                    answers: ["180", "١٨٠"],
-                    hint: "كل لتر يقطع ١٢ كم، اضرب ١٢ × ١٥.",
-                    steps: ["معدل الكيلومترات لكل لتر = ١٢٠ ÷ ١٠ = ١٢ كم.", "١٢ × ١٥ = ١٨٠ كيلومتراً."],
-                    alt: { prompt: "ثمن ٣ دفاتر ٢٤ ريالاً، ما ثمن ٧ دفاتر؟", answers: ["56", "٥٦"], solutionText: "٥٦ ريالاً." }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            id: "m-ch4",
-            num: "الفصل ٤",
-            title: "النسبة المئوية",
-            lessons: [
-              {
-                id: "m-ch4-l1",
-                title: "إيجاد النسب المئوية والتناسب المئوي",
-                summary: "حساب النسبة المئوية من عدد وحل مسائل التناسب المئوي بوضوح.",
-                teacherQuery: "منال التويجري إيجاد النسب المئوية ثاني متوسط",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة ١",
-                    prompt: "أوجد ٥٠٪ من العدد ٨٠",
-                    answers: ["40", "٤٠"],
-                    hint: "٥٠٪ تعني النصف.",
-                    steps: ["نصف العدد ٨٠ هو ٤٠."],
-                    alt: { prompt: "أوجد ٥٠٪ من العدد ١٢٠", answers: ["60", "٦٠"], solutionText: "٦٠" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٢",
-                    prompt: "أوجد ٢٥٪ من العدد ٢٠٠",
-                    answers: ["50", "٥٠"],
-                    hint: "٢٥٪ تعني الربع.",
-                    steps: ["٢٠٠ ÷ ٤ = ٥٠."],
-                    alt: { prompt: "أوجد ٢٥٪ من العدد ١٦٠", answers: ["40", "٤٠"], solutionText: "٤٠" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٣",
-                    prompt: "أوجد ١٠٪ من العدد ٣٥٠",
-                    answers: ["35", "٣٥"],
-                    hint: "١٠٪ تعني العُشر (نقسم على ١٠).",
-                    steps: ["٣٥٠ ÷ ١٠ = ٣٥."],
-                    alt: { prompt: "أوجد ١٠٪ من العدد ٤٩٠", answers: ["49", "٤٩"], solutionText: "٤٩" }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "في مدرسة ٣٠٠ طالبة، نسبة المتفوقات ٢٠٪. كم عدد الطالبات المتفوقات في المدرسة؟",
-                    answers: ["60", "٦٠"],
-                    hint: "١٠٪ تساوي ٣٠، إذن ٢٠٪ تساوي ٦٠.",
-                    steps: ["٢٠٪ × ٣٠٠ = ٠.٢٠ × ٣٠٠ = ٦٠ طالبة."],
-                    alt: { prompt: "حقيبة سعرها ١٥٠ ريالاً وعليها خصم ٢٠٪، ما مقدار الخصم؟", answers: ["30", "٣٠"], solutionText: "٣٠ ريالاً." }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            id: "m-ch5",
-            num: "الفصل ٥",
-            title: "الهندسة والاستدلال المكاني",
-            lessons: [
-              {
-                id: "m-ch5-l1",
-                title: "علاقات الزوايا والمضلعات",
-                summary: "إيجاد قياسات الزوايا المتكاملة والمتتامة ومجموع زوايا المثلث والمضلع.",
-                teacherQuery: "منال التويجري علاقات الزوايا والمضلعات ثاني متوسط",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة ١",
-                    prompt: "إذا كانت زاويتان متكاملتان وقياس إحداهما ١١٥°، فما قياس الزاوية الأخرى؟",
-                    answers: ["65", "٦٥"],
-                    hint: "مجموع الزاويتين المتكاملتين ١٨٠°.",
-                    steps: ["١٨٠° - ١١٥° = ٦٥°."],
-                    alt: { prompt: "زاويتان متكاملتان إحداهما ١٣٠°، ما قياس الأخرى؟", answers: ["50", "٥٠"], solutionText: "٥٠°" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٢",
-                    prompt: "إذا كانت زاويتان متتامتان وقياس إحداهما ٣٥°، فما قياس الزاوية الأخرى؟",
-                    answers: ["55", "٥٥"],
-                    hint: "مجموع الزاويتين المتتامتين ٩٠°.",
-                    steps: ["٩٠° - ٣٥° = ٥٥°."],
-                    alt: { prompt: "زاويتان متتامتان إحداهما ٤٠°، ما قياس الأخرى؟", answers: ["50", "٥٠"], solutionText: "٥٠°" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة ٣",
-                    prompt: "في مثلث قياس زاويتين فيه ٦٠° و٧٠°، ما قياس الزاوية الثالثة؟",
-                    answers: ["50", "٥٠"],
-                    hint: "مجموع زوايا المثلث ١٨٠°.",
-                    steps: ["٦٠° + ٧٠° = ١٣٠°.", "١٨٠° - ١٣٠° = ٥٠°."],
-                    alt: { prompt: "في مثلث زاويتان قياسهما ٨٠° و٤٥°، ما قياس الثالثة؟", answers: ["55", "٥٥"], solutionText: "٥٥°" }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "قطعتان مستقيمتان متقاطعتان تشكلان زاويتين متقابلتين بالرأس، إذا كان قياس الأولى (٢س + ١٠)° وقياس الثانية ٥٠°، فما قيمة س؟",
-                    answers: ["20", "٢٠"],
-                    hint: "الزاويتان المتقابلتان بالرأس متطابقتان: ٢س + ١٠ = ٥٠.",
-                    steps: ["٢س + ١٠ = ٥٠.", "٢س = ٤٠، إذن س = ٢٠."],
-                    alt: { prompt: "إذا كانت زاويتان متقابلتان بالرأس قياسهما ٣س و٧٥°، فما قيمة س؟", answers: ["25", "٢٥"], solutionText: "٢٥" }
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-
-      sec2: {
-        id: "sec2",
-        name: "الصف الثاني ثانوي (رياضيات ٢-١)",
-        themeClass: "theme-sec",
-        chipText: "رياضيات ٢-١ • عربي ورموز وأرقام إنجليزية • ٤ مسائل + مسألة لفظية • شبكة (x, y) من الدرس ٣",
-        chapters: [
-          {
-            id: "s-ch1",
-            num: "الفصل ١",
-            title: "الدوال والمتباينات",
-            lessons: [
-              {
-                id: "s-ch1-l1",
-                title: "الدرس 1: العلاقات والدوال",
-                hasGrid: false,
-                summary: "تحديد مجال العلاقة ومداها، ومعرفة ما إذا كانت العلاقة تمثل دالة، وإيجاد قيمة الدالة عند قيمة معطاة للمتغير.",
-                teacherQuery: "عبد الوهاب العوهلي العلاقات والدوال ثاني ثانوي رياضيات 2-1",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة 1",
-                    prompt: "إذا كانت f(x) = 2x + 3 ، فأوجد قيمة f(4):",
-                    answers: ["11"],
-                    hint: "عوّض عن x بالعدد 4 في المقدار 2x + 3.",
-                    steps: ["f(4) = 2(4) + 3 = 8 + 3 = 11."],
-                    alt: { prompt: "إذا كانت f(x) = 3x - 2 ، فأوجد قيمة f(5):", answers: ["13"], solutionText: "13" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة 2",
-                    prompt: "أوجد ميل المستقيم m المار بالنقطتين A(1, 2) و B(3, 6):",
-                    answers: ["2"],
-                    hint: "استعمل قانون الميل m = (y2 - y1) / (x2 - x1).",
-                    steps: ["m = (6 - 2) / (3 - 1) = 4 / 2 = 2."],
-                    alt: { prompt: "أوجد ميل المستقيم m المار بالنقطتين (0, 1) و (4, 9):", answers: ["2"], solutionText: "2" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة 3",
-                    prompt: "للدالة g(x) = x^2 - 1 ، أوجد قيمة g(-3):",
-                    answers: ["8"],
-                    hint: "ربّع العدد -3 بعناية: (-3)^2 = 9.",
-                    steps: ["g(-3) = (-3)^2 - 1 = 9 - 1 = 8."],
-                    alt: { prompt: "للدالة g(x) = x^2 + 2 ، أوجد قيمة g(-2):", answers: ["6"], solutionText: "6" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة 4",
-                    prompt: "إذا كانت دالة خطية تمر بالنقطة (0, -4) وميلها m = 3 ، فما قيمة f(2)؟",
-                    answers: ["2"],
-                    hint: "المعادلة هي y = 3x - 4 ، عوّض عن x = 2.",
-                    steps: ["y = 3(2) - 4 = 6 - 4 = 2."],
-                    alt: { prompt: "إذا كانت y = 2x + 1 ، فأوجد قيمة y عندما x = 3:", answers: ["7"], solutionText: "7" }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "يتقاضى فني صيانة رسوم كشف ثابتة مقدارها 20 ريالاً بالإضافة إلى 15 ريالاً لكل ساعة عمل h . ما التكلفة الكلية C(h) عندما h = 4 ساعات؟",
-                    answers: ["80"],
-                    hint: "استعمل الصيغة C(h) = 15h + 20 مع h = 4.",
-                    steps: ["C(4) = 15(4) + 20 = 60 + 20 = 80."],
-                    alt: { prompt: "خدمة تكلفتها 10 ريالات مضافاً إليها 5 ريالات لكل قطعة. أوجد التكلفة لـ 6 قطع:", answers: ["40"], solutionText: "40" }
-                  }
-                ]
-              },
-              {
-                id: "s-ch1-l2",
-                title: "الدرس 2: خصائص الدوال",
-                hasGrid: false,
-                summary: "إيجاد المقطعين x و y ، وتحديد التماثل والسلوك الطرفي للدوال وإحداثيات الرأس.",
-                teacherQuery: "عبد الوهاب العوهلي خصائص الدوال ثاني ثانوي رياضيات 2-1",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة 1",
-                    prompt: "أوجد المقطع y للمستقيم y = 4x - 7 :",
-                    answers: ["-7"],
-                    hint: "ضع x = 0 في المعادلة y = 4x - 7.",
-                    steps: ["y = 4(0) - 7 = -7."],
-                    alt: { prompt: "أوجد المقطع y للمستقيم y = 2x + 5 :", answers: ["5"], solutionText: "5" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة 2",
-                    prompt: "أوجد المقطع x للمستقيم y = 3x - 9 :",
-                    answers: ["3"],
-                    hint: "ضع y = 0 : 3x - 9 = 0.",
-                    steps: ["3x = 9 إذن x = 3."],
-                    alt: { prompt: "أوجد المقطع x للمستقيم y = 2x - 8 :", answers: ["4"], solutionText: "4" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة 3",
-                    prompt: "أوجد ميل المستقيم m المار بالنقطتين (-2, 5) و (2, -3):",
-                    answers: ["-2"],
-                    hint: "m = (-3 - 5) / (2 - (-2)) = -8 / 4.",
-                    steps: ["m = -8 / 4 = -2."],
-                    alt: { prompt: "أوجد الميل المار بالنقطتين (1, 4) و (3, 0):", answers: ["-2"], solutionText: "-2" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة 4",
-                    prompt: "للدالة f(x) = -x^2 + 6 ، أوجد الإحداثي x للرأس h :",
-                    answers: ["0"],
-                    hint: "في الصيغة القياسية/الرأسية a(x - h)^2 + k نجد أن h = 0.",
-                    steps: ["f(x) = -1(x - 0)^2 + 6 إذن h = 0."],
-                    alt: { prompt: "للدالة f(x) = x^2 + 4 ، أوجد الإحداثي y للرأس k :", answers: ["4"], solutionText: "4" }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "خزان ماء يحتوي على 120 لتراً ويفرغ بمعدل ثابت قدره 15 لتراً في الدقيقة. بعد كم دقيقة t يصبح الخزان فارغاً تماماً؟",
-                    answers: ["8"],
-                    hint: "حل المعادلة 120 - 15t = 0.",
-                    steps: ["15t = 120 إذن t = 8 دقائق."],
-                    alt: { prompt: "رحلة طولها 90 كم تتناقص المسافة المتبقية بمعدل 30 كم/ساعة. كم ساعة للوصول إلى 0؟", answers: ["3"], solutionText: "3" }
-                  }
-                ]
-              },
-              {
-                id: "s-ch1-l3",
-                title: "الدرس 3: الدوال المعرفة بأكثر من قاعدة",
-                hasGrid: true,
-                summary: "إيجاد قيم الدوال المعرفة بأكثر من قاعدة ودالة أكبر عدد صحيح وتمثيل الأزواج المرتبة (x, y) على الشبكة الإحداثية.",
-                teacherQuery: "عبد الوهاب العوهلي الدوال المعرفة بأكثر من قاعدة ثاني ثانوي رياضيات 2-1",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة 1",
-                    prompt: "إذا كانت f(x) = x + 4 عندما x >= 0 ، فأوجد قيمة f(2):",
-                    answers: ["6"],
-                    hint: "بما أن 2 >= 0 نعوّض في القاعدة x + 4.",
-                    steps: ["f(2) = 2 + 4 = 6."],
-                    alt: { prompt: "إذا كانت f(x) = x + 4 عندما x >= 0 ، فأوجد قيمة f(0):", answers: ["4"], solutionText: "4" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة 2",
-                    prompt: "أوجد الميل m بين النقطتين (1, 3) و (4, 9):",
-                    answers: ["2"],
-                    hint: "m = (9 - 3) / (4 - 1).",
-                    steps: ["m = 6 / 3 = 2."],
-                    alt: { prompt: "أوجد الميل بين النقطتين (2, 4) و (5, 10):", answers: ["2"], solutionText: "2" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة 3",
-                    prompt: "ما قيمة دالة أكبر عدد صحيح [[3.7]] ؟",
-                    answers: ["3"],
-                    hint: "أكبر عدد صحيح أقل من أو يساوي 3.7 هو 3.",
-                    steps: ["[[3.7]] = 3."],
-                    alt: { prompt: "أوجد قيمة [[4.9]] :", answers: ["4"], solutionText: "4" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة 4",
-                    prompt: "للمعادلة y = 2x - 1 ، أوجد قيمة y عندما x = 3 (ثم عيّن النقطة (3, 5) على الشبكة أدناه):",
-                    answers: ["5"],
-                    hint: "y = 2(3) - 1.",
-                    steps: ["y = 6 - 1 = 5."],
-                    alt: { prompt: "للمعادلة y = 2x - 1 ، أوجد قيمة y عندما x = 2:", answers: ["3"], solutionText: "3" }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "رسوم مواقف السيارات 4 ريالات للساعة الأولى وريالان لكل ساعة إضافية. ما المبلغ الكلي لـ 4 ساعات؟",
-                    answers: ["10"],
-                    hint: "احسب 4 + 2 * (4 - 1).",
-                    steps: ["3 ساعات إضافية × 2 = 6 ريالات؛ المجموع = 4 + 6 = 10 ريالات."],
-                    alt: { prompt: "المواقف 4 ريالات للساعة الأولى وريالان لكل ساعة إضافية. المجموع لـ 3 ساعات؟", answers: ["8"], solutionText: "8" }
-                  }
-                ]
-              },
-              {
-                id: "s-ch1-l4",
-                title: "الدرس 4: الدوال الرئيسية والتحويلات الهندسية",
-                hasGrid: true,
-                summary: "التعرف على الدوال الرئيسية ومعاملات الإزاحة (h, k) وتمثيل النقاط المحوّلة على شبكة (x, y).",
-                teacherQuery: "عبد الوهاب العوهلي الدوال الرئيسية والتحويلات الهندسية ثاني ثانوي رياضيات 2-1",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة 1",
-                    prompt: "للدالة g(x) = (x - 2)^2 + 3 ، أوجد الإحداثي x للرأس h :",
-                    answers: ["2"],
-                    hint: "في الصيغة (x - h)^2 + k نجد أن h = 2.",
-                    steps: ["الرأس هو (2, 3) ، إذن h = 2."],
-                    alt: { prompt: "للدالة g(x) = (x - 4)^2 + 1 ، أوجد قيمة h :", answers: ["4"], solutionText: "4" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة 2",
-                    prompt: "للدالة g(x) = (x - 2)^2 + 3 ، أوجد الإحداثي y للرأس k :",
-                    answers: ["3"],
-                    hint: "القيمة k تمثل الإزاحة الرأسية (+3).",
-                    steps: ["الرأس هو (2, 3) ، إذن k = 3."],
-                    alt: { prompt: "للدالة g(x) = (x - 2)^2 + 5 ، أوجد قيمة k :", answers: ["5"], solutionText: "5" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة 3",
-                    prompt: "أوجد ميل المستقيم m للمعادلة y = -3x + 2 :",
-                    answers: ["-3"],
-                    hint: "معامل x في صيغة الميل والمقطع y = mx + b.",
-                    steps: ["m = -3."],
-                    alt: { prompt: "أوجد ميل المستقيم y = 5x - 1 :", answers: ["5"], solutionText: "5" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة 4",
-                    prompt: "إذا كانت f(x) = |x| ، فما قيمة f(-5) ؟",
-                    answers: ["5"],
-                    hint: "القيمة المطلقة للعدد -5 هي 5.",
-                    steps: ["|-5| = 5."],
-                    alt: { prompt: "ما قيمة |-7| ؟", answers: ["7"], solutionText: "7" }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "مسار تربيعي رأسه (1, 4) ويمر بالنقطة (2, 5). ما قيمة y عندما x = 3 باستعمال المعادلة y = (x - 1)^2 + 4 ؟",
-                    answers: ["8"],
-                    hint: "عوّض عن x = 3 في المقدار (3 - 1)^2 + 4.",
-                    steps: ["y = (2)^2 + 4 = 4 + 4 = 8."],
-                    alt: { prompt: "باستعمال y = (x - 1)^2 + 4 ، أوجد قيمة y عندما x = 2:", answers: ["5"], solutionText: "5" }
-                  }
-                ]
-              },
-              {
-                id: "s-ch1-l5",
-                title: "الدرس 5: تمثيل المتباينات الخطية بيانياً",
-                hasGrid: true,
-                summary: "تمثيل المتباينات الخطية على شبكة الإحداثيات (x, y) واختبار النقاط على المستقيم الحدودي.",
-                teacherQuery: "عبد الوهاب العوهلي تمثيل المتباينات الخطية بيانيا ثاني ثانوي رياضيات 2-1",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة 1",
-                    prompt: "للمستقيم الحدودي y = 2x + 1 ، أوجد قيمة y عندما x = 2:",
-                    answers: ["5"],
-                    hint: "عوّض عن x = 2 في 2x + 1.",
-                    steps: ["y = 2(2) + 1 = 5."],
-                    alt: { prompt: "للمعادلة y = 2x + 1 ، أوجد قيمة y عندما x = 1:", answers: ["3"], solutionText: "3" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة 2",
-                    prompt: "أوجد ميل المستقيم الحدودي m للمعادلة 3x + y = 6 :",
-                    answers: ["-3"],
-                    hint: "اكتب المعادلة على الصورة y = -3x + 6.",
-                    steps: ["y = -3x + 6 إذن الميل m = -3."],
-                    alt: { prompt: "أوجد ميل المستقيم 2x + y = 4 :", answers: ["-2"], solutionText: "-2" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة 3",
-                    prompt: "احسب قيمة المقدار 2x + y عند النقطة (2, 3):",
-                    answers: ["7"],
-                    hint: "2(2) + 3 = 4 + 3.",
-                    steps: ["2(2) + 3 = 7."],
-                    alt: { prompt: "احسب قيمة x + 2y عند النقطة (1, 3):", answers: ["7"], solutionText: "7" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة 4",
-                    prompt: "للمستقيم y = x - 2 ، أوجد قيمة y عندما x = 4:",
-                    answers: ["2"],
-                    hint: "4 - 2 = 2.",
-                    steps: ["y = 4 - 2 = 2."],
-                    alt: { prompt: "للمستقيم y = x - 2 ، أوجد قيمة y عندما x = 5:", answers: ["3"], solutionText: "3" }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "سعر الدفتر x يساوي 3 ريالات وسعر القلم y يساوي ريالين. إذا اشترت طالبة دفترين x = 2 و 3 أقلام y = 3 ، فما المبلغ الكلي؟",
-                    answers: ["12"],
-                    hint: "احسب 3(2) + 2(3).",
-                    steps: ["3(2) + 2(3) = 6 + 6 = 12."],
-                    alt: { prompt: "احسب 3(1) + 2(4) :", answers: ["11"], solutionText: "11" }
-                  }
-                ]
-              },
-              {
-                id: "s-ch1-l6",
-                title: "الدرس 6: أنظمة المتباينات الخطية بيانياً",
-                hasGrid: true,
-                summary: "تحليل أنظمة المتباينات الخطية وتحديد نقاط التقاطع والحدود على شبكة (x, y).",
-                teacherQuery: "عبد الوهاب العوهلي أنظمة المتباينات الخطية بيانيا ثاني ثانوي رياضيات 2-1",
-                exercises: [
-                  {
-                    type: "numeric",
-                    label: "مسألة 1",
-                    prompt: "أوجد الإحداثي x لنقطة تقاطع المستقيمين y = x + 1 و y = 5 :",
-                    answers: ["4"],
-                    hint: "ساوِ x + 1 = 5.",
-                    steps: ["x + 1 = 5 إذن x = 4."],
-                    alt: { prompt: "حل المعادلة x + 2 = 6 :", answers: ["4"], solutionText: "4" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة 2",
-                    prompt: "أوجد ميل المستقيم m للمعادلة y = (1/2)x + 3 (اكتبها بصورة عشرية مثل 0.5):",
-                    answers: ["0.5"],
-                    hint: "1/2 بالصورة العشرية يساوي 0.5.",
-                    steps: ["m = 1/2 = 0.5."],
-                    alt: { prompt: "أوجد ميل المستقيم y = (1/4)x + 1 بالصورة العشرية:", answers: ["0.25"], solutionText: "0.25" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة 3",
-                    prompt: "احسب قيمة x + y عند النقطة (3, 4):",
-                    answers: ["7"],
-                    hint: "3 + 4 = 7.",
-                    steps: ["3 + 4 = 7."],
-                    alt: { prompt: "احسب قيمة x + y عند النقطة (5, 2):", answers: ["7"], solutionText: "7" }
-                  },
-                  {
-                    type: "numeric",
-                    label: "مسألة 4",
-                    prompt: "للمعادلة y = -2x + 10 ، أوجد قيمة y عندما x = 3:",
-                    answers: ["4"],
-                    hint: "-2(3) + 10 = -6 + 10.",
-                    steps: ["y = -6 + 10 = 4."],
-                    alt: { prompt: "للمعادلة y = -2x + 10 ، أوجد قيمة y عندما x = 2:", answers: ["6"], solutionText: "6" }
-                  },
-                  {
-                    type: "higher",
-                    label: "تفكير عليا • مسألة لفظية",
-                    prompt: "خطة مذاكرة تتطلب x = 3 ساعات للجبر و y = 4 ساعات للهندسة. ما مجموع الساعات x + y ؟",
-                    answers: ["7"],
-                    hint: "اجمع 3 + 4.",
-                    steps: ["3 + 4 = 7 ساعات."],
-                    alt: { prompt: "إذا كانت x = 5 و y = 2 ، فأوجد x + y :", answers: ["7"], solutionText: "7" }
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      }
+    const platformData = {
+      g4: [
+        { title: "الفصل الأول: القيمة المنزلية", count: 6, sample: "القيمة المنزلية ضمن مئات الألوف، مقارنة الأعداد، ترتيب الأعداد" },
+        { title: "الفصل الثاني: الجمع والطرح", count: 6, sample: "خصائص الجمع وقواعد الطرح، تقدير المجموع والفرق، الجمع والطرح" },
+        { title: "الفصل الثالث: تنظيم البيانات وعرضها وتفسيرها", count: 5, sample: "جمع البيانات وتنظيمها، خطة تمثيل البيانات، التمثيل بالنقاط والمنوال" },
+        { title: "الفصل الرابع: الأنماط والجبر", count: 5, sample: "العبارات والجمل العددية، تمثيل الجمل العددية، جداول الدوال" },
+        { title: "الفصل الخامس: الضرب في عدد من رقم واحد", count: 5, sample: "تقدير نواتج الضرب، ضرب عدد من رقمين في عدد من رقم واحد" },
+        { title: "الفصل السادس: الضرب في عدد من رقمين", count: 6, sample: "الضرب في مضاعفات العشرة، تقدير نواتج الضرب، ضرب عدد من رقمين في عدد من رقمين" }
+      ],
+      g2m: [
+        { title: "الفصل الأول: الأعداد النسبية", count: 6, sample: "الأعداد النسبية، مقارنة الأعداد النسبية وترتيبها، ضرب وقسمة الأعداد النسبية" },
+        { title: "الفصل الثاني: الأعداد الحقيقية ونظرية فيثاغورس", count: 6, sample: "الجذور التربيعية، تقدير الجذور التربيعية، نظرية فيثاغورس" },
+        { title: "الفصل الثالث: التناسب والتشابه", count: 6, sample: "العلاقات المتناسبة وغير المتناسبة، معدل التغير، التناسب المئوي" },
+        { title: "الفصل الرابع: النسبة المئوية", count: 6, sample: "إيجاد النسب المئوية ذهنياً، النسبة المئوية والتقدير، الجبر: المعادلة المئوية" },
+        {
+          title: "الفصل الخامس: الهندسة والاستدلال المكاني",
+          count: 7,
+          lessons: [
+            "علاقات الزوايا والمستقيمات",
+            "المثلثات",
+            "استراتيجية حل المسألة (التبرير المنطقي)",
+            "المضلعات والزوايا",
+            "الانعكاس",
+            "الدوران",
+            "الانسحاب"
+          ]
+        }
+      ],
+      g2s: [
+        { title: "الفصل الأول: الدوال والمتباينات", count: 6, sample: "خصائص الأعداد الحقيقية، العلاقات والدوال، دوال خاصة، تمثيل المتباينات الخطية" },
+        {
+          title: "الفصل الثاني: المصفوفات",
+          count: 7,
+          sample: "مقدمة في المصفوفات، العمليات على المصفوفات، ضرب المصفوفات، المحددات وقاعدة كرامر",
+          hasMatricesDemo: true
+        },
+        { title: "الفصل الثالث: كثيرات الحدود ودوالها", count: 7, sample: "الأعداد المركبة، القانون العام والمميز، العمليات على كثيرات الحدود، حل معادلات كثيرات الحدود" },
+        { title: "الفصل الرابع: العلاقات والدوال العكسية والجذرية", count: 6, sample: "العمليات على الدوال، العلاقات والدوال العكسية، دوال ومتباينات الجذر التربيعي" }
+      ]
     };
 
-    let currentGradeKey = "elem4";
-    let currentChapterIndex = 0;
-    let currentLessonIndex = 0;
-    const gridPointsByLesson = {};
+    function renderBigMatrix(rows) {
+      if (!Array.isArray(rows) || rows.length === 0) return "";
+      const colsCount = rows[0].length;
+      const cellsHtml = rows
+        .flat()
+        .map((cell) => `<span class="math-matrix-cell">${cell}</span>`)
+        .join("");
 
-    function normalizeAnswer(val) {
-      return String(val || "")
-        .trim()
-        .toLowerCase()
-        .replace(/[٠-٩]/g, d => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)])
-        .replace(/\s+/g, "");
-    }
-
-    function selectGrade(gradeKey) {
-      currentGradeKey = gradeKey;
-      currentChapterIndex = 0;
-      currentLessonIndex = 0;
-
-      const grade = CURRICULUM[gradeKey];
-      document.body.className = grade.themeClass || "";
-
-      document.querySelectorAll(".grade-tab").forEach(tab => {
-        tab.classList.toggle("active", tab.dataset.grade === gradeKey);
-      });
-
-      document.getElementById("chapters-heading").textContent = "فصول " + grade.name;
-      document.getElementById("grade-meta-chip").textContent = grade.chipText;
-
-      renderChaptersAndLessons();
-      renderLessonWorkspace();
-    }
-
-    function selectChapter(idx) {
-      currentChapterIndex = idx;
-      currentLessonIndex = 0;
-      renderChaptersAndLessons();
-      renderLessonWorkspace();
-    }
-
-    function selectLesson(idx) {
-      currentLessonIndex = idx;
-      renderChaptersAndLessons();
-      renderLessonWorkspace();
-    }
-
-    function renderChaptersAndLessons() {
-      const grade = CURRICULUM[currentGradeKey];
-      const chaptersEl = document.getElementById("chapters-container");
-      const lessonsEl = document.getElementById("lessons-container");
-
-      chaptersEl.innerHTML = grade.chapters.map((ch, i) => `
-        <button type="button" class="chapter-btn ${i === currentChapterIndex ? "active" : ""}" onclick="selectChapter(${i})">
-          <span class="ch-num">${ch.num}</span>
-          <span class="ch-name">${ch.title}</span>
-        </button>
-      `).join("");
-
-      const activeChapter = grade.chapters[currentChapterIndex];
-      lessonsEl.innerHTML = activeChapter.lessons.map((les, j) => `
-        <button type="button" class="lesson-pill ${j === currentLessonIndex ? "active" : ""}" onclick="selectLesson(${j})">
-          ${les.title}
-        </button>
-      `).join("");
-    }
-
-    function renderLessonWorkspace() {
-      const grade = CURRICULUM[currentGradeKey];
-      const chapter = grade.chapters[currentChapterIndex];
-      const lesson = chapter.lessons[currentLessonIndex];
-      const workspace = document.getElementById("lesson-workspace");
-      const isSec2 = currentGradeKey === "sec2";
-      const ytUrl = ytSearchUrl(lesson.teacherQuery);
-
-      const exercisesHtml = lesson.exercises.map((ex, idx) => {
-        const isHigher = ex.type === "higher";
-        return `
-          <div class="exercise-card ${isHigher ? "higher-order" : ""}" id="ex-card-${idx}">
-            <div class="ex-top">
-              <span class="ex-badge">${ex.label}</span>
-            </div>
-            <div class="ex-prompt">${ex.prompt}</div>
-            <div class="answer-row">
-              <input
-                type="text"
-                id="ans-input-${idx}"
-                class="ans-input ${isSec2 ? "math-sym" : ""}"
-                placeholder="اكتب الإجابة هنا..."
-                onkeydown="if(event.key==='Enter'){checkExercise(${idx});}"
-              />
-              <button type="button" class="btn btn-primary" onclick="checkExercise(${idx})">
-                تحقق
-              </button>
-              <button type="button" class="btn btn-soft" onclick="toggleSteps(${idx})">
-                خطوات الحل
-              </button>
-            </div>
-            <div id="feedback-${idx}"></div>
-            <div id="steps-${idx}" class="steps-box" style="display:none;">
-              <strong>تلميح: </strong><span>${ex.hint}</span>
-              <ul style="margin:6px 0 0; padding-right:18px;">
-                ${ex.steps.map(s => `<li>${s}</li>`).join("")}
-              </ul>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      const gridHtml = (isSec2 && lesson.hasGrid) ? `
-        <div class="grid-panel">
-          <div class="section-head">
-            <h4 style="margin:0;">شبكة الرسم الإحداثية التفاعلية <span class="math-sym">(x, y)</span></h4>
-            <span class="chip">انقر على الشبكة لتعيين النقاط وتوصيلها</span>
-          </div>
-          <div class="grid-controls">
-            <button type="button" class="btn btn-soft" onclick="undoGridPoint('${lesson.id}')">تراجع عن نقطة</button>
-            <button type="button" class="btn btn-soft" onclick="clearGridPoints('${lesson.id}')">مسح الشبكة</button>
-          </div>
-          <div class="grid-canvas-wrap">
-            <canvas id="coord-canvas-${lesson.id}" class="coord-grid" width="340" height="340"></canvas>
-            <div class="points-list">
-              <strong>النقاط المحددة <span class="math-sym">(x, y)</span>:</strong>
-              <ul id="points-list-${lesson.id}"></ul>
-            </div>
-          </div>
-        </div>
-      ` : "";
-
-      workspace.innerHTML = `
-        <div class="lesson-box">
-          <div class="lesson-title-row">
-            <h3>${lesson.title}</h3>
-            <span class="chip">${chapter.num} • ${chapter.title}</span>
-          </div>
-
-          <div class="summary-card">
-            <h4>ملخص الدرس</h4>
-            <p style="margin:0;">${lesson.summary}</p>
-          </div>
-
-          <div class="yt-direct-card">
-            <div class="yt-meta">
-              <h4>شرح الدرس على يوتيوب</h4>
-              <p>${lesson.teacherQuery}</p>
-            </div>
-            <a
-              href="${ytUrl}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="yt-open-link"
-            >
-              <span>▶</span>
-              <span>فتح الشرح على يوتيوب</span>
-            </a>
-          </div>
-
-          <h4 class="exercises-heading">تمارين الدرس</h4>
-          ${exercisesHtml}
-          ${gridHtml}
-        </div>
+      return `
+        <span class="math-matrix-box" aria-label="مصفوفة">
+          <span class="math-matrix-bracket left"></span>
+          <span class="math-matrix-grid" style="grid-template-columns: repeat(${colsCount}, auto);">
+            ${cellsHtml}
+          </span>
+          <span class="math-matrix-bracket right"></span>
+        </span>
       `;
-
-      if (isSec2 && lesson.hasGrid) {
-        initCoordGrid(lesson.id);
-      }
     }
 
-    function checkExercise(idx) {
-      const grade = CURRICULUM[currentGradeKey];
-      const chapter = grade.chapters[currentChapterIndex];
-      const lesson = chapter.lessons[currentLessonIndex];
-      const ex = lesson.exercises[idx];
-      const inputEl = document.getElementById("ans-input-" + idx);
-      const fbEl = document.getElementById("feedback-" + idx);
-      const isSec2 = currentGradeKey === "sec2";
-
-      const userVal = normalizeAnswer(inputEl.value);
-      const accepted = ex.answers.map(a => normalizeAnswer(a));
-
-      if (!userVal) {
-        fbEl.innerHTML = `<div class="feedback diag">الرجاء كتابة إجابة أولاً.</div>`;
-        return;
-      }
-
-      if (accepted.includes(userVal)) {
-        fbEl.innerHTML = `
-          <div class="feedback ok">
-            <strong>إجابة صحيحة! أحسنتِ.</strong>
-          </div>
-        `;
-      } else {
-        const altId = `alt-box-${idx}`;
-        fbEl.innerHTML = `
-          <div class="feedback diag">
-            <strong>تغذية راجعة تشخيصية: </strong>
-            <span>${ex.hint}</span>
-            <div style="margin-top:8px;">
-              <button type="button" class="btn btn-soft" onclick="showAltQuestion(${idx})">
-                جرّب سؤالاً بديلاً
-              </button>
-            </div>
-            <div id="${altId}" style="display:none;" class="alt-box">
-              <div style="font-weight:700; margin-bottom:6px;">${ex.alt.prompt}</div>
-              <div class="answer-row">
-                <input type="text" id="alt-input-${idx}" class="ans-input ${isSec2 ? "math-sym" : ""}" placeholder="إجابة السؤال البديل..." />
-                <button type="button" class="btn btn-primary" onclick="checkAltQuestion(${idx})">
-                  تحقق من البديل
-                </button>
-              </div>
-              <div id="alt-feedback-${idx}" style="margin-top:8px;"></div>
-            </div>
-          </div>
-        `;
-      }
-    }
-
-    function showAltQuestion(idx) {
-      const box = document.getElementById("alt-box-" + idx);
-      if (box) box.style.display = "block";
-    }
-
-    function checkAltQuestion(idx) {
-      const grade = CURRICULUM[currentGradeKey];
-      const chapter = grade.chapters[currentChapterIndex];
-      const lesson = chapter.lessons[currentLessonIndex];
-      const alt = lesson.exercises[idx].alt;
-      const val = normalizeAnswer(document.getElementById("alt-input-" + idx).value);
-      const fb = document.getElementById("alt-feedback-" + idx);
-
-      if (alt.answers.map(a => normalizeAnswer(a)).includes(val)) {
-        fb.innerHTML = `<span style="color:#065f46; font-weight:700;">ممتاز! إجابة صحيحة. </span><span>${alt.solutionText}</span>`;
-      } else {
-        fb.innerHTML = `<span style="color:#92400e; font-weight:700;">الحل: </span><span>${alt.solutionText}</span>`;
-      }
-    }
-
-    function toggleSteps(idx) {
-      const el = document.getElementById("steps-" + idx);
+    function renderGradePanel(containerId, chapters) {
+      const el = document.getElementById(containerId);
       if (!el) return;
-      el.style.display = el.style.display === "none" ? "block" : "none";
+
+      el.innerHTML = chapters
+        .map((ch) => {
+          const extraList = Array.isArray(ch.lessons)
+            ? `<ul class="lessons-list">${ch.lessons.map((l) => `<li>${l}</li>`).join("")}</ul>`
+            : `<p>${ch.sample || ""} (عدد الدروس: ${ch.count})</p>`;
+
+          const matrixBlock = ch.hasMatricesDemo
+            ? `
+              <div class="matrix-example">
+                <strong>مثال على تنسيق المصفوفات:</strong>
+                ${renderBigMatrix([[-8, 2, 6]])}
+                <span>+</span>
+                ${renderBigMatrix([[11, -7, 1]])}
+              </div>
+            `
+            : "";
+
+          return `
+            <article class="chapter-card">
+              <h3 class="chapter-title">${ch.title}</h3>
+              ${extraList}
+              ${matrixBlock}
+            </article>
+          `;
+        })
+        .join("");
     }
 
-    function initCoordGrid(lessonId) {
-      if (!gridPointsByLesson[lessonId]) {
-        gridPointsByLesson[lessonId] = [];
-      }
-      const canvas = document.getElementById("coord-canvas-" + lessonId);
-      if (!canvas) return;
+    renderGradePanel("g4", platformData.g4);
+    renderGradePanel("g2m", platformData.g2m);
+    renderGradePanel("g2s", platformData.g2s);
 
-      canvas.onclick = function (e) {
-        const rect = canvas.getBoundingClientRect();
-        const scaleX = canvas.width / rect.width;
-        const scaleY = canvas.height / rect.height;
-        const px = (e.clientX - rect.left) * scaleX;
-        const py = (e.clientY - rect.top) * scaleY;
-
-        const range = 6;
-        const step = canvas.width / (range * 2);
-        const cx = canvas.width / 2;
-        const cy = canvas.height / 2;
-
-        const gx = Math.round((px - cx) / step);
-        const gy = Math.round((cy - py) / step);
-
-        if (gx >= -range && gx <= range && gy >= -range && gy <= range) {
-          gridPointsByLesson[lessonId].push({ x: gx, y: gy });
-          drawCoordGrid(lessonId);
-        }
-      };
-
-      drawCoordGrid(lessonId);
-    }
-
-    function undoGridPoint(lessonId) {
-      if (gridPointsByLesson[lessonId] && gridPointsByLesson[lessonId].length) {
-        gridPointsByLesson[lessonId].pop();
-        drawCoordGrid(lessonId);
-      }
-    }
-
-    function clearGridPoints(lessonId) {
-      gridPointsByLesson[lessonId] = [];
-      drawCoordGrid(lessonId);
-    }
-
-    function drawCoordGrid(lessonId) {
-      const canvas = document.getElementById("coord-canvas-" + lessonId);
-      const listEl = document.getElementById("points-list-" + lessonId);
-      if (!canvas) return;
-
-      const ctx = canvas.getContext("2d");
-      const range = 6;
-      const step = canvas.width / (range * 2);
-      const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      ctx.strokeStyle = "#e2e8f0";
-      ctx.lineWidth = 1;
-      for (let i = -range; i <= range; i++) {
-        const pos = cx + i * step;
-        ctx.beginPath();
-        ctx.moveTo(pos, 0);
-        ctx.lineTo(pos, canvas.height);
-        ctx.stroke();
-
-        const hpos = cy + i * step;
-        ctx.beginPath();
-        ctx.moveTo(0, hpos);
-        ctx.lineTo(canvas.width, hpos);
-        ctx.stroke();
-      }
-
-      ctx.strokeStyle = "#0f172a";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(0, cy);
-      ctx.lineTo(canvas.width, cy);
-      ctx.moveTo(cx, 0);
-      ctx.lineTo(cx, canvas.height);
-      ctx.stroke();
-
-      ctx.fillStyle = "#0f172a";
-      ctx.font = "bold 12px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText("x", canvas.width - 14, cy - 6);
-      ctx.fillText("y", cx + 6, 14);
-
-      const pts = gridPointsByLesson[lessonId] || [];
-      if (pts.length > 1) {
-        ctx.strokeStyle = "#2563eb";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        pts.forEach((pt, idx) => {
-          const sx = cx + pt.x * step;
-          const sy = cy - pt.y * step;
-          if (idx === 0) ctx.moveTo(sx, sy);
-          else ctx.lineTo(sx, sy);
-        });
-        ctx.stroke();
-      }
-
-      pts.forEach(pt => {
-        const sx = cx + pt.x * step;
-        const sy = cy - pt.y * step;
-        ctx.fillStyle = "#dc2626";
-        ctx.beginPath();
-        ctx.arc(sx, sy, 5, 0, Math.PI * 2);
-        ctx.fill();
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        const target = document.getElementById(btn.dataset.target);
+        if (target) target.classList.add("active");
       });
-
-      if (listEl) {
-        listEl.innerHTML = pts.length
-          ? pts.map((pt, i) => `<li>P${i + 1}: (${pt.x}, ${pt.y})</li>`).join("")
-          : `<li style="color:#64748b;">لم يتم تحديد نقاط بعد</li>`;
-      }
-    }
-
-    selectGrade("elem4");
+    });
   </script>
 </body>
 </html>

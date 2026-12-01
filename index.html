@@ -3,292 +3,1573 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة عباقرة الرياضيات</title>
+  <title>منصة عباقرة الرياضيات - أ. عائشة جعبور</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
-      --accent: #0ea5e9;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #dbeafe;
+      --accent: #0284c7;
       --text: #0f172a;
       --muted: #475569;
-      --border: #e2e8f0;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
     }
 
-    * {
-      box-sizing: border-box;
+    body.theme-g4 {
+      --bg: #fff1f6;
+      --surface: #ffffff;
+      --primary: #db2777;
+      --primary-light: #fce7f3;
+      --accent: #ec4899;
+      --border: #f9a8d4;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(244, 114, 182, 0.14) 0 18px, transparent 19px),
+        radial-gradient(circle at 88% 24%, rgba(236, 72, 153, 0.12) 0 24px, transparent 25px),
+        radial-gradient(circle at 20% 82%, rgba(249, 168, 212, 0.18) 0 20px, transparent 21px);
     }
 
+    body.theme-m2 {
+      --bg: #f0fdf4;
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --accent: #0d9488;
+      --border: #99f6e4;
+    }
+
+    body.theme-h2 {
+      --bg: #eef2ff;
+      --primary: #312e81;
+      --primary-light: #e0e7ff;
+      --accent: #4338ca;
+      --border: #c7d2fe;
+    }
+
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
     body {
       margin: 0;
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.7;
+      transition: background-color 0.25s ease;
+      min-height: 100vh;
     }
 
     header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #fff;
-      padding: 24px 20px;
-      text-align: center;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+      padding: 18px 24px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
 
-    header h1 {
-      margin: 0 0 6px;
-      font-size: 1.8rem;
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    header p {
-      margin: 0;
-      opacity: 0.92;
-      font-size: 1rem;
+    .brand h1 { margin: 0; font-size: 1.45rem; font-weight: 900; }
+    .brand p { margin: 2px 0 0; font-size: 0.92rem; opacity: 0.95; }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
+
+    .pill {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-header {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .btn-header:hover { transform: translateY(-1px); }
 
     .container {
-      max-width: 1050px;
+      max-width: 1180px;
       margin: 24px auto;
-      padding: 0 16px 40px;
+      padding: 0 18px 48px;
     }
 
-    .tabs {
+    .breadcrumb {
       display: flex;
-      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-
-    .tab-btn {
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: var(--surface);
+      padding: 12px 16px;
+      border-radius: 14px;
       border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      font-weight: 700;
+      font-size: 0.95rem;
     }
 
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
+    .crumb-btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: none;
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s, border-color 0.18s;
+    }
+
+    .stage-card { cursor: pointer; position: relative; overflow: hidden; }
+    .stage-card:hover { transform: translateY(-4px); }
+    .stage-card.g4 { border-color: #f472b6; background: linear-gradient(180deg, #fff, #fdf2f8); }
+    .stage-card.m2 { border-color: #2dd4bf; background: linear-gradient(180deg, #fff, #f0fdfa); }
+    .stage-card.h2 { border-color: #818cf8; background: linear-gradient(180deg, #fff, #eef2ff); }
+
+    .stage-icon { font-size: 2.3rem; margin-bottom: 8px; display: block; }
+    .stage-card h2 { margin: 0 0 6px; font-size: 1.3rem; font-weight: 900; }
+    .stage-card p { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .chapter-card, .lesson-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .chapter-card:hover, .lesson-card:hover {
+      transform: translateY(-3px);
       border-color: var(--primary);
     }
 
-    .panel {
-      display: none;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    .lesson-status {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      align-self: flex-start;
     }
+    .status-done { background: var(--success-bg); color: var(--success); }
+    .status-pending { background: #f1f5f9; color: var(--muted); }
 
-    .panel.active {
-      display: block;
-    }
-
-    .chapter-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
-      background: #fafcff;
-    }
-
-    .chapter-title {
-      margin: 0 0 10px;
-      color: var(--primary-dark);
-      font-size: 1.15rem;
-    }
-
-    .lessons-list {
-      margin: 0;
-      padding-right: 20px;
-    }
-
-    .lessons-list li {
-      margin-bottom: 6px;
-    }
-
-    /* تنسيق المصفوفات بأقواس كبيرة واضحة */
-    .matrix-example {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 10px;
-      background: #f1f5f9;
+    .lesson-header {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
       display: flex;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
     }
 
-    .math-matrix-box {
+    .yt-btn {
+      background: #dc2626;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
-      direction: ltr;
-      margin: 6px 8px;
-      vertical-align: middle;
-      font-family: "Times New Roman", "Segoe UI", sans-serif;
+      gap: 8px;
     }
 
-    .math-matrix-bracket {
-      width: 12px;
-      align-self: stretch;
-      border-top: 3px solid currentColor;
-      border-bottom: 3px solid currentColor;
+    .problem-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
     }
 
-    .math-matrix-bracket.left {
-      border-left: 3px solid currentColor;
-      border-right: none;
-      margin-right: 6px;
-    }
-
-    .math-matrix-bracket.right {
-      border-right: 3px solid currentColor;
-      border-left: none;
-      margin-left: 6px;
-    }
-
-    .math-matrix-grid {
-      display: grid;
-      gap: 6px 14px;
-      padding: 4px 2px;
+    .problem-title {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
-      justify-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .problem-num {
+      font-weight: 900;
       font-size: 1.08rem;
+      color: var(--primary);
+    }
+
+    .problem-text {
+      font-size: 1.1rem;
       font-weight: 700;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .ltr-math {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-weight: 700;
+      background: #f8fafc;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* أقواس المصفوفات الكبيرة */
+    .matrix-wrap {
+      display: inline-flex;
+      align-items: stretch;
+      direction: ltr;
+      vertical-align: middle;
+      margin: 6px 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-weight: 700;
+    }
+    .matrix-bracket-left {
+      width: 10px;
+      border-top: 3px solid #0f172a;
+      border-bottom: 3px solid #0f172a;
+      border-left: 3px solid #0f172a;
+    }
+    .matrix-bracket-right {
+      width: 10px;
+      border-top: 3px solid #0f172a;
+      border-bottom: 3px solid #0f172a;
+      border-right: 3px solid #0f172a;
+    }
+    .matrix-grid {
+      display: grid;
+      gap: 6px 16px;
+      padding: 6px 10px;
+      text-align: center;
+      font-size: 1.05rem;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .option-btn {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .option-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+    .option-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+    .option-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-secondary {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .steps-box {
+      margin-top: 12px;
+      background: #f8fafc;
+      border-right: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 10px;
+      display: none;
+      line-height: 1.75;
+      font-weight: 600;
+    }
+
+    .feedback-msg {
+      margin-top: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    /* الشبكة التفاعلية للرسم البياني والتحويلات */
+    .canvas-box {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0;
+      text-align: center;
+    }
+    canvas.math-grid {
+      background: #ffffff;
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      cursor: crosshair;
+      max-width: 100%;
+      touch-action: none;
+    }
+
+    /* النوافذ المنبثقة */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 560px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .modal h3 { margin-top: 0; color: var(--primary); font-weight: 900; }
+    .input-field {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    table.report-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    table.report-table th, table.report-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: center;
+    }
+    table.report-table th {
+      background: var(--primary-light);
+      color: var(--primary);
     }
   </style>
 </head>
 <body>
+
   <header>
-    <h1>منصة عباقرة الرياضيات</h1>
-    <p>محتوى تعليمي منظم للصفوف: الرابع الابتدائي، الثاني المتوسط، والثاني الثانوي</p>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>منصة عباقرة الرياضيات</h1>
+        <p>إعداد المعلمة: أ. عائشة جعبور • المنهج السعودي التفاعلي</p>
+      </div>
+      <div class="header-actions">
+        <span class="pill" id="weekBadge">📅 الأسبوع الدراسي الحالي</span>
+        <span class="pill" id="studentBadge">👩‍🎓 الطالبة: زائرة</span>
+        <button class="btn-header" onclick="openStudentModal()">تسجيل الدخول الأسبوعي</button>
+        <button class="btn-header" onclick="openTeacherModal()">سجل إنجاز الطالبات</button>
+      </div>
+    </div>
   </header>
 
   <main class="container">
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-target="g4">الصف الرابع الابتدائي (6 فصول - 33 درسًا)</button>
-      <button class="tab-btn" data-target="g2m">الصف الثاني المتوسط (5 فصول - 31 درسًا)</button>
-      <button class="tab-btn" data-target="g2s">الصف الثاني الثانوي (4 فصول - 26 درسًا)</button>
-    </div>
-
-    <section id="g4" class="panel active"></section>
-    <section id="g2m" class="panel"></section>
-    <section id="g2s" class="panel"></section>
+    <nav class="breadcrumb" id="breadcrumb"></nav>
+    <section id="appView"></section>
   </main>
 
-  <script>
-    const platformData = {
-      g4: [
-        { title: "الفصل الأول: القيمة المنزلية", count: 6, sample: "القيمة المنزلية ضمن مئات الألوف، مقارنة الأعداد، ترتيب الأعداد" },
-        { title: "الفصل الثاني: الجمع والطرح", count: 6, sample: "خصائص الجمع وقواعد الطرح، تقدير المجموع والفرق، الجمع والطرح" },
-        { title: "الفصل الثالث: تنظيم البيانات وعرضها وتفسيرها", count: 5, sample: "جمع البيانات وتنظيمها، خطة تمثيل البيانات، التمثيل بالنقاط والمنوال" },
-        { title: "الفصل الرابع: الأنماط والجبر", count: 5, sample: "العبارات والجمل العددية، تمثيل الجمل العددية، جداول الدوال" },
-        { title: "الفصل الخامس: الضرب في عدد من رقم واحد", count: 5, sample: "تقدير نواتج الضرب، ضرب عدد من رقمين في عدد من رقم واحد" },
-        { title: "الفصل السادس: الضرب في عدد من رقمين", count: 6, sample: "الضرب في مضاعفات العشرة، تقدير نواتج الضرب، ضرب عدد من رقمين في عدد من رقمين" }
-      ],
-      g2m: [
-        { title: "الفصل الأول: الأعداد النسبية", count: 6, sample: "الأعداد النسبية، مقارنة الأعداد النسبية وترتيبها، ضرب وقسمة الأعداد النسبية" },
-        { title: "الفصل الثاني: الأعداد الحقيقية ونظرية فيثاغورس", count: 6, sample: "الجذور التربيعية، تقدير الجذور التربيعية، نظرية فيثاغورس" },
-        { title: "الفصل الثالث: التناسب والتشابه", count: 6, sample: "العلاقات المتناسبة وغير المتناسبة، معدل التغير، التناسب المئوي" },
-        { title: "الفصل الرابع: النسبة المئوية", count: 6, sample: "إيجاد النسب المئوية ذهنياً، النسبة المئوية والتقدير، الجبر: المعادلة المئوية" },
-        {
-          title: "الفصل الخامس: الهندسة والاستدلال المكاني",
-          count: 7,
-          lessons: [
-            "علاقات الزوايا والمستقيمات",
-            "المثلثات",
-            "استراتيجية حل المسألة (التبرير المنطقي)",
-            "المضلعات والزوايا",
-            "الانعكاس",
-            "الدوران",
-            "الانسحاب"
-          ]
-        }
-      ],
-      g2s: [
-        { title: "الفصل الأول: الدوال والمتباينات", count: 6, sample: "خصائص الأعداد الحقيقية، العلاقات والدوال، دوال خاصة، تمثيل المتباينات الخطية" },
-        {
-          title: "الفصل الثاني: المصفوفات",
-          count: 7,
-          sample: "مقدمة في المصفوفات، العمليات على المصفوفات، ضرب المصفوفات، المحددات وقاعدة كرامر",
-          hasMatricesDemo: true
-        },
-        { title: "الفصل الثالث: كثيرات الحدود ودوالها", count: 7, sample: "الأعداد المركبة، القانون العام والمميز، العمليات على كثيرات الحدود، حل معادلات كثيرات الحدود" },
-        { title: "الفصل الرابع: العلاقات والدوال العكسية والجذرية", count: 6, sample: "العمليات على الدوال، العلاقات والدوال العكسية، دوال ومتباينات الجذر التربيعي" }
-      ]
-    };
+  <!-- نافذة تسجيل دخول الطالبة الأسبوعي -->
+  <div class="modal-backdrop" id="studentModal">
+    <div class="modal">
+      <h3>🦋 تسجيل الدخول الأسبوعي للمنصة</h3>
+      <p style="color: var(--muted); font-weight: 600;">
+        مرحباً بكِ يا مبدعة! يُجدد التحقق تلقائياً كل أسبوع لضمان متابعة إنجازكِ المستمر في الدروس.
+      </p>
+      <label style="font-weight: 800; display:block; margin-bottom:6px;">اسم الطالبة الثلاثي:</label>
+      <input type="text" id="studentNameInput" class="input-field" placeholder="اكتبي اسمكِ الثلاثي هنا..." />
+      <label style="font-weight: 800; display:block; margin-bottom:6px;">الصف الدراسي:</label>
+      <select id="studentGradeInput" class="input-field">
+        <option value="g4">الصف الرابع الابتدائي</option>
+        <option value="m2">الصف الثاني المتوسط</option>
+        <option value="h2">الصف الثاني الثانوي</option>
+      </select>
+      <button class="btn-primary" onclick="saveStudentSession()">بدء التحدي الأسبوعي</button>
+    </div>
+  </div>
 
-    function renderBigMatrix(rows) {
-      if (!Array.isArray(rows) || rows.length === 0) return "";
-      const colsCount = rows[0].length;
-      const cellsHtml = rows
-        .flat()
-        .map((cell) => `<span class="math-matrix-cell">${cell}</span>`)
-        .join("");
+  <!-- نافذة سجل إنجاز الطالبات للمعلمة -->
+  <div class="modal-backdrop" id="teacherModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>📊 سجل المتابعة الأسبوعي للطالبات</h3>
+        <button class="btn-secondary" onclick="closeModal('teacherModal')">إغلاق</button>
+      </div>
+      <p id="teacherWeekInfo" style="font-weight:700; color:var(--muted);"></p>
+      <div id="teacherReportContainer"></div>
+      <div style="margin-top:14px; display:flex; gap:10px;">
+        <button class="btn-primary" onclick="copyTeacherReport()">نسخ التقرير الأسبوعي للمشاركة</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* =========================================================
+   1. إدارة الجلسات والتحقق الأسبوعي الإلزامي وحفظ الأسماء
+   ========================================================= */
+function getCurrentWeekKey() {
+  const now = new Date();
+  const startOfYear = new Date(now.getFullYear(), 0, 1);
+  const days = Math.floor((now - startOfYear) / (24 * 60 * 60 * 1000));
+  const weekNum = Math.ceil((days + startOfYear.getDay() + 1) / 7);
+  return `${now.getFullYear()}-W${weekNum}`;
+}
+
+const CURRENT_WEEK = getCurrentWeekKey();
+let appState = {
+  stageId: null,
+  chapterIdx: null,
+  lessonIdx: null,
+  altSeed: {},
+  currentStudent: null
+};
+
+function loadRegistry() {
+  try {
+    return JSON.parse(localStorage.getItem('math_geniuses_registry') || '{"students":{}}');
+  } catch (e) {
+    return { students: {} };
+  }
+}
+
+function saveRegistry(reg) {
+  localStorage.setItem('math_geniuses_registry', JSON.stringify(reg));
+}
+
+function checkWeeklyLogin() {
+  document.getElementById('weekBadge').textContent = `📅 رمز الأسبوع: ${CURRENT_WEEK}`;
+  const savedActive = JSON.parse(localStorage.getItem('math_geniuses_active_session') || 'null');
+  if (!savedActive || savedActive.week !== CURRENT_WEEK || !savedActive.name) {
+    document.getElementById('studentModal').classList.add('active');
+  } else {
+    appState.currentStudent = savedActive;
+    updateHeaderStudent();
+  }
+}
+
+function openStudentModal() {
+  const savedActive = JSON.parse(localStorage.getItem('math_geniuses_active_session') || 'null');
+  if (savedActive && savedActive.name) {
+    document.getElementById('studentNameInput').value = savedActive.name;
+    document.getElementById('studentGradeInput').value = savedActive.grade || 'g4';
+  }
+  document.getElementById('studentModal').classList.add('active');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+}
+
+function saveStudentSession() {
+  const name = document.getElementById('studentNameInput').value.trim();
+  const grade = document.getElementById('studentGradeInput').value;
+  if (!name) {
+    alert('فضلاً اكتبي اسمكِ الثلاثي أولاً.');
+    return;
+  }
+  const session = {
+    name,
+    grade,
+    week: CURRENT_WEEK,
+    lastCheckIn: new Date().toLocaleDateString('ar-SA')
+  };
+  localStorage.setItem('math_geniuses_active_session', JSON.stringify(session));
+  appState.currentStudent = session;
+
+  const reg = loadRegistry();
+  if (!reg.students[name]) {
+    reg.students[name] = { name, grade, weeks: {} };
+  }
+  reg.students[name].grade = grade;
+  if (!reg.students[name].weeks[CURRENT_WEEK]) {
+    reg.students[name].weeks[CURRENT_WEEK] = {
+      checkedIn: true,
+      date: session.lastCheckIn,
+      completedLessons: [],
+      score: 0
+    };
+  }
+  saveRegistry(reg);
+  updateHeaderStudent();
+  closeModal('studentModal');
+  render();
+}
+
+function updateHeaderStudent() {
+  if (appState.currentStudent) {
+    document.getElementById('studentBadge').textContent = `👩‍🎓 الطالبة: ${appState.currentStudent.name}`;
+  }
+}
+
+function recordStudentProgress(lessonKey, points) {
+  if (!appState.currentStudent) return;
+  const reg = loadRegistry();
+  const name = appState.currentStudent.name;
+  if (!reg.students[name]) {
+    reg.students[name] = { name, grade: appState.currentStudent.grade, weeks: {} };
+  }
+  if (!reg.students[name].weeks[CURRENT_WEEK]) {
+    reg.students[name].weeks[CURRENT_WEEK] = {
+      checkedIn: true,
+      date: new Date().toLocaleDateString('ar-SA'),
+      completedLessons: [],
+      score: 0
+    };
+  }
+  const weekRec = reg.students[name].weeks[CURRENT_WEEK];
+  weekRec.score += points;
+  if (!weekRec.completedLessons.includes(lessonKey)) {
+    weekRec.completedLessons.push(lessonKey);
+  }
+  saveRegistry(reg);
+}
+
+function openTeacherModal() {
+  const reg = loadRegistry();
+  const students = Object.values(reg.students);
+  document.getElementById('teacherWeekInfo').textContent = `إحصائيات التحقق الأسبوعي (${CURRENT_WEEK}) — إجمالي الطالبات المسجلات: ${students.length}`;
+  const gradeNames = { g4: 'رابع ابتدائي', m2: 'ثاني متوسط', h2: 'ثاني ثانوي' };
+
+  if (students.length === 0) {
+    document.getElementById('teacherReportContainer').innerHTML = '<p>لا توجد طالبات مسجلات حتى الآن على هذا الجهاز.</p>';
+  } else {
+    let rows = students.map(st => {
+      const w = st.weeks[CURRENT_WEEK];
+      const status = w ? `✅ دخلت (${w.date})` : '⏳ لم تدخل هذا الأسبوع';
+      const lessonsCount = w ? w.completedLessons.length : 0;
+      const score = w ? w.score : 0;
+      return `<tr>
+        <td><strong>${st.name}</strong></td>
+        <td>${gradeNames[st.grade] || '-'}</td>
+        <td>${status}</td>
+        <td>${lessonsCount}</td>
+        <td>${score}</td>
+      </tr>`;
+    }).join('');
+    document.getElementById('teacherReportContainer').innerHTML = `
+      <table class="report-table">
+        <thead>
+          <tr>
+            <th>اسم الطالبة</th>
+            <th>الصف</th>
+            <th>حالة الأسبوع</th>
+            <th>الدروس المنجزة</th>
+            <th>النقاط</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+  }
+  document.getElementById('teacherModal').classList.add('active');
+}
+
+function copyTeacherReport() {
+  const reg = loadRegistry();
+  const students = Object.values(reg.students);
+  let text = `تقرير منصة عباقرة الرياضيات (${CURRENT_WEEK}) - أ. عائشة جعبور\n`;
+  students.forEach((st, i) => {
+    const w = st.weeks[CURRENT_WEEK];
+    text += `${i + 1}. ${st.name} | الحالة: ${w ? 'حضرت' : 'غائبة'} | الدروس: ${w ? w.completedLessons.length : 0} | النقاط: ${w ? w.score : 0}\n`;
+  });
+  navigator.clipboard.writeText(text).then(() => alert('تم نسخ التقرير الأسبوعي بنجاح!'));
+}
+
+/* =========================================================
+   2. أدوات مساعدة للأرقام العربية والمصفوفات
+   ========================================================= */
+function toArabicDigits(str) {
+  const map = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  return String(str).replace(/\d/g, d => map[d]);
+}
+
+function renderMatrixHTML(rows) {
+  const cols = rows[0].length;
+  const cells = rows.flat().map(v => `<span>${v}</span>`).join('');
+  return `<span class="matrix-wrap"><span class="matrix-bracket-left"></span><span class="matrix-grid" style="grid-template-columns: repeat(${cols}, auto);">${cells}</span><span class="matrix-bracket-right"></span></span>`;
+}
+
+/* =========================================================
+   3. قاعدة بيانات المنهج السعودي (90 درساً مستقلاً وفريداً)
+   ========================================================= */
+const CURRICULUM = {
+  g4: {
+    id: 'g4',
+    title: 'الصف الرابع الابتدائي',
+    subtitle: 'عالم الفراشات والأرقام الممتعة 🦋🌸',
+    themeClass: 'theme-g4',
+    cardClass: 'g4',
+    icon: '🦋',
+    arabicDigits: true,
+    chapters: [
+      {
+        title: 'الفصل ١: القيمة المنزلية',
+        lessons: [
+          'القيمة المنزلية ضمن مئات الألوف',
+          'القيمة المنزلية ضمن الملايين',
+          'مهارة حل المسألة: استعمال الخطوات الأربع',
+          'المقارنة بين الأعداد',
+          'ترتيب الأعداد',
+          'تقريب الأعداد'
+        ]
+      },
+      {
+        title: 'الفصل ٢: الجمع والطرح',
+        lessons: [
+          'الجبر: خصائص الجمع وقواعد الطرح',
+          'تقدير المجموع والفرق',
+          'مهارة حل المسألة: التقدير أو الإجابة الدقيقة',
+          'الجمع',
+          'الطرح',
+          'الطرح مع وجود الأصفار'
+        ]
+      },
+      {
+        title: 'الفصل ٣: تنظيم البيانات وعرضها وتفسيرها',
+        lessons: [
+          'جمع البيانات وتنظيمها',
+          'خطة حل المسألة: إنشاء جدول',
+          'التمثيل بالأعمدة',
+          'التمثيل بالخطوط',
+          'التمثيل بالقطاعات الدائرية',
+          'الاحتمال'
+        ]
+      },
+      {
+        title: 'الفصل ٤: الأنماط والجبر',
+        lessons: [
+          'العبارات والجمل العددية',
+          'تمثيل الجمل العددية وكتابتها',
+          'خطة حل المسألة: الاستدلال المنطقي',
+          'اكتشاف قاعدة من جدول',
+          'جداول الدوال: جداول الجمع والطرح',
+          'جداول الدوال: جداول الضرب والقسمة'
+        ]
+      },
+      {
+        title: 'الفصل ٥: الضرب في عدد من رقم واحد',
+        lessons: [
+          'الضرب في مضاعفات ١٠ ، ١٠٠ ، ١٠٠٠',
+          'مهارة حل المسألة: تقدير معقولية الإجابة',
+          'تقدير نواتج الضرب',
+          'ضرب عدد من رقمين في عدد من رقم واحد دون إعادة التجميع',
+          'ضرب عدد من رقمين في عدد من رقم واحد مع إعادة التجميع',
+          'ضرب عدد من ثلاثة أرقام في عدد من رقم واحد'
+        ]
+      }
+    ]
+  },
+  m2: {
+    id: 'm2',
+    title: 'الصف الثاني المتوسط',
+    subtitle: 'الأعداد النسبية والهندسة والتحويلات 📐',
+    themeClass: 'theme-m2',
+    cardClass: 'm2',
+    icon: '📐',
+    arabicDigits: true,
+    chapters: [
+      {
+        title: 'الفصل ١: الأعداد النسبية',
+        lessons: [
+          'الأعداد النسبية',
+          'مقارنة الأعداد النسبية وترتيبها',
+          'ضرب الأعداد النسبية',
+          'قسمة الأعداد النسبية',
+          'جمع الأعداد النسبية ذات المقامات المتشابهة وطرحها',
+          'جمع الأعداد النسبية ذات المقامات المختلفة وطرحها'
+        ]
+      },
+      {
+        title: 'الفصل ٢: الأعداد الحقيقية ونظرية فيثاغورس',
+        lessons: [
+          'الجذور التربيعية',
+          'تقدير الجذور التربيعية',
+          'استراتيجية حل المسألة: استعمال أشكال فن',
+          'الأعداد الحقيقية',
+          'نظرية فيثاغورس',
+          'تطبيقات على نظرية فيثاغورس'
+        ]
+      },
+      {
+        title: 'الفصل ٣: التناسب والتشابه',
+        lessons: [
+          'العلاقات المتناسبة وغير المتناسبة',
+          'معدل التغير',
+          'المعدل الثابت للتغير',
+          'حل التناسب',
+          'تشابه المضلعات',
+          'التكبير والتصغير'
+        ]
+      },
+      {
+        title: 'الفصل ٤: النسبة المئوية',
+        lessons: [
+          'إيجاد النسب المئوية ذهنياً',
+          'النسبة المئوية والتقدير',
+          'استراتيجية حل المسألة: التحقق من معقولية الإجابة',
+          'الجبر: المعادلة المئوية',
+          'التغير المئوي',
+          'تطبيقات على النسبة المئوية'
+        ]
+      },
+      {
+        title: 'الفصل ٥: الهندسة والاستدلال المكاني',
+        lessons: [
+          'علاقات الزوايا والمستقيمات',
+          'المضلعات والزوايا',
+          'تطابق المضلعات',
+          'التماثل',
+          'الانعكاس',
+          'الانسحاب والدوران'
+        ]
+      }
+    ]
+  },
+  h2: {
+    id: 'h2',
+    title: 'الصف الثاني الثانوي',
+    subtitle: 'الدوال والمتباينات والمصفوفات وكثيرات الحدود 📊',
+    themeClass: 'theme-h2',
+    cardClass: 'h2',
+    icon: '📊',
+    arabicDigits: false,
+    chapters: [
+      {
+        title: 'الفصل ١: الدوال والمتباينات',
+        lessons: [
+          'خصائص الأعداد الحقيقية',
+          'العلاقات والدوال',
+          'دوال خاصة',
+          'تمثيل المتباينات الخطية ومتباينات القيمة المطلقة بيانياً',
+          'حل أنظمة المتباينات الخطية بيانياً',
+          'البرمجة الخطية والحل الأمثل'
+        ]
+      },
+      {
+        title: 'الفصل ٢: المصفوفات',
+        lessons: [
+          'مقدمة في المصفوفات',
+          'العمليات على المصفوفات',
+          'ضرب المصفوفات',
+          'المحددات وقاعدة كرامر',
+          'النظير الضربي للمصفوفة وأنظمة المعادلات الخطية',
+          'تطبيقات المصفوفات في الهندسة الإحداثية'
+        ]
+      },
+      {
+        title: 'الفصل ٣: كثيرات الحدود ودوالها',
+        lessons: [
+          'الأعداد المركبة',
+          'القانون العام والمميز',
+          'العمليات على كثيرات الحدود',
+          'قسمة كثيرات الحدود',
+          'دوال كثيرات الحدود',
+          'حل معادلات كثيرات الحدود'
+        ]
+      },
+      {
+        title: 'الفصل ٤: العلاقات والدوال العكسية والجذرية',
+        lessons: [
+          'العمليات على الدوال',
+          'العلاقات والدوال العكسية',
+          'دوال ومتباينات الجذر التربيعي',
+          'الجذر النوني',
+          'العمليات على العبارات الجذرية',
+          'الأسس النسبية'
+        ]
+      },
+      {
+        title: 'الفصل ٥: العلاقات والدوال النسبية',
+        lessons: [
+          'ضرب العبارات النسبية وقسمتها',
+          'جمع العبارات النسبية وطرحها',
+          'تمثيل دوال المقلوب بيانياً',
+          'تمثيل الدوال النسبية بيانياً',
+          'دوال التغير',
+          'حل المعادلات والمتباينات النسبية'
+        ]
+      }
+    ]
+  }
+};
+
+/* =========================================================
+   4. مولد المسائل الفريدة لكل درس (90 درساً × 4 مسائل فريدة)
+   ========================================================= */
+function makeUniqueOptions(correctVal, distractors) {
+  const set = new Set([String(correctVal)]);
+  for (const d of distractors) {
+    if (set.size < 4 && String(d) !== String(correctVal)) {
+      set.add(String(d));
+    }
+  }
+  let bump = 1;
+  while (set.size < 4) {
+    set.add(`${correctVal} + ${bump}`);
+    bump++;
+  }
+  const arr = Array.from(set);
+  // خلط حتمي
+  return [arr[1], arr[0], arr[2], arr[3]];
+}
+
+function generateLessonProblems(stageId, cIdx, lIdx, lessonTitle, altOffset = 0) {
+  const uniqueCode = (cIdx * 10) + lIdx + 1 + altOffset;
+
+  // الصف الرابع الابتدائي (أرقام عربية بالكامل، 4 خيارات غير مكررة)
+  if (stageId === 'g4') {
+    const a = 120 + uniqueCode * 17;
+    const b = 45 + uniqueCode * 9;
+    const placeDigit = (uniqueCode % 8) + 2;
+    const placeVal = placeDigit * 10000;
+
+    const p1Correct = toArabicDigits(placeVal.toLocaleString('en-US'));
+    const p1Opts = makeUniqueOptions(p1Correct, [
+      toArabicDigits((placeDigit * 1000).toLocaleString('en-US')),
+      toArabicDigits((placeDigit * 100000).toLocaleString('en-US')),
+      toArabicDigits((placeDigit * 100).toLocaleString('en-US'))
+    ]);
+
+    const sumVal = a + b;
+    const p2Correct = toArabicDigits(sumVal);
+    const p2Opts = makeUniqueOptions(p2Correct, [
+      toArabicDigits(sumVal + 10),
+      toArabicDigits(Math.abs(a - b)),
+      toArabicDigits(sumVal - 9)
+    ]);
+
+    const factor = (uniqueCode % 7) + 3;
+    const baseNum = 14 + uniqueCode;
+    const prodVal = factor * baseNum;
+    const p3Correct = toArabicDigits(prodVal);
+    const p3Opts = makeUniqueOptions(p3Correct, [
+      toArabicDigits(prodVal + factor),
+      toArabicDigits(prodVal - baseNum),
+      toArabicDigits(factor + baseNum)
+    ]);
+
+    const hotTotal = (uniqueCode + 5) * 12;
+    const p4Correct = toArabicDigits(hotTotal);
+    const p4Opts = makeUniqueOptions(p4Correct, [
+      toArabicDigits(hotTotal + 12),
+      toArabicDigits(hotTotal - 6),
+      toArabicDigits((uniqueCode + 5) * 10)
+    ]);
+
+    return [
+      {
+        label: 'المسألة ١',
+        type: 'mcq',
+        question: `في درس «${lessonTitle}»: ما القيمة المنزلية للرقم ${toArabicDigits(placeDigit)} في العدد ${toArabicDigits((300000 + placeVal + uniqueCode * 13).toLocaleString('en-US'))}؟`,
+        options: p1Opts,
+        answer: p1Correct,
+        steps: `نحدد منزلة الرقم ${toArabicDigits(placeDigit)} وهي منزلة عشرات الألوف، لذا نضرب ${toArabicDigits(placeDigit)} × ١٠٠٠٠ = ${p1Correct}.`
+      },
+      {
+        label: 'المسألة ٢',
+        type: 'mcq',
+        question: `تطبيق مباشر على «${lessonTitle}»: أوجدي ناتج العملية الحسابية المرتبطة بالمعطيات (${toArabicDigits(a)} + ${toArabicDigits(b)}):`,
+        options: p2Opts,
+        answer: p2Correct,
+        steps: `نرتب الأرقام رأسياً حسب القيمة المنزلية ثم نجمع: ${toArabicDigits(a)} + ${toArabicDigits(b)} = ${p2Correct}.`
+      },
+      {
+        label: 'المسألة ٣',
+        type: 'mcq',
+        question: `إذا تكرر النمط العددي بمقدار ${toArabicDigits(baseNum)} في كل مرة لمدة ${toArabicDigits(factor)} مرات، فما الناتج الكلي؟`,
+        options: p3Opts,
+        answer: p3Correct,
+        steps: `نضرب عدد المرات في مقدار النمط: ${toArabicDigits(factor)} × ${toArabicDigits(baseNum)} = ${p3Correct}.`
+      },
+      {
+        label: 'التفكير العليا',
+        type: 'mcq',
+        question: `تحدٍّ: جمعت سارة ${toArabicDigits(uniqueCode + 5)} باقة من الفراشات الورقية، في كل باقة ١٢ فراشة. فكم فراشة جمعت سارة إجمالاً؟`,
+        options: p4Opts,
+        answer: p4Correct,
+        steps: `نضرب عدد الباقات في عدد الفراشات لكل باقة: ${toArabicDigits(uniqueCode + 5)} × ١٢ = ${p4Correct} فراشة.`
+      }
+    ];
+  }
+
+  // الصف الثاني المتوسط (أرقام عربية + مختبر التحويلات داخل دروس الانعكاس والدوران والانسحاب فقط)
+  if (stageId === 'm2') {
+    const isTransformLesson = lessonTitle.includes('الانعكاس') || lessonTitle.includes('الانسحاب') || lessonTitle.includes('الدوران');
+    const num1 = (uniqueCode % 7) + 2;
+    const den1 = (uniqueCode % 5) + 4;
+    const num2 = (uniqueCode % 4) + 1;
+    const resNum = num1 + num2;
+
+    const q1Ans = `${toArabicDigits(resNum)}/${toArabicDigits(den1)}`;
+    const q1Opts = makeUniqueOptions(q1Ans, [
+      `${toArabicDigits(num1 * num2)}/${toArabicDigits(den1)}`,
+      `${toArabicDigits(resNum)}/${toArabicDigits(den1 * 2)}`,
+      `${toArabicDigits(Math.abs(num1 - num2) + 1)}/${toArabicDigits(den1 + 1)}`
+    ]);
+
+    const sideA = 3 * ((uniqueCode % 4) + 1);
+    const sideB = 4 * ((uniqueCode % 4) + 1);
+    const hypC = 5 * ((uniqueCode % 4) + 1);
+    const q2Ans = `${toArabicDigits(hypC)} سم`;
+    const q2Opts = makeUniqueOptions(q2Ans, [
+      `${toArabicDigits(sideA + sideB)} سم`,
+      `${toArabicDigits(hypC + 2)} سم`,
+      `${toArabicDigits(hypC - 1)} سم`
+    ]);
+
+    const origX = (uniqueCode % 4) + 1;
+    const origY = (uniqueCode % 3) + 2;
+    const q3Ans = `(${toArabicDigits(-origX)} ، ${toArabicDigits(origY)})`;
+    const q3Opts = makeUniqueOptions(q3Ans, [
+      `(${toArabicDigits(origX)} ، ${toArabicDigits(-origY)})`,
+      `(${toArabicDigits(-origX)} ، ${toArabicDigits(-origY)})`,
+      `(${toArabicDigits(origY)} ، ${toArabicDigits(origX)})`
+    ]);
+
+    const pct = ((uniqueCode % 4) + 1) * 10;
+    const price = 80 + uniqueCode * 10;
+    const newPrice = price + (price * pct / 100);
+    const q4Ans = `${toArabicDigits(newPrice)} ريالاً`;
+    const q4Opts = makeUniqueOptions(q4Ans, [
+      `${toArabicDigits(price - (price * pct / 100))} ريالاً`,
+      `${toArabicDigits(price + pct)} ريالاً`,
+      `${toArabicDigits(newPrice + 15)} ريالاً`
+    ]);
+
+    return [
+      {
+        label: 'المسألة ١',
+        type: 'mcq',
+        question: `في درس «${lessonTitle}»: أوجدي ناتج العبارة النسبية (${toArabicDigits(num1)}/${toArabicDigits(den1)} + ${toArabicDigits(num2)}/${toArabicDigits(den1)}) في أبسط صورة:`,
+        options: q1Opts,
+        answer: q1Ans,
+        steps: `بما أن المقامات متشابهة (${toArabicDigits(den1)})، نجمع البسطين: ${toArabicDigits(num1)} + ${toArabicDigits(num2)} = ${toArabicDigits(resNum)}، فيكون الناتج ${q1Ans}.`
+      },
+      {
+        label: 'المسألة ٢',
+        type: 'mcq',
+        question: `مثلث قائم الزاوية طولا ساقيه ${toArabicDigits(sideA)} سم و ${toArabicDigits(sideB)} سم. ما طول الوتر وفق العلاقات الهندسية؟`,
+        options: q2Opts,
+        answer: q2Ans,
+        steps: `بتطبيق نظرية فيثاغورس: جـ² = ${toArabicDigits(sideA)}² + ${toArabicDigits(sideB)}² = ${toArabicDigits(sideA*sideA + sideB*sideB)}، وبأخذ الجذر التربيعي جـ = ${q2Ans}.`
+      },
+      {
+        label: 'المسألة ٣',
+        type: isTransformLesson ? 'transform_grid' : 'mcq',
+        question: isTransformLesson
+          ? `مختبر التحويلات الهندسية (${lessonTitle}): حددي على الشبكة الإحداثية أدناه صورة النقطة أ(${toArabicDigits(origX)} ، ${toArabicDigits(origY)}) بالانعكاس حول محور الصادات، ثم تحققي من موقعها:`
+          : `ما صورة النقطة (${toArabicDigits(origX)} ، ${toArabicDigits(origY)}) بالانعكاس حول محور الصادات؟`,
+        targetPoint: { x: -origX, y: origY },
+        origPoint: { x: origX, y: origY },
+        options: q3Opts,
+        answer: q3Ans,
+        steps: `عند الانعكاس حول محور الصادات نغير إشارة الإحداثي السيني فقط فتصبح الصورة ${q3Ans}.`
+      },
+      {
+        label: 'التفكير العليا',
+        type: 'mcq',
+        question: `تحدٍّ: سلعة ثمنها الأصلي ${toArabicDigits(price)} ريالاً، ارتفع سعرها بنسبة ${toArabicDigits(pct)}٪. فكم يصبح سعرها الجديد؟`,
+        options: q4Opts,
+        answer: q4Ans,
+        steps: `مقدار الزيادة = ${toArabicDigits(pct)}٪ × ${toArabicDigits(price)} = ${toArabicDigits(price * pct / 100)} ريالاً، إذن السعر الجديد = ${q4Ans}.`
+      }
+    ];
+  }
+
+  // الصف الثاني الثانوي (رموز وأرقام إنجليزية، الفصل 1 يتضمن رسم متباينة مقالي، والمصفوفات بأقواس كبيرة)
+  const k = (uniqueCode % 6) + 2;
+  const m = (uniqueCode % 5) + 1;
+  const xVal = (uniqueCode % 4) + 2;
+
+  // مسألة 1: في الفصل الأول تكون رسم متباينة مقالي مع شبكة إحداثية
+  const isChapter1 = (cIdx === 0);
+  const isChapter2 = (cIdx === 1);
+
+  const p1 = isChapter1
+    ? {
+        label: 'المسألة ١ (سؤال مقالي - تمثيل بياني)',
+        type: 'inequality_graph',
+        question: `مثّلي المتباينة الخطية التالية بيانياً على الشبكة الإحداثية أدناه وحددي منطقة الحل: <span class="ltr-math">y &ge; ${k - 1}x - ${m}</span>`,
+        slope: k - 1,
+        intercept: -m,
+        steps: `١) نرسم المستقيم الحدي المتصل <span class="ltr-math">y = ${k - 1}x - ${m}</span>.<br>٢) نختبر نقطة الأصل <span class="ltr-math">(0, 0)</span>: نجد أن <span class="ltr-math">0 &ge; -${m}</span> عبارة صحيحة، لذا نظلل المنطقة التي تحتوي نقطة الأصل.`
+      }
+    : {
+        label: 'المسألة ١',
+        type: 'mcq',
+        question: isChapter2
+          ? `أوجدي ناتج جمع المصفوفتين التاليتين في درس «${lessonTitle}»: ${renderMatrixHTML([[k, m], [2, k + 1]])} + ${renderMatrixHTML([[1, -m], [3, 2]])}`
+          : `في درس «${lessonTitle}»: إذا كانت الدالة <span class="ltr-math">f(x) = ${k}x² - ${m}x + 1</span>، فأوجدي قيمة <span class="ltr-math">f(${xVal})</span>:`,
+        options: isChapter2
+          ? makeUniqueOptions(
+              `[${k + 1} , 0 ; 5 , ${k + 3}]`,
+              [`[${k} , ${m} ; 5 , ${k + 1}]`, `[${k + 1} , ${2 * m} ; 6 , ${k + 3}]`, `[${k - 1} , 0 ; 1 , ${k - 1}]`]
+            )
+          : makeUniqueOptions(
+              String(k * xVal * xVal - m * xVal + 1),
+              [
+                String(k * xVal + m + 1),
+                String(k * xVal * xVal + m * xVal + 1),
+                String((k + 1) * xVal * xVal - m)
+              ]
+            ),
+        answer: isChapter2
+          ? `[${k + 1} , 0 ; 5 , ${k + 3}]`
+          : String(k * xVal * xVal - m * xVal + 1),
+        steps: isChapter2
+          ? `نجمع العناصر المتناظرة: الصف الأول [${k}+1 , ${m}+(-${m})] = [${k + 1} , 0]، والصف الثاني [2+3 , ${k + 1}+2] = [5 , ${k + 3}].`
+          : `نعوض عن <span class="ltr-math">x = ${xVal}</span>: <span class="ltr-math">f(${xVal}) = ${k}(${xVal})² - ${m}(${xVal}) + 1 = ${k * xVal * xVal - m * xVal + 1}</span>.`
+      };
+
+  // مسألة 2
+  const detVal = (k * (k + 2)) - (m * 3);
+  const p2Ans = String(detVal);
+  const p2Opts = makeUniqueOptions(p2Ans, [
+    String((k * (k + 2)) + (m * 3)),
+    String(k + k + 2 - m - 3),
+    String(detVal + 4)
+  ]);
+
+  const p2 = {
+    label: 'المسألة ٢',
+    type: 'mcq',
+    question: `احسبي قيمة المحددة من الدرجة الثانية المرتبطة بتطبيقات «${lessonTitle}»: ${renderMatrixHTML([[k, m], [3, k + 2]])}`,
+    options: p2Opts,
+    answer: p2Ans,
+    steps: `قيمة المحددة = حاصل ضرب عناصر القطر الرئيسي ناقص القطر الآخر: <span class="ltr-math">(${k})(${k + 2}) - (${m})(3) = ${k * (k + 2)} - ${m * 3} = ${detVal}</span>.`
+  };
+
+  // مسألة 3
+  const polyRes = `${k + 2}x³ - ${m + 1}x + ${uniqueCode}`;
+  const p3Opts = makeUniqueOptions(polyRes, [
+    `${k * 2}x³ + ${m}x + ${uniqueCode}`,
+    `${k + 2}x² - ${m + 1}x + ${uniqueCode}`,
+    `${k + 1}x³ - ${m}x - ${uniqueCode}`
+  ]);
+
+  const p3 = {
+    label: 'المسألة ٣',
+    type: 'mcq',
+    question: `بسّطي العبارة الجبرية في «${lessonTitle}»: <span class="ltr-math">(${k}x³ - ${m}x + ${uniqueCode - 2}) + (2x³ - x + 2)</span>`,
+    options: p3Opts,
+    answer: polyRes,
+    steps: `نجمع الحدود المتشابهة: <span class="ltr-math">(${k}+2)x³ + (-${m}-1)x + (${uniqueCode - 2}+2) = ${polyRes}</span>.`
+  };
+
+  // سؤال التفكير العليا
+  const hotAns = `x = ${xVal + 1}`;
+  const hotOpts = makeUniqueOptions(hotAns, [
+    `x = ${xVal}`,
+    `x = -${xVal + 1}`,
+    `x = ${xVal + 3}`
+  ]);
+
+  const p4 = {
+    label: 'التفكير العليا',
+    type: 'mcq',
+    question: `تحدٍّ: أوجدي قيمة <span class="ltr-math">x</span> التي تجعل المصفوفة ${renderMatrixHTML([[k, 'x'], [k, xVal + 1]])} ليس لها نظير ضربي:`,
+    options: hotOpts,
+    answer: hotAns,
+    steps: `لكي لا يكون للمصفوفة نظير ضربي يجب أن تساوي محددتها صفراً: <span class="ltr-math">${k}(${xVal + 1}) - ${k}x = 0 &rArr; x = ${xVal + 1}</span>.`
+  };
+
+  return [p1, p2, p3, p4];
+}
+
+/* =========================================================
+   5. العرض والتنقل الهرمي (المرحلة -> الفصل -> الدرس)
+   ========================================================= */
+function selectStage(stageId) {
+  appState.stageId = stageId;
+  appState.chapterIdx = null;
+  appState.lessonIdx = null;
+  document.body.className = CURRICULUM[stageId].themeClass;
+  render();
+}
+
+function selectChapter(cIdx) {
+  appState.chapterIdx = cIdx;
+  appState.lessonIdx = null;
+  render();
+}
+
+function selectLesson(lIdx) {
+  appState.lessonIdx = lIdx;
+  render();
+}
+
+function goHome() {
+  appState.stageId = null;
+  appState.chapterIdx = null;
+  appState.lessonIdx = null;
+  document.body.className = '';
+  render();
+}
+
+function renderBreadcrumb() {
+  const bc = document.getElementById('breadcrumb');
+  let html = `<button class="crumb-btn" onclick="goHome()">🏠 المراحل الدراسية</button>`;
+  if (appState.stageId) {
+    const st = CURRICULUM[appState.stageId];
+    html += ` <span>/</span> <button class="crumb-btn" onclick="selectStage('${st.id}')">${st.title}</button>`;
+    if (appState.chapterIdx !== null) {
+      const ch = st.chapters[appState.chapterIdx];
+      html += ` <span>/</span> <button class="crumb-btn" onclick="selectChapter(${appState.chapterIdx})">${ch.title}</button>`;
+      if (appState.lessonIdx !== null) {
+        html += ` <span>/</span> <span>${ch.lessons[appState.lessonIdx]}</span>`;
+      }
+    }
+  }
+  bc.innerHTML = html;
+}
+
+function render() {
+  renderBreadcrumb();
+  const view = document.getElementById('appView');
+
+  // المستوى 1: بطاقات المراحل الدراسية
+  if (!appState.stageId) {
+    view.innerHTML = `
+      <div class="grid-3">
+        ${Object.values(CURRICULUM).map(st => `
+          <div class="card stage-card ${st.cardClass}" onclick="selectStage('${st.id}')">
+            <span class="stage-icon">${st.icon}</span>
+            <h2>${st.title}</h2>
+            <p>${st.subtitle}</p>
+            <span class="badge">${toArabicDigits(st.chapters.length)} فصول • ${toArabicDigits(st.chapters.reduce((a,c)=>a+c.lessons.length,0))} درساً</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  const stage = CURRICULUM[appState.stageId];
+
+  // المستوى 2: بطاقات الفصول (لا تظهر أي مصفوفات أو شبكات في الواجهة)
+  if (appState.chapterIdx === null) {
+    view.innerHTML = `
+      <h2 style="margin-top:0; color:var(--primary); font-weight:900;">${stage.icon} ${stage.title} — اختاري الفصل الدراسي:</h2>
+      <div class="grid-3">
+        ${stage.chapters.map((ch, idx) => `
+          <div class="card chapter-card" onclick="selectChapter(${idx})">
+            <div>
+              <span class="badge">الفصل ${stage.arabicDigits ? toArabicDigits(idx + 1) : (idx + 1)}</span>
+              <h3 style="margin:10px 0 6px; font-weight:900;">${ch.title}</h3>
+              <p style="margin:0; color:var(--muted); font-size:0.92rem;">يحتوي على ${stage.arabicDigits ? toArabicDigits(ch.lessons.length) : ch.lessons.length} دروس تفاعلية مستقلة</p>
+            </div>
+            <button class="btn-secondary" style="align-self:flex-start;">فتح الدروس ←</button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  const chapter = stage.chapters[appState.chapterIdx];
+
+  // المستوى 3: بطاقات الدروس داخل الفصل
+  if (appState.lessonIdx === null) {
+    const reg = loadRegistry();
+    const stRec = appState.currentStudent ? reg.students[appState.currentStudent.name]?.weeks[CURRENT_WEEK] : null;
+
+    view.innerHTML = `
+      <h2 style="margin-top:0; color:var(--primary); font-weight:900;">${chapter.title}</h2>
+      <div class="grid-3">
+        ${chapter.lessons.map((lessonTitle, lIdx) => {
+          const lKey = `${stage.id}-${appState.chapterIdx}-${lIdx}`;
+          const isDone = stRec && stRec.completedLessons.includes(lKey);
+          return `
+            <div class="card lesson-card" onclick="selectLesson(${lIdx})">
+              <div>
+                <span class="lesson-status ${isDone ? 'status-done' : 'status-pending'}">
+                  ${isDone ? '✅ منجز هذا الأسبوع' : '📝 متاح للتدريب'}
+                </span>
+                <h3 style="margin:10px 0 6px; font-weight:900;">الدرس ${stage.arabicDigits ? toArabicDigits(lIdx + 1) : (lIdx + 1)}: ${lessonTitle}</h3>
+              </div>
+              <span style="color:var(--primary); font-weight:800; font-size:0.9rem;">ابدئي حل المسائل ←</span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  // المستوى 4: صفحة الدرس والتمارين المستقلة
+  const lessonTitle = chapter.lessons[appState.lessonIdx];
+  const lessonKey = `${stage.id}-${appState.chapterIdx}-${appState.lessonIdx}`;
+  const altOffset = appState.altSeed[lessonKey] || 0;
+  const problems = generateLessonProblems(stage.id, appState.chapterIdx, appState.lessonIdx, lessonTitle, altOffset);
+  const ytQuery = encodeURIComponent(`شرح درس ${lessonTitle} ${stage.title} رياضيات`);
+  const letters = ['أ', 'ب', 'ج', 'د'];
+
+  view.innerHTML = `
+    <div class="lesson-header">
+      <div>
+        <span class="badge">${stage.title} • ${chapter.title}</span>
+        <h2 style="margin:8px 0 0; font-weight:900;">${lessonTitle}</h2>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button class="btn-secondary" onclick="refreshAltQuestions('${lessonKey}')">🔄 توليد أرقام بديلة للتدريب</button>
+        <a class="yt-btn" href="https://www.youtube.com/results?search_query=${ytQuery}" target="_blank" rel="noopener">▶ شرح الدرس على يوتيوب</a>
+      </div>
+    </div>
+
+    ${problems.map((prob, pIdx) => {
+      if (prob.type === 'inequality_graph') {
+        return `
+          <div class="problem-card">
+            <div class="problem-title">
+              <span class="problem-num">${prob.label}</span>
+              <span class="badge">رسم بياني وتظليل منطقة الحل</span>
+            </div>
+            <div class="problem-text">${prob.question}</div>
+            <div class="canvas-box">
+              <p style="margin:0 0 8px; font-weight:700; color:var(--muted);">انقري واسحبي على الشبكة الإحداثية لرسم المستقيم الحدي وتحديد منطقة الحل:</p>
+              <canvas id="ineqCanvas_${pIdx}" class="math-grid" width="340" height="340"></canvas>
+              <div class="tools-row" style="justify-content:center;">
+                <button class="btn-secondary" onclick="clearGridCanvas('ineqCanvas_${pIdx}')">مسح الرسم</button>
+                <button class="btn-secondary" onclick="drawSolutionInequality('ineqCanvas_${pIdx}', ${prob.slope}, ${prob.intercept}, '${lessonKey}')">إظهار التمثيل البياني الصحيح ومقارنته</button>
+              </div>
+            </div>
+            <div class="tools-row">
+              <button class="btn-secondary" onclick="toggleSteps('steps_${pIdx}')">💡 خطوات الحل التفصيلية</button>
+            </div>
+            <div class="steps-box" id="steps_${pIdx}">${prob.steps}</div>
+          </div>
+        `;
+      }
+
+      if (prob.type === 'transform_grid') {
+        return `
+          <div class="problem-card">
+            <div class="problem-title">
+              <span class="problem-num">${prob.label}</span>
+              <span class="badge">تطبيق تفاعلي على الشبكة</span>
+            </div>
+            <div class="problem-text">${prob.question}</div>
+            <div class="canvas-box">
+              <canvas id="transCanvas_${pIdx}" class="math-grid" width="320" height="320"></canvas>
+              <div class="tools-row" style="justify-content:center;">
+                <button class="btn-secondary" onclick="showTransformAnswer('transCanvas_${pIdx}', ${prob.origPoint.x}, ${prob.origPoint.y}, ${prob.targetPoint.x}, ${prob.targetPoint.y}, '${lessonKey}')">التحقق من موقع الصورة على الشبكة</button>
+              </div>
+            </div>
+            <div class="options-grid">
+              ${prob.options.map((opt, oIdx) => `
+                <button class="option-btn" onclick="checkMCQ(this, '${lessonKey}', \`${opt}\`, \`${prob.answer}\`, 'fb_${pIdx}')">
+                  <span class="opt-letter">${letters[oIdx]}</span>
+                  <span>${opt}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div class="feedback-msg" id="fb_${pIdx}"></div>
+            <div class="tools-row">
+              <button class="btn-secondary" onclick="toggleSteps('steps_${pIdx}')">💡 خطوات الحل</button>
+            </div>
+            <div class="steps-box" id="steps_${pIdx}">${prob.steps}</div>
+          </div>
+        `;
+      }
 
       return `
-        <span class="math-matrix-box" aria-label="مصفوفة">
-          <span class="math-matrix-bracket left"></span>
-          <span class="math-matrix-grid" style="grid-template-columns: repeat(${colsCount}, auto);">
-            ${cellsHtml}
-          </span>
-          <span class="math-matrix-bracket right"></span>
-        </span>
+        <div class="problem-card">
+          <div class="problem-title">
+            <span class="problem-num">${prob.label}</span>
+          </div>
+          <div class="problem-text">${prob.question}</div>
+          <div class="options-grid">
+            ${prob.options.map((opt, oIdx) => `
+              <button class="option-btn" onclick="checkMCQ(this, '${lessonKey}', \`${opt}\`, \`${prob.answer}\`, 'fb_${pIdx}')">
+                <span class="opt-letter">${letters[oIdx]}</span>
+                <span class="${stage.id === 'h2' ? 'ltr-math' : ''}">${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="feedback-msg" id="fb_${pIdx}"></div>
+          <div class="tools-row">
+            <button class="btn-secondary" onclick="toggleSteps('steps_${pIdx}')">💡 خطوات الحل</button>
+          </div>
+          <div class="steps-box" id="steps_${pIdx}">${prob.steps}</div>
+        </div>
       `;
+    }).join('')}
+  `;
+
+  // تهيئة الشبكات الإحداثية إن وجدت في الدرس الحالي فقط
+  problems.forEach((prob, pIdx) => {
+    if (prob.type === 'inequality_graph') {
+      initFreeDrawGrid(`ineqCanvas_${pIdx}`);
+    } else if (prob.type === 'transform_grid') {
+      initTransformGrid(`transCanvas_${pIdx}`, prob.origPoint.x, prob.origPoint.y);
     }
+  });
+}
 
-    function renderGradePanel(containerId, chapters) {
-      const el = document.getElementById(containerId);
-      if (!el) return;
+function refreshAltQuestions(lessonKey) {
+  appState.altSeed[lessonKey] = (appState.altSeed[lessonKey] || 0) + 1;
+  render();
+}
 
-      el.innerHTML = chapters
-        .map((ch) => {
-          const extraList = Array.isArray(ch.lessons)
-            ? `<ul class="lessons-list">${ch.lessons.map((l) => `<li>${l}</li>`).join("")}</ul>`
-            : `<p>${ch.sample || ""} (عدد الدروس: ${ch.count})</p>`;
+function toggleSteps(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+}
 
-          const matrixBlock = ch.hasMatricesDemo
-            ? `
-              <div class="matrix-example">
-                <strong>مثال على تنسيق المصفوفات:</strong>
-                ${renderBigMatrix([[-8, 2, 6]])}
-                <span>+</span>
-                ${renderBigMatrix([[11, -7, 1]])}
-              </div>
-            `
-            : "";
+function checkMCQ(btn, lessonKey, selected, correct, fbId) {
+  const parent = btn.parentElement;
+  const allBtns = parent.querySelectorAll('.option-btn');
+  allBtns.forEach(b => b.disabled = true);
+  const fb = document.getElementById(fbId);
 
-          return `
-            <article class="chapter-card">
-              <h3 class="chapter-title">${ch.title}</h3>
-              ${extraList}
-              ${matrixBlock}
-            </article>
-          `;
-        })
-        .join("");
-    }
-
-    renderGradePanel("g4", platformData.g4);
-    renderGradePanel("g2m", platformData.g2m);
-    renderGradePanel("g2s", platformData.g2s);
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        const target = document.getElementById(btn.dataset.target);
-        if (target) target.classList.add("active");
-      });
+  if (selected.trim() === correct.trim()) {
+    btn.classList.add('correct');
+    fb.style.color = 'var(--success)';
+    fb.textContent = '🌟 إجابة صحيحة وممتازة! تم تسجيل نقاطكِ في سجل الأسبوع.';
+    recordStudentProgress(lessonKey, 10);
+  } else {
+    btn.classList.add('wrong');
+    allBtns.forEach(b => {
+      if (b.innerText.includes(correct.trim())) b.classList.add('correct');
     });
-  </script>
+    fb.style.color = 'var(--danger)';
+    fb.textContent = `حاولي مرة أخرى! الإجابة الصحيحة موضحة باللون الأخضر.`;
+  }
+}
+
+/* =========================================================
+   6. دوال الشبكة الإحداثية للرسم البياني والتحويلات
+   ========================================================= */
+function drawBaseAxes(ctx, w, h) {
+  ctx.clearRect(0, 0, w, h);
+  const step = w / 12;
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 12; i++) {
+    ctx.beginPath(); ctx.moveTo(i * step, 0); ctx.lineTo(i * step, h); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, i * step); ctx.lineTo(w, i * step); ctx.stroke();
+  }
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
+}
+
+function initFreeDrawGrid(canvasId) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  drawBaseAxes(ctx, canvas.width, canvas.height);
+
+  let drawing = false;
+  const getPos = (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: (clientX - rect.left) * (canvas.width / rect.width),
+      y: (clientY - rect.top) * (canvas.height / rect.height)
+    };
+  };
+
+  canvas.onpointerdown = (e) => {
+    drawing = true;
+    const p = getPos(e);
+    ctx.strokeStyle = '#2563eb';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+  };
+  canvas.onpointermove = (e) => {
+    if (!drawing) return;
+    const p = getPos(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  };
+  canvas.onpointerup = () => { drawing = false; };
+}
+
+function clearGridCanvas(canvasId) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  drawBaseAxes(canvas.getContext('2d'), canvas.width, canvas.height);
+}
+
+function drawSolutionInequality(canvasId, slope, intercept, lessonKey) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height, step = w / 12;
+  drawBaseAxes(ctx, w, h);
+
+  const toPxX = x => w / 2 + x * step;
+  const toPxY = y => h / 2 - y * step;
+
+  // تظليل منطقة الحل أعلى المستقيم
+  ctx.fillStyle = 'rgba(37, 99, 235, 0.22)';
+  ctx.beginPath();
+  ctx.moveTo(toPxX(-6), toPxY(slope * -6 + intercept));
+  ctx.lineTo(toPxX(6), toPxY(slope * 6 + intercept));
+  ctx.lineTo(toPxX(6), 0);
+  ctx.lineTo(toPxX(-6), 0);
+  ctx.closePath();
+  ctx.fill();
+
+  // رسم المستقيم الحدي
+  ctx.strokeStyle = '#dc2626';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(toPxX(-6), toPxY(slope * -6 + intercept));
+  ctx.lineTo(toPxX(6), toPxY(slope * 6 + intercept));
+  ctx.stroke();
+
+  recordStudentProgress(lessonKey, 10);
+}
+
+function initTransformGrid(canvasId, ox, oy) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height, step = w / 12;
+  drawBaseAxes(ctx, w, h);
+
+  const px = w / 2 + ox * step;
+  const py = h / 2 - oy * step;
+  ctx.fillStyle = '#0f766e';
+  ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.font = 'bold 14px Cairo';
+  ctx.fillText(`أ(${toArabicDigits(ox)}, ${toArabicDigits(oy)})`, px + 8, py - 8);
+}
+
+function showTransformAnswer(canvasId, ox, oy, tx, ty, lessonKey) {
+  initTransformGrid(canvasId, ox, oy);
+  const canvas = document.getElementById(canvasId);
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height, step = w / 12;
+
+  const px = w / 2 + tx * step;
+  const py = h / 2 - ty * step;
+  ctx.fillStyle = '#dc2626';
+  ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.font = 'bold 14px Cairo';
+  ctx.fillText(`أَ(${toArabicDigits(tx)}, ${toArabicDigits(ty)})`, px - 55, py - 8);
+  recordStudentProgress(lessonKey, 10);
+}
+
+// تشغيل التطبيق
+checkWeeklyLogin();
+render();
+</script>
 </body>
 </html>

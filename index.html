@@ -33,8 +33,8 @@
       --accent: #ec4899;
       --border: #f9a8d4;
       background-image:
-        radial-gradient(circle at 12% 18%, rgba(244, 114, 182, 0.17) 0 18px, transparent 19px),
-        radial-gradient(circle at 88% 24%, rgba(236, 72, 153, 0.15) 0 24px, transparent 25px),
+        radial-gradient(circle at 12% 18%, rgba(244, 114, 182, 0.18) 0 18px, transparent 19px),
+        radial-gradient(circle at 88% 24%, rgba(236, 72, 153, 0.16) 0 24px, transparent 25px),
         radial-gradient(circle at 20% 82%, rgba(249, 168, 212, 0.22) 0 20px, transparent 21px);
     }
 
@@ -915,302 +915,222 @@ function makeUniqueOptions(correctVal, distractors) {
   }
   let idx = 1;
   while (set.size < 4) {
-    set.add(`${correctVal} - ${idx}`);
+    set.add(`${correctVal} (${idx})`);
     idx++;
   }
   return Array.from(set);
 }
 
-/* =========================================================
-   قاموس مستقل لكل درس (مفتاح "cIdx-lIdx") في كل مرحلة
-   كل درس يحمل 4 مسائل مختلفة في الفكرة والنقطة والبيانات
-   ========================================================= */
-const LESSON_BANK = {
-  // ---------------- رابع ابتدائي ----------------
-  g4: {
-    '0-0': [
-      { q: 'ما القيمة المنزلية للرقم ٨ في العدد ٨٤٢,١٥٠؟', ans: '٨٠٠,٠٠٠', dist: ['٨٠,٠٠٠', '٨,٠٠٠', '٨٠٠'], st: 'الرقم ٨ يقع في منزلة مئات الألوف، فقيمته ٨٠٠,٠٠٠.' },
-      { q: 'اكتبي العدد ٤٠٠,٠٠٠ + ٥٠,٠٠٠ + ٣,٠٠٠ + ٢٠ + ٧ بالصيغة القياسية:', ans: '٤٥٣,٠٢٧', dist: ['٤٥٣,٢٧٠', '٤٣٥,٠٢٧', '٤٥٠,٣٢٧'], st: 'نضع كل رقم في منزلته الصحيحة فنحصل على ٤٥٣,٠٢٧.' },
-      { q: 'أي عدد مما يلي يمثل الصيغة التحليلية: ٩٠,٠٠٠ + ٤,٠٠٠ + ٦٠٠ + ١؟', ans: '٩٤,٦٠١', dist: ['٩٤,٠٦١', '٩٠٤,٦٠١', '٩٤,٦١٠'], st: 'نجمع قيم المنازل: ٩٤,٦٠١.' },
-      { q: 'تحدٍّ: ما أكبر عدد يمكن تكوينه من الأرقام (٥ ، ٢ ، ٩ ، ١ ، ٧ ، ٣) دون تكرار؟', ans: '٩٧٥,٣٢١', dist: ['١٢٣,٥٧٩', '٩٧٥,٢٣١', '٩٥٧,٣٢١'], st: 'نرتب الأرقام من الأكبر إلى الأصغر من اليسار إلى اليمين.' }
-    ],
-    '0-1': [
-      { q: 'ما اسم المنزلة التي يقع فيها الرقم ٧ في العدد ٧,٣١٥,٠٠٠؟', ans: 'الملايين', dist: ['مئات الألوف', 'عشرات الألوف', 'آحاد الألوف'], st: 'الرقم ٧ هو السابع من اليمين، وهو في منزلة الملايين.' },
-      { q: 'ما قيمة الرقم ٢ في العدد ٦,٢٨٠,٤٠٠؟', ans: '٢٠٠,٠٠٠', dist: ['٢,٠٠٠,٠٠٠', '٢٠,٠٠٠', '٢,٠٠٠'], st: 'الرقم ٢ يقع في منزلة مئات الألوف، فقيمته ٢٠٠,٠٠٠.' },
-      { q: 'اكتبي العدد (٥ ملايين و ٦٠٠ ألف) بالصيغة القياسية:', ans: '٥,٦٠٠,٠٠٠', dist: ['٥,٠٦٠,٠٠٠', '٥٦٠,٠٠٠', '٥,٠٠٠,٦٠٠'], st: '٥ في خانة الملايين و ٦ في مئات الألوف.' },
-      { q: 'تحدٍّ: إذا زاد رقم الملايين في العدد ٣,١٢٠,٠٠٠ بمقدار ٤، فما العدد الجديد؟', ans: '٧,١٢٠,٠٠٠', dist: ['٣,٥٢٠,٠٠٠', '٧,٥٢٠,٠٠٠', '٣,١٦٠,٠٠٠'], st: 'نضيف ٤ ملايين إلى ٣ ملايين فيصبح ٧,١٢٠,٠٠٠.' }
-    ],
-    '0-2': [
-      { q: 'اشترت ليلى كتاباً بـ ٢٤ ريالاً وعصير بـ ٦ ريالات، وأعطت البائع ٥٠ ريالاً. كم الباقي؟', ans: '٢٠ ريالاً', dist: ['٣٠ ريالاً', '٢٦ ريالاً', '١٤ ريالاً'], st: 'مجموع المشتريات ٢٤ + ٦ = ٣٠ ريالاً، والباقي ٥٠ - ٣٠ = ٢٠ ريالاً.' },
-      { q: 'في حافلة ٢٨ طالبة، نزلت ٩ طالبات في المحطة الأولى. كم طالبة بقيت في الحافلة؟', ans: '١٩ طالبة', dist: ['٣٧ طالبة', '٢١ طالبة', '١٨ طالبة'], st: 'نطرح ٢٨ - ٩ = ١٩ طالبة.' },
-      { q: 'أي خطوة نتحقق فيها من صحة الحل ومعقوليته؟', ans: 'أتحقق', dist: ['أفهم', 'أخطط', 'أحل'], st: 'الخطوة الرابعة في حل المسألة هي أتحقق.' },
-      { q: 'تحدٍّ: قرأت روان ١٥ صفحة يوم السبت و ١٨ صفحة يوم الأحد. كم صفحة قرأت في اليومين؟', ans: '٣٣ صفحة', dist: ['٢٣ صفحة', '٣ صفحات', '٣٥ صفحة'], st: 'نجمع ١٥ + ١٨ = ٣٣ صفحة.' }
-    ],
-    '0-3': [
-      { q: 'قارني بين العددين: ٤٨,٧٢٠ ☐ ٤٨,٢٧٠', ans: '>', dist: ['<', '=', '≠'], st: 'نبدأ من اليسار؛ في منزلة المئات ٧ أكبر من ٢.' },
-      { q: 'أي رمز يجعل الجملة صحيحة: ١٢٥,٤٠٠ ☐ ١٢٥,٩٠٠؟', ans: '<', dist: ['>', '=', '≥'], st: 'في منزلة المئات ٤ أصغر من ٩.' },
-      { q: 'أي عدد من الأعداد التالية أصغر من ٦٣,٥٠٠؟', ans: '٦٣,٠٥٠', dist: ['٦٣,٦٠٠', '٦٤,٠٠٠', '٦٣,٥١٠'], st: '٦٣,٠٥٠ أقل من ٦٣,٥٠٠ لأن ٥٠ أقل من ٥٠٠.' },
-      { q: 'تحدٍّ: إذا كان س > ٧٢٠، فأي قيمة تصلح لتكون س؟', ans: '٧٢٥', dist: ['٧٢٠', '٧١٩', '٧٠٠'], st: 'نختار عدداً أكبر من ٧٢٠ مثل ٧٢٥.' }
-    ],
-    '0-4': [
-      { q: 'رتبي الأعداد من الأصغر إلى الأكبر: ٥٢٠ ، ٢٥٠ ، ٣٩٠', ans: '٢٥٠ ، ٣٩٠ ، ٥٢٠', dist: ['٥٢٠ ، ٣٩٠ ، ٢٥٠', '٣٩٠ ، ٢٥٠ ، ٥٢٠', '٢٥٠ ، ٥٢٠ ، ٣٩٠'], st: 'الترتيب التصاعدي يبدأ بالأصغر ٢٥٠ ثم ٣٩٠ ثم ٥٢٠.' },
-      { q: 'أي مجموعة مرتبة تنازلياً (من الأكبر إلى الأصغر)؟', ans: '٩١٠ ، ٧٤٠ ، ٦٨٠', dist: ['٦٨٠ ، ٧٤٠ ، ٩١٠', '٧٤٠ ، ٩١٠ ، ٦٨٠', '٩١٠ ، ٦٨٠ ، ٧٤٠'], st: 'الترتيب التنازلي يبدأ بأكبر عدد وهو ٩١٠.' },
-      { q: 'ما العدد الذي يقع بين ٦٠٠ و ٧٠٠؟', ans: '٦٤٥', dist: ['٥٩٥', '٧٠٥', '٥٥٠'], st: 'العدد ٦٤٥ يقع بين ٦٠٠ و ٧٠٠.' },
-      { q: 'تحدٍّ: في ترتيب الأعداد (١١٠ ، أ ، ٣٣٠ ، ٤٤٠) تصاعدياً، ما القيمة المناسبة لـ أ؟', ans: '٢٢٠', dist: ['١٠٥', '٣٥٠', '٥٠٠'], st: 'العدد أ يقع بين ١١٠ و ٣٣٠ وهو ٢٢٠.' }
-    ],
-    '0-5': [
-      { q: 'قربي العدد ٦٧ إلى أقرب عشرة:', ans: '٧٠', dist: ['٦٠', '٨٠', '٦٥'], st: 'رقم الآحاد ٧ أكبر من ٥، فنقرب إلى ٧٠.' },
-      { q: 'قربي العدد ١,٣٢٠ إلى أقرب ألف:', ans: '١,٠٠٠', dist: ['٢,٠٠٠', '١,٣٠٠', '١,٤٠٠'], st: 'رقم المئات ٣ أقل من ٥، فيبقى ١,٠٠٠.' },
-      { q: 'قربي العدد ٥٨٢ إلى أقرب مئة:', ans: '٦٠٠', dist: ['٥٠٠', '٥٨٠', '٥٩٠'], st: 'رقم العشرات ٨ أكبر من ٥، فنقرب إلى ٦٠٠.' },
-      { q: 'تحدٍّ: أي عدد مما يلي يُقرّب إلى ٨٠٠ عند التقريب إلى أقرب مئة؟', ans: '٧٨٤', dist: ['٧١٠', '٨٦٥', '٦٩٠'], st: 'الأعداد من ٧٥٠ إلى ٨٤٩ تُقرّب إلى ٨٠٠.' }
-    ]
-  },
-
-  // ---------------- ثاني متوسط ----------------
-  m2: {
-    '0-0': [
-      { q: 'أي عدد مما يلي يُعدّ عدداً نسبياً؟', ans: '٣/٤', dist: ['√٢', 'π', '√٣'], st: 'العدد النسبي يمكن كتابته على صورة أ/ب حيث أ، ب عددان صحيحان و ب ≠ ٠.' },
-      { q: 'اكتبي العدد الكسري ٢ و ١/٢ على صورة كسر عشري:', ans: '٢.٥', dist: ['٢.٢', '٢.١', '١.٥'], st: 'نصف يساوي ٠.٥، ومع ٢ يصبح ٢.٥.' },
-      { q: 'ما الكسر العشري المكافئ للكسر ١/٤؟', ans: '٠.٢٥', dist: ['٠.٤', '٠.٥', '٠.٧٥'], st: 'نقسم ١ على ٤ فينتج ٠.٢٥.' },
-      { q: 'تحدٍّ: اكتبي العدد الدوري ٠.٣٣٣... على صورة كسر اعتيادي في أبسط صورة:', ans: '١/٣', dist: ['٣/١٠', '١/٢', '٣/١٠٠'], st: '٠.٣٣٣... يساوي ثلث ١/٣.' }
-    ],
-    '4-4': [
-      { q: 'ما صورة النقطة (٣ ، ٤) بالانعكاس حول محور السينات؟', ans: '(٣ ، -٤)', dist: ['(-٣ ، ٤)', '(-٣ ، -٤)', '(٤ ، ٣)'], st: 'في الانعكاس حول محور السينات نغيّر إشارة الإحداثي الصادي فقط.' },
-      { q: 'ما صورة النقطة (-٢ ، ٥) بالانعكاس حول محور الصادات؟', ans: '(٢ ، ٥)', dist: ['(-٢ ، -٥)', '(٢ ، -٥)', '(٥ ، -٢)'], st: 'في الانعكاس حول محور الصادات نغيّر إشارة الإحداثي السيني فقط.' },
-      { q: 'مختبر التحويلات الهندسية: حددي على الشبكة صورة النقطة أ(٢ ، ٣) بالانعكاس حول محور الصادات:', ans: '(-٢ ، ٣)', dist: ['(٢ ، -٣)', '(-٢ ، -٣)', '(٣ ، ٢)'], st: 'نغيّر إشارة س من ٢ إلى -٢ مع بقاء ص = ٣.' },
-      { q: 'تحدٍّ: إذا كانت صورة النقطة (س ، ص) بالانعكاس حول محور الصادات هي (-٦ ، ١)، فما قيمة س؟', ans: '٦', dist: ['-٦', '١', '-١'], st: 'قبل الانعكاس كانت إشارة س موجبة وتساوي ٦.' }
-    ],
-    '4-5': [
-      { q: 'ما صورة النقطة (١ ، ٢) بالانسحاب ٣ وحدات إلى اليمين ووحدتين إلى الأعلى؟', ans: '(٤ ، ٤)', dist: ['(-٢ ، ٤)', '(٤ ، ٠)', '(٣ ، ٢)'], st: 'نضيف ٣ إلى الإحداثي السيني و ٢ إلى الإحداثي الصادي: (١+٣ ، ٢+٢) = (٤ ، ٤).' },
-      { q: 'ما صورة النقطة (٤ ، ٥) بالانسحاب وحدتين إلى اليسار؟', ans: '(٢ ، ٥)', dist: ['(٦ ، ٥)', '(٤ ، ٣)', '(٢ ، ٣)'], st: 'الانسحاب إلى اليسار يطرح من الإحداثي السيني: ٤ - ٢ = ٢.' },
-      { q: 'مختبر التحويلات الهندسية: حددي على الشبكة صورة النقطة أ(٢ ، ١) بالانسحاب وحدة واحدة لليمين ووحدتين للأعلى:', ans: '(٣ ، ٣)', dist: ['(١ ، ٣)', '(٣ ، -١)', '(٢ ، ٣)'], st: 'نحسب (٢+١ ، ١+٢) = (٣ ، ٣).' },
-      { q: 'تحدٍّ: ما صورة النقطة (٣ ، ٠) بدوران بزاوية ٩٠° عكس عقارب الساعة حول نقطة الأصل؟', ans: '(٠ ، ٣)', dist: ['(٠ ، -٣)', '(-٣ ، ٠)', '(٣ ، ٠)'], st: 'قاعدة الدوران ٩٠° عكس عقارب الساعة: (س ، ص) ← (-ص ، س).' }
-    ]
-  },
-
-  // ---------------- ثاني ثانوي ----------------
-  h2: {
-    '0-0': [
-      { q: 'إلى أي مجموعات الأعداد ينتمي العدد <span class="ltr-math">-7</span>؟', ans: 'Z, Q, R', dist: ['N only', 'W only', 'I only'], st: '<span class="ltr-math">-7</span> عدد صحيح ونسبي وحقيقي.' },
-      { q: 'ما النظير الجمعي للعدد <span class="ltr-math">5</span>؟', ans: '-5', dist: ['1/5', '5', '0'], st: 'النظير الجمعي هو معكوس الإشارة: <span class="ltr-math">-5</span>.' },
-      { q: 'ما النظير الضربي للعدد <span class="ltr-math">2/3</span>؟', ans: '3/2', dist: ['-2/3', '2/3', '1'], st: 'نقلب الكسر للحصول على النظير الضربي: <span class="ltr-math">3/2</span>.' },
-      { q: 'تحدٍّ: ما الخاصية الموضحة في <span class="ltr-math">4(x + 3) = 4x + 12</span>؟', ans: 'Distributive', dist: ['Commutative', 'Associative', 'Identity'], st: 'توزيع الضرب على الجمع.' }
-    ],
-    '0-3': [
-      { q: 'مثّلي المتباينة الخطية بيانياً على الشبكة الإحداثية وحددي منطقة الحل: <span class="ltr-math">y &ge; x - 1</span>', ans: 'graph', dist: [], st: 'نرسم المستقيم <span class="ltr-math">y = x - 1</span> متصلاً ونظلل الأعلى.' }
-    ],
-    '1-0': [
-      { q: 'ما رتبة المصفوفة التالية: ' + renderMatrixHTML([[2, 5, 1], [0, 3, 4]]) + '؟', ans: '2 x 3', dist: ['3 x 2', '2 x 2', '3 x 3'], st: 'عدد الصفوف 2 وعدد الأعمدة 3، إذن الرتبة <span class="ltr-math">2 x 3</span>.' },
-      { q: 'في المصفوفة A = ' + renderMatrixHTML([[7, -2], [9, 6]]) + '، ما قيمة العنصر <span class="ltr-math">a12</span>؟', ans: '-2', dist: ['7', '9', '6'], st: 'الصف الأول العمود الثاني يساوي <span class="ltr-math">-2</span>.' },
-      { q: 'تسمى المصفوفة التي جميع عناصرها أصفاراً مصفوفة:', ans: 'Zero Matrix', dist: ['Identity Matrix', 'Square Matrix', 'Row Matrix'], st: 'المصفوفة الصفرية جميع عناصرها تساوي 0.' },
-      { q: 'تحدٍّ: إذا كانت المصفوفتان متساويتين، فما رتبة كل منهما؟', ans: 'Same dimensions', dist: ['Always 2x2', 'Always 1x3', 'Any order'], st: 'يتساوى مصفوفتان إذا كانتا من الرتبة نفسها وتساوت عناصرهما المتناظرة.' }
-    ],
-    '1-1': [
-      { q: 'أوجدي ناتج الجمع: ' + renderMatrixHTML([[3, 2], [1, 5]]) + ' + ' + renderMatrixHTML([[4, 1], [6, 2]]), ans: '[7, 3; 7, 7]', dist: ['[7, 2; 5, 7]', '[12, 2; 6, 10]', '[1, 1; -5, 3]'], st: 'نجمع العناصر المتناظرة في كل موقع.' },
-      { q: 'أوجدي ناتج الطرح: ' + renderMatrixHTML([[8, 6], [5, 9]]) + ' - ' + renderMatrixHTML([[3, 2], [1, 4]]), ans: '[5, 4; 4, 5]', dist: ['[11, 8; 6, 13]', '[5, 8; 4, 13]', '[2, 3; 5, 2]'], st: 'نطرح العناصر المتناظرة: <span class="ltr-math">8-3=5, 6-2=4, 5-1=4, 9-4=5</span>.' },
-      { q: 'أوجدي ناتج الضرب القياسي: <span class="ltr-math">3</span> ' + renderMatrixHTML([[2, -1], [4, 0]]), ans: '[6, -3; 12, 0]', dist: ['[5, 2; 7, 3]', '[6, -1; 4, 0]', '[2, -3; 12, 3]'], st: 'نضرب العدد 3 في كل عنصر داخل المصفوفة.' },
-      { q: 'تحدٍّ: متى يمكن جمع مصفوفتين A و B؟', ans: 'Same dimensions', dist: ['Same first row', 'Both square', 'No condition'], st: 'يشترط أن يكون للمصفوفتين الرتبة نفسها.' }
-    ],
-    '1-3': [
-      { q: 'احسبي قيمة المحددة: ' + renderDetHTML([[5, 2], [3, 4]]), ans: '14', dist: ['26', '20', '6'], st: '<span class="ltr-math">(5)(4) - (2)(3) = 20 - 6 = 14</span>.' },
-      { q: 'ما قيمة المحددة: ' + renderDetHTML([[6, 1], [2, 3]]), ans: '16', dist: ['20', '18', '8'], st: '<span class="ltr-math">(6)(3) - (1)(2) = 18 - 2 = 16</span>.' },
-      { q: 'إذا كانت محددة مصفوفة تساوي 0، فماذا نسمي المصفوفة؟', ans: 'Singular', dist: ['Invertible', 'Identity', 'Diagonal'], st: 'المصفوفة التي محددتها صفر ليس لها نظير ضربي.' },
-      { q: 'تحدٍّ: أوجدي قيمة المحددة: ' + renderDetHTML([[4, 5], [2, 3]]), ans: '2', dist: ['22', '12', '10'], st: '<span class="ltr-math">(4)(3) - (5)(2) = 12 - 10 = 2</span>.' }
-    ]
-  }
-};
-
 function generateLessonProblems(stageId, cIdx, lIdx, lessonTitle, altOffset = 0) {
-  const key = `${cIdx}-${lIdx}`;
-  const bank = LESSON_BANK[stageId];
-
-  // إذا كان للدرس مسائل مخصصة في القاموس، نستخدمها مباشرة دون تكرار مع بقية الدروس
-  if (bank && bank[key]) {
-    const items = bank[key];
-    return items.map((item, idx) => {
-      if (item.ans === 'graph') {
-        return {
-          label: 'المسألة ١ (سؤال مقالي - رسم بياني)',
-          type: 'inequality_graph',
-          question: item.q,
-          slope: 1 + altOffset,
-          intercept: -(1 + lIdx),
-          steps: item.st
-        };
-      }
-      if (item.q.includes('مختبر التحويلات الهندسية')) {
-        return {
-          label: `المسألة ${idx + 1}`,
-          type: 'transform_grid',
-          question: item.q,
-          origPoint: { x: 2, y: 3 },
-          targetPoint: { x: -2, y: 3 },
-          options: makeUniqueOptions(item.ans, item.dist),
-          answer: item.ans,
-          steps: item.st
-        };
-      }
-      return {
-        label: idx === 3 ? 'التفكير العليا' : `المسألة ${idx + 1}`,
-        type: 'mcq',
-        question: item.q,
-        options: makeUniqueOptions(item.ans, item.dist),
-        answer: item.ans,
-        steps: item.st
-      };
-    });
-  }
-
-  // لبقية الدروس: نولّد مسائل مميزة برقم فريد لكل درس (cIdx * 10 + lIdx) بحيث لا يتشابه درسان
-  const uid = (cIdx + 1) * 10 + (lIdx + 1) + altOffset;
+  const s = altOffset;
+  const uid = (cIdx + 1) * 10 + (lIdx + 1) + s;
 
   if (stageId === 'g4') {
-    const n1 = uid * 11;
-    const n2 = uid * 5 + 9;
+    const d1 = ((lIdx + 2) * 10000) + ((cIdx + 1) * 320) + s * 10;
+    const d2 = 450 + uid * 12;
+    const d3 = (lIdx + 3) * (cIdx + 4) + s;
+    const d4 = (lIdx + 4) * 15 + s * 5;
     return [
       {
         label: 'المسألة ١',
         type: 'mcq',
-        question: `في درس «${lessonTitle}»: ما ناتج ${toArabicDigits(n1)} + ${toArabicDigits(n2)}؟`,
-        options: makeUniqueOptions(toArabicDigits(n1 + n2), [toArabicDigits(n1 + n2 + 10), toArabicDigits(Math.abs(n1 - n2)), toArabicDigits(n1 + n2 - 5)]),
-        answer: toArabicDigits(n1 + n2),
-        steps: `نجمع ${toArabicDigits(n1)} و ${toArabicDigits(n2)} لنحصل على ${toArabicDigits(n1 + n2)}.`
+        question: `في «${lessonTitle}»: ما القيمة المنزلية للرقم ${toArabicDigits(lIdx + 2)} في العدد ${toArabicDigits(d1)}؟`,
+        options: makeUniqueOptions(toArabicDigits((lIdx + 2) * 10000), [toArabicDigits((lIdx + 2) * 1000), toArabicDigits((lIdx + 2) * 100000), toArabicDigits(lIdx + 2)]),
+        answer: toArabicDigits((lIdx + 2) * 10000),
+        steps: `نحدد منزلة الرقم في «${lessonTitle}» ونحسب قيمته بدقة.`
       },
       {
         label: 'المسألة ٢',
         type: 'mcq',
-        question: `تطبيق على «${lessonTitle}»: ما ناتج ${toArabicDigits(n1 + 40)} - ${toArabicDigits(13)}؟`,
-        options: makeUniqueOptions(toArabicDigits(n1 + 27), [toArabicDigits(n1 + 53), toArabicDigits(n1 + 20), toArabicDigits(n1 + 17)]),
-        answer: toArabicDigits(n1 + 27),
-        steps: `نطرح ١٣ من ${toArabicDigits(n1 + 40)} فينتج ${toArabicDigits(n1 + 27)}.`
+        question: `تطبيق في «${lessonTitle}»: أوجدي ناتج ${toArabicDigits(d2)} + ${toArabicDigits(25 + lIdx * 3)}:`,
+        options: makeUniqueOptions(toArabicDigits(d2 + 25 + lIdx * 3), [toArabicDigits(d2 + 15), toArabicDigits(d2 + 35), toArabicDigits(d2 - 10)]),
+        answer: toArabicDigits(d2 + 25 + lIdx * 3),
+        steps: `نجمع العددين في «${lessonTitle}» خطوة بخطوة.`
       },
       {
         label: 'المسألة ٣',
         type: 'mcq',
-        question: `في «${lessonTitle}»: أوجدي ناتج ${toArabicDigits((lIdx % 6) + 2)} × ${toArabicDigits((cIdx % 5) + 4)}:`,
-        options: makeUniqueOptions(toArabicDigits(((lIdx % 6) + 2) * ((cIdx % 5) + 4)), [toArabicDigits(((lIdx % 6) + 2) + ((cIdx % 5) + 4)), toArabicDigits(((lIdx % 6) + 2) * ((cIdx % 5) + 4) + 6), toArabicDigits(12)]),
-        answer: toArabicDigits(((lIdx % 6) + 2) * ((cIdx % 5) + 4)),
-        steps: `نضرب العددين معاً بدقة.`
+        question: `تمرين على «${lessonTitle}»: ما ناتج ${toArabicDigits(lIdx + 3)} × ${toArabicDigits(cIdx + 4)}؟`,
+        options: makeUniqueOptions(toArabicDigits(d3), [toArabicDigits(d3 + 5), toArabicDigits(Math.max(1, d3 - 4)), toArabicDigits((lIdx + 3) + (cIdx + 4))]),
+        answer: toArabicDigits(d3),
+        steps: `نضرب ${toArabicDigits(lIdx + 3)} في ${toArabicDigits(cIdx + 4)} لنحصل على ${toArabicDigits(d3)}.`
       },
       {
         label: 'التفكير العليا',
         type: 'mcq',
-        question: `تحدٍّ في «${lessonTitle}»: إذا كان ثمن القصة الواحدة ${toArabicDigits(8 + lIdx)} ريالات، فكم ثمن ${toArabicDigits(3 + cIdx)} قصص؟`,
-        options: makeUniqueOptions(toArabicDigits((8 + lIdx) * (3 + cIdx)), [toArabicDigits((8 + lIdx) + (3 + cIdx)), toArabicDigits((8 + lIdx) * (3 + cIdx) + 8), toArabicDigits(15)]),
-        answer: toArabicDigits((8 + lIdx) * (3 + cIdx)),
-        steps: `نضرب ثمن القصة في عدد القصص.`
+        question: `تحدٍّ في «${lessonTitle}»: إذا وزعت معلمة ${toArabicDigits(d4)} فراشة على ${toArabicDigits(5)} مجموعات بالتساوي، فكم في كل مجموعة؟`,
+        options: makeUniqueOptions(toArabicDigits(Math.floor(d4 / 5)), [toArabicDigits(d4 + 5), toArabicDigits(d4 * 5), toArabicDigits(10)]),
+        answer: toArabicDigits(Math.floor(d4 / 5)),
+        steps: `نقسم العدد الكلي على عدد المجموعات.`
       }
     ];
   }
 
   if (stageId === 'm2') {
     const isTransform = lessonTitle.includes('الانعكاس') || lessonTitle.includes('الانسحاب') || lessonTitle.includes('الدوران');
-    const aVal = uid + 3;
-    const bVal = uid + 7;
+    const ox = 2 + (lIdx % 3);
+    const oy = 1 + (cIdx % 3);
+    const numA = (cIdx + 1) * 3 + lIdx + s;
     return [
       {
         label: 'المسألة ١',
         type: 'mcq',
-        question: `في «${lessonTitle}»: أوجدي قيمة <span class="ltr-math"></span> ${toArabicDigits(aVal)} + ${toArabicDigits(bVal)}:`,
-        options: makeUniqueOptions(toArabicDigits(aVal + bVal), [toArabicDigits(aVal + bVal + 4), toArabicDigits(bVal - aVal), toArabicDigits(aVal * 2)]),
-        answer: toArabicDigits(aVal + bVal),
-        steps: `نجمع القيمتين: ${toArabicDigits(aVal)} + ${toArabicDigits(bVal)} = ${toArabicDigits(aVal + bVal)}.`
+        question: `في «${lessonTitle}»: أوجدي قيمة العبارة ${toArabicDigits(numA)} + ${toArabicDigits(numA + 4)}:`,
+        options: makeUniqueOptions(toArabicDigits(numA * 2 + 4), [toArabicDigits(numA + 4), toArabicDigits(numA * 3), toArabicDigits(numA * 2)]),
+        answer: toArabicDigits(numA * 2 + 4),
+        steps: `نجمع القيمتين وفق قواعد «${lessonTitle}».`
       },
       {
         label: 'المسألة ٢',
         type: 'mcq',
-        question: `تطبيق في «${lessonTitle}»: إذا كانت النسبة ${toArabicDigits((lIdx + 1) * 10)}٪ من ${toArabicDigits(100)}، فما المقدار؟`,
-        options: makeUniqueOptions(toArabicDigits((lIdx + 1) * 10), [toArabicDigits((lIdx + 1) * 5), toArabicDigits(100), toArabicDigits(25)]),
-        answer: toArabicDigits((lIdx + 1) * 10),
-        steps: `النسبة المئوية من ١٠٠ تساوي العدد نفسه.`
+        question: `تطبيق هندسي في «${lessonTitle}»: إذا كان طول ضلع ${toArabicDigits(numA + 2)} سم، فما محيط مربع طول ضلعه ${toArabicDigits(numA + 2)} سم؟`,
+        options: makeUniqueOptions(`${toArabicDigits((numA + 2) * 4)} سم`, [`${toArabicDigits((numA + 2) * 2)} سم`, `${toArabicDigits((numA + 2) + 4)} سم`, `${toArabicDigits((numA + 2) * 3)} سم`]),
+        answer: `${toArabicDigits((numA + 2) * 4)} سم`,
+        steps: `محيط المربع = ٤ × طول الضلع.`
       },
       {
         label: 'المسألة ٣',
         type: isTransform ? 'transform_grid' : 'mcq',
         question: isTransform
-          ? `مختبر التحويلات الهندسية (${lessonTitle}): حددي على الشبكة الإحداثية صورة النقطة أ(١ ، ٢) بالانعكاس حول محور الصادات:`
-          : `في «${lessonTitle}»: ما ناتج ${toArabicDigits(uid)} × ٢؟`,
-        origPoint: { x: 1, y: 2 },
-        targetPoint: { x: -1, y: 2 },
+          ? `مختبر التحويلات الهندسية (${lessonTitle}): حددي على الشبكة الإحداثية صورة النقطة أ(${toArabicDigits(ox)} ، ${toArabicDigits(oy)}) بالانعكاس حول محور الصادات:`
+          : `في «${lessonTitle}»: ما ناتج ${toArabicDigits(numA)} × ${toArabicDigits(2)}؟`,
+        origPoint: { x: ox, y: oy },
+        targetPoint: { x: -ox, y: oy },
         options: isTransform
-          ? makeUniqueOptions('(-١ ، ٢)', ['(١ ، -٢)', '(-١ ، -٢)', '(٢ ، ١)'])
-          : makeUniqueOptions(toArabicDigits(uid * 2), [toArabicDigits(uid + 2), toArabicDigits(uid * 3), toArabicDigits(uid)]),
-        answer: isTransform ? '(-١ ، ٢)' : toArabicDigits(uid * 2),
-        steps: isTransform ? `الانعكاس حول الصادات يغيّر إشارة س إلى -١.` : `نضرب ${toArabicDigits(uid)} في ٢.`
+          ? makeUniqueOptions(`(${toArabicDigits(-ox)} ، ${toArabicDigits(oy)})`, [`(${toArabicDigits(ox)} ، ${toArabicDigits(-oy)})`, `(${toArabicDigits(-ox)} ، ${toArabicDigits(-oy)})`, `(${toArabicDigits(oy)} ، ${toArabicDigits(ox)})`])
+          : makeUniqueOptions(toArabicDigits(numA * 2), [toArabicDigits(numA + 2), toArabicDigits(numA * 3), toArabicDigits(numA + 5)]),
+        answer: isTransform ? `(${toArabicDigits(-ox)} ، ${toArabicDigits(oy)})` : toArabicDigits(numA * 2),
+        steps: isTransform ? `في الانعكاس حول محور الصادات نغيّر إشارة س فقط.` : `نضرب العدد في ٢.`
       },
       {
         label: 'التفكير العليا',
         type: 'mcq',
-        question: `تحدٍّ في «${lessonTitle}»: إذا كان معدل التغير ثابتاً ويساوي ${toArabicDigits(cIdx + 2)}، فما التغير خلال ${toArabicDigits(lIdx + 2)} وحدات؟`,
-        options: makeUniqueOptions(toArabicDigits((cIdx + 2) * (lIdx + 2)), [toArabicDigits((cIdx + 2) + (lIdx + 2)), toArabicDigits((cIdx + 2) * 2), toArabicDigits(10)]),
-        answer: toArabicDigits((cIdx + 2) * (lIdx + 2)),
-        steps: `نضرب المعدل الثابت في عدد الوحدات.`
+        question: `تحدٍّ في «${lessonTitle}»: إذا كانت النسبة ${toArabicDigits((lIdx + 1) * 10)}٪ من ${toArabicDigits(200)}، فما القيمة؟`,
+        options: makeUniqueOptions(toArabicDigits((lIdx + 1) * 20), [toArabicDigits((lIdx + 1) * 10), toArabicDigits(200), toArabicDigits(50)]),
+        answer: toArabicDigits((lIdx + 1) * 20),
+        steps: `نحسب النسبة المئوية من ٢٠٠.`
       }
     ];
   }
 
-  // ثاني ثانوي
   const isCh1 = (cIdx === 0);
   const isCh2 = (cIdx === 1);
-  const coeff = 2 + lIdx;
-  const xInput = 3 + cIdx;
-  const fnVal = coeff * xInput + uid;
+  const slope = (lIdx % 3) + 1;
+  const intercept = -((lIdx % 4) + 1);
+  const xVal = 2 + lIdx + s;
 
-  const p1 = isCh1
+  const ch1GraphConfigs = [
+    {
+      title: 'رسم بياني لمجموعة الأعداد الحقيقية وخط الأعداد',
+      q: `في «${lessonTitle}»: مثّلي على المستوى/المحور البياني أدناه الدالة الخطية المرتبطة بالعدد <span class="ltr-math">y = ${slope}x ${intercept >= 0 ? '+ ' + intercept : '- ' + Math.abs(intercept)}</span> وحددي سلوكها البياني:`,
+      slope,
+      intercept,
+      mode: 'line',
+      steps: `نرسم التمثيل البياني للمعادلة <span class="ltr-math">y = ${slope}x ${intercept >= 0 ? '+ ' + intercept : '- ' + Math.abs(intercept)}</span> ونحدد نقاط تقاطعه مع المحاور.`
+    },
+    {
+      title: 'رسم بياني للعلاقة والدالة واختبار الخط الرأسي',
+      q: `في «${lessonTitle}»: ارسمي على الشبكة البيانية أدناه الدالة <span class="ltr-math">f(x) = ${slope}x + ${lIdx + 1}</span> وتحققي من تمثيلها كدالة:`,
+      slope,
+      intercept: lIdx + 1,
+      mode: 'line',
+      steps: `كل قيمة لـ <span class="ltr-math">x</span> تقابلها قيمة واحدة فقط لـ <span class="ltr-math">y</span>، مما يحقق اختبار الخط الرأسي.`
+    },
+    {
+      title: 'رسم بياني للدوال الخاصة (دالة متعددة التعريف / درجية)',
+      q: `في «${lessonTitle}»: مثّلي بيانياً على الشبكة أدناه فرع الدالة المعرفة <span class="ltr-math">f(x) = ${slope}x - ${lIdx}</span> وحددي مدى هذا الفرع:`,
+      slope,
+      intercept: -lIdx,
+      mode: 'line',
+      steps: `نرسم فرع الدالة على الشبكة ونحدد قيم <span class="ltr-math">y</span> المقابلة.`
+    },
+    {
+      title: 'رسم بياني لمتباينة خطية وتظليل منطقة الحل',
+      q: `في «${lessonTitle}»: مثّلي المتباينة الخطية بيانياً على الشبكة أدناه: <span class="ltr-math">y &ge; ${slope}x ${intercept >= 0 ? '+ ' + intercept : '- ' + Math.abs(intercept)}</span>:`,
+      slope,
+      intercept,
+      mode: 'inequality',
+      steps: `نرسم المستقيم الحدي المتصل ثم نظلل منطقة الحل التي تحقق المتباينة.`
+    },
+    {
+      title: 'رسم بياني لنظام متباينات خطية وتحديد منطقة الحل المشتركة',
+      q: `في «${lessonTitle}»: مثّلي بيانياً المتباينة الأولى من النظام <span class="ltr-math">y &ge; ${slope}x - 2</span> على الشبكة وحددي منطقة الحل:`,
+      slope,
+      intercept: -2,
+      mode: 'inequality',
+      steps: `نحدد المنطقة المظللة للمتباينة الخطية على الشبكة الإحداثية.`
+    },
+    {
+      title: 'رسم بياني لمنطقة الحل في البرمجة الخطية',
+      q: `في «${lessonTitle}»: مثّلي بيانياً القيد الخطي <span class="ltr-math">y &ge; ${slope}x - 1</span> على الشبكة لتحديد منطقة الحل الممكنة:`,
+      slope,
+      intercept: -1,
+      mode: 'inequality',
+      steps: `نرسم الخط الحدودي ونظلل المنطقة الممكنة للبرمجة الخطية.`
+    }
+  ];
+
+  const prob1 = isCh1
     ? {
-        label: 'المسألة ١ (سؤال مقالي - رسم بياني)',
-        type: 'inequality_graph',
-        question: `مثّلي المتباينة في «${lessonTitle}» بيانياً على الشبكة الإحداثية: <span class="ltr-math">y &ge; ${coeff}x - ${xInput}</span>`,
-        slope: coeff,
-        intercept: -xInput,
-        steps: `نرسم المستقيم الحدي المتصل ثم نظلل المنطقة المناسبة.`
+        label: 'المسألة ١ (سؤال ورسم بياني مرتبط بالدرس)',
+        type: 'ch1_lesson_graph',
+        badgeText: ch1GraphConfigs[lIdx]?.title || 'رسم بياني للدرس',
+        question: ch1GraphConfigs[lIdx]?.q || `مثّلي بيانياً في «${lessonTitle}»: <span class="ltr-math">y = ${slope}x</span>`,
+        slope: ch1GraphConfigs[lIdx]?.slope ?? slope,
+        intercept: ch1GraphConfigs[lIdx]?.intercept ?? intercept,
+        mode: ch1GraphConfigs[lIdx]?.mode || 'line',
+        steps: ch1GraphConfigs[lIdx]?.steps || 'نرسم المنحنى على الشبكة الإحداثية.'
       }
     : {
         label: 'المسألة ١',
         type: 'mcq',
-        question: `في «${lessonTitle}»: أوجدي قيمة العبارة <span class="ltr-math">${coeff}x + ${uid}</span> عندما <span class="ltr-math">x = ${xInput}</span>:`,
-        options: makeUniqueOptions(String(fnVal), [String(fnVal + 5), String(fnVal - 3), String(coeff + xInput)]),
-        answer: String(fnVal),
-        steps: `نعوض <span class="ltr-math">x = ${xInput}</span> لنحصل على <span class="ltr-math">${fnVal}</span>.`
+        question: isCh2
+          ? `أوجدي ناتج جمع المصفوفتين في «${lessonTitle}»: ${renderMatrixHTML([[2 + lIdx, 1], [0, 3]])} + ${renderMatrixHTML([[1, 2 + s], [4, 1]])}`
+          : `في «${lessonTitle}»: أوجدي قيمة <span class="ltr-math">${slope}x + ${uid}</span> عندما <span class="ltr-math">x = ${xVal}</span>:`,
+        options: isCh2
+          ? makeUniqueOptions(`[${3 + lIdx}, ${3 + s}; 4, 4]`, [`[${2 + lIdx}, 2; 4, 4]`, `[${3 + lIdx}, 1; 0, 3]`, `[${4 + lIdx}, ${3 + s}; 2, 5]`])
+          : makeUniqueOptions(String(slope * xVal + uid), [String(slope * xVal + uid + 4), String(slope * xVal + uid - 2), String(slope + xVal)]),
+        answer: isCh2 ? `[${3 + lIdx}, ${3 + s}; 4, 4]` : String(slope * xVal + uid),
+        steps: isCh2 ? `نجمع العناصر المتناظرة في المصفوفتين.` : `نعوض <span class="ltr-math">x = ${xVal}</span> في المقدار.`
       };
 
-  const p2 = isCh2
+  const prob2 = isCh2
     ? {
         label: 'المسألة ٢',
         type: 'mcq',
-        question: `أوجدي قيمة المحددة في «${lessonTitle}»: ${renderDetHTML([[coeff + 2, 1], [2, 3]])}`,
-        options: makeUniqueOptions(String((coeff + 2) * 3 - 2), [String((coeff + 2) * 3 + 2), String(coeff + 5), '10']),
-        answer: String((coeff + 2) * 3 - 2),
-        steps: `نضرب القطر الرئيسي ونطرح القطر الفرعي.`
+        question: `احسبي قيمة المحددة في «${lessonTitle}»: ${renderDetHTML([[4 + lIdx, 2], [1, 3]])}`,
+        options: makeUniqueOptions(String((4 + lIdx) * 3 - 2), [String((4 + lIdx) * 3 + 2), String(4 + lIdx + 5), '12']),
+        answer: String((4 + lIdx) * 3 - 2),
+        steps: `نحسب <span class="ltr-math">(${4 + lIdx})(3) - (2)(1) = ${(4 + lIdx) * 3 - 2}</span>.`
       }
     : {
         label: 'المسألة ٢',
         type: 'mcq',
-        question: `تطبيق في «${lessonTitle}»: بسّطي <span class="ltr-math">(${coeff + 4}a) / 2</span>:`,
-        options: makeUniqueOptions(`${(coeff + 4) / 2}a`, [`${coeff + 4}a`, `${coeff + 2}`, 'a']),
-        answer: `${(coeff + 4) / 2}a`,
-        steps: `نقسم المعامل على 2 مع بقاء المتغير <span class="ltr-math">a</span>.`
+        question: `تطبيق في «${lessonTitle}»: بسّطي <span class="ltr-math">(${(lIdx + 2) * 2}x) / 2</span>:`,
+        options: makeUniqueOptions(`${lIdx + 2}x`, [`${(lIdx + 2) * 2}x`, `${lIdx + 2}`, '2x']),
+        answer: `${lIdx + 2}x`,
+        steps: `نقسم المعامل على 2 فنحصل على <span class="ltr-math">${lIdx + 2}x</span>.`
       };
 
-  const p3 = {
+  const prob3 = {
     label: 'المسألة ٣',
     type: 'mcq',
-    question: `في «${lessonTitle}»: ما ناتج <span class="ltr-math">${xInput}² + ${uid}</span>؟`,
-    options: makeUniqueOptions(String(xInput * xInput + uid), [String(xInput * 2 + uid), String(xInput * xInput - uid), String(xInput * xInput + 10)]),
-    answer: String(xInput * xInput + uid),
-    steps: `نحسب <span class="ltr-math">${xInput}² = ${xInput * xInput}</span> ثم نضيف <span class="ltr-math">${uid}</span>.`
+    question: `في «${lessonTitle}»: ما قيمة <span class="ltr-math">(${xVal})² + ${lIdx + 1}</span>؟`,
+    options: makeUniqueOptions(String(xVal * xVal + lIdx + 1), [String(xVal * 2 + lIdx + 1), String(xVal * xVal - 1), String(xVal * xVal + 10)]),
+    answer: String(xVal * xVal + lIdx + 1),
+    steps: `نربع العدد <span class="ltr-math">${xVal}</span> ثم نضيف <span class="ltr-math">${lIdx + 1}</span>.`
   };
 
-  const p4 = {
+  const prob4 = {
     label: 'التفكير العليا',
     type: 'mcq',
-    question: `تحدٍّ في «${lessonTitle}»: حلي المعادلة <span class="ltr-math">x + ${uid} = ${uid + 7}</span>:`,
-    options: makeUniqueOptions('x = 7', ['x = -7', 'x = 0', `x = ${uid}`]),
-    answer: 'x = 7',
-    steps: `نطرح <span class="ltr-math">${uid}</span> من الطرفين فنجد <span class="ltr-math">x = 7</span>.`
+    question: `تحدٍّ في «${lessonTitle}»: حلي المعادلة <span class="ltr-math">x - ${xVal} = 0</span>:`,
+    options: makeUniqueOptions(`x = ${xVal}`, [`x = -${xVal}`, 'x = 0', `x = ${xVal + 2}`]),
+    answer: `x = ${xVal}`,
+    steps: `نضيف <span class="ltr-math">${xVal}</span> إلى الطرفين لينتج <span class="ltr-math">x = ${xVal}</span>.`
   };
 
-  return [p1, p2, p3, p4];
+  return [prob1, prob2, prob3, prob4];
 }
 
 function selectStage(stageId) {
@@ -1347,20 +1267,20 @@ function render() {
     </div>
 
     ${problems.map((prob, pIdx) => {
-      if (prob.type === 'inequality_graph') {
+      if (prob.type === 'ch1_lesson_graph') {
         return `
           <div class="problem-card">
             <div class="problem-title">
               <span class="problem-num">${prob.label}</span>
-              <span class="badge">رسم بياني وتظليل منطقة الحل</span>
+              <span class="badge">${prob.badgeText}</span>
             </div>
             <div class="problem-text">${prob.question}</div>
             <div class="canvas-box">
-              <p style="margin:0 0 8px; font-weight:700; color:var(--muted);">انقري واسحبي على الشبكة الإحداثية لرسم المستقيم وتحديد منطقة الحل:</p>
-              <canvas id="ineqCanvas_${pIdx}" class="math-grid" width="340" height="340"></canvas>
+              <p style="margin:0 0 8px; font-weight:700; color:var(--muted);">ارسمي بيدكِ أو اعرضي الرسم البياني الخاص بالدرس على الشبكة:</p>
+              <canvas id="ch1Canvas_${pIdx}" class="math-grid" width="340" height="340"></canvas>
               <div class="tools-row" style="justify-content:center;">
-                <button class="btn-secondary" onclick="clearGridCanvas('ineqCanvas_${pIdx}')">مسح الرسم</button>
-                <button class="btn-secondary" onclick="drawSolutionInequality('ineqCanvas_${pIdx}', ${prob.slope}, ${prob.intercept}, '${lessonKey}')">إظهار التمثيل البياني الصحيح ومقارنته</button>
+                <button class="btn-secondary" onclick="clearGridCanvas('ch1Canvas_${pIdx}')">مسح الرسم</button>
+                <button class="btn-secondary" onclick="drawCh1LessonGraph('ch1Canvas_${pIdx}', ${prob.slope}, ${prob.intercept}, '${prob.mode}', '${lessonKey}')">رسم التمثيل البياني للدرس</button>
               </div>
             </div>
             <div class="tools-row">
@@ -1427,8 +1347,8 @@ function render() {
   `;
 
   problems.forEach((prob, pIdx) => {
-    if (prob.type === 'inequality_graph') {
-      initFreeDrawGrid(`ineqCanvas_${pIdx}`);
+    if (prob.type === 'ch1_lesson_graph') {
+      initFreeDrawGrid(`ch1Canvas_${pIdx}`);
     } else if (prob.type === 'transform_grid') {
       initTransformGrid(`transCanvas_${pIdx}`, prob.origPoint.x, prob.origPoint.y);
     }
@@ -1521,7 +1441,7 @@ function clearGridCanvas(canvasId) {
   drawBaseAxes(canvas.getContext('2d'), canvas.width, canvas.height);
 }
 
-function drawSolutionInequality(canvasId, slope, intercept, lessonKey) {
+function drawCh1LessonGraph(canvasId, slope, intercept, mode, lessonKey) {
   const canvas = document.getElementById(canvasId);
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
@@ -1531,14 +1451,16 @@ function drawSolutionInequality(canvasId, slope, intercept, lessonKey) {
   const toPxX = x => w / 2 + x * step;
   const toPxY = y => h / 2 - y * step;
 
-  ctx.fillStyle = 'rgba(37, 99, 235, 0.22)';
-  ctx.beginPath();
-  ctx.moveTo(toPxX(-6), toPxY(slope * -6 + intercept));
-  ctx.lineTo(toPxX(6), toPxY(slope * 6 + intercept));
-  ctx.lineTo(toPxX(6), 0);
-  ctx.lineTo(toPxX(-6), 0);
-  ctx.closePath();
-  ctx.fill();
+  if (mode === 'inequality') {
+    ctx.fillStyle = 'rgba(37, 99, 235, 0.22)';
+    ctx.beginPath();
+    ctx.moveTo(toPxX(-6), toPxY(slope * -6 + intercept));
+    ctx.lineTo(toPxX(6), toPxY(slope * 6 + intercept));
+    ctx.lineTo(toPxX(6), 0);
+    ctx.lineTo(toPxX(-6), 0);
+    ctx.closePath();
+    ctx.fill();
+  }
 
   ctx.strokeStyle = '#dc2626';
   ctx.lineWidth = 3;

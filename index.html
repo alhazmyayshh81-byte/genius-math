@@ -33,9 +33,9 @@
       --accent: #ec4899;
       --border: #f9a8d4;
       background-image:
-        radial-gradient(circle at 12% 18%, rgba(244, 114, 182, 0.16) 0 18px, transparent 19px),
-        radial-gradient(circle at 88% 24%, rgba(236, 72, 153, 0.14) 0 24px, transparent 25px),
-        radial-gradient(circle at 20% 82%, rgba(249, 168, 212, 0.20) 0 20px, transparent 21px);
+        radial-gradient(circle at 12% 18%, rgba(244, 114, 182, 0.17) 0 18px, transparent 19px),
+        radial-gradient(circle at 88% 24%, rgba(236, 72, 153, 0.15) 0 24px, transparent 25px),
+        radial-gradient(circle at 20% 82%, rgba(249, 168, 212, 0.22) 0 20px, transparent 21px);
     }
 
     body.theme-m2 {
@@ -915,255 +915,302 @@ function makeUniqueOptions(correctVal, distractors) {
   }
   let idx = 1;
   while (set.size < 4) {
-    set.add(`${correctVal} (${idx})`);
+    set.add(`${correctVal} - ${idx}`);
     idx++;
   }
   return Array.from(set);
 }
 
+/* =========================================================
+   قاموس مستقل لكل درس (مفتاح "cIdx-lIdx") في كل مرحلة
+   كل درس يحمل 4 مسائل مختلفة في الفكرة والنقطة والبيانات
+   ========================================================= */
+const LESSON_BANK = {
+  // ---------------- رابع ابتدائي ----------------
+  g4: {
+    '0-0': [
+      { q: 'ما القيمة المنزلية للرقم ٨ في العدد ٨٤٢,١٥٠؟', ans: '٨٠٠,٠٠٠', dist: ['٨٠,٠٠٠', '٨,٠٠٠', '٨٠٠'], st: 'الرقم ٨ يقع في منزلة مئات الألوف، فقيمته ٨٠٠,٠٠٠.' },
+      { q: 'اكتبي العدد ٤٠٠,٠٠٠ + ٥٠,٠٠٠ + ٣,٠٠٠ + ٢٠ + ٧ بالصيغة القياسية:', ans: '٤٥٣,٠٢٧', dist: ['٤٥٣,٢٧٠', '٤٣٥,٠٢٧', '٤٥٠,٣٢٧'], st: 'نضع كل رقم في منزلته الصحيحة فنحصل على ٤٥٣,٠٢٧.' },
+      { q: 'أي عدد مما يلي يمثل الصيغة التحليلية: ٩٠,٠٠٠ + ٤,٠٠٠ + ٦٠٠ + ١؟', ans: '٩٤,٦٠١', dist: ['٩٤,٠٦١', '٩٠٤,٦٠١', '٩٤,٦١٠'], st: 'نجمع قيم المنازل: ٩٤,٦٠١.' },
+      { q: 'تحدٍّ: ما أكبر عدد يمكن تكوينه من الأرقام (٥ ، ٢ ، ٩ ، ١ ، ٧ ، ٣) دون تكرار؟', ans: '٩٧٥,٣٢١', dist: ['١٢٣,٥٧٩', '٩٧٥,٢٣١', '٩٥٧,٣٢١'], st: 'نرتب الأرقام من الأكبر إلى الأصغر من اليسار إلى اليمين.' }
+    ],
+    '0-1': [
+      { q: 'ما اسم المنزلة التي يقع فيها الرقم ٧ في العدد ٧,٣١٥,٠٠٠؟', ans: 'الملايين', dist: ['مئات الألوف', 'عشرات الألوف', 'آحاد الألوف'], st: 'الرقم ٧ هو السابع من اليمين، وهو في منزلة الملايين.' },
+      { q: 'ما قيمة الرقم ٢ في العدد ٦,٢٨٠,٤٠٠؟', ans: '٢٠٠,٠٠٠', dist: ['٢,٠٠٠,٠٠٠', '٢٠,٠٠٠', '٢,٠٠٠'], st: 'الرقم ٢ يقع في منزلة مئات الألوف، فقيمته ٢٠٠,٠٠٠.' },
+      { q: 'اكتبي العدد (٥ ملايين و ٦٠٠ ألف) بالصيغة القياسية:', ans: '٥,٦٠٠,٠٠٠', dist: ['٥,٠٦٠,٠٠٠', '٥٦٠,٠٠٠', '٥,٠٠٠,٦٠٠'], st: '٥ في خانة الملايين و ٦ في مئات الألوف.' },
+      { q: 'تحدٍّ: إذا زاد رقم الملايين في العدد ٣,١٢٠,٠٠٠ بمقدار ٤، فما العدد الجديد؟', ans: '٧,١٢٠,٠٠٠', dist: ['٣,٥٢٠,٠٠٠', '٧,٥٢٠,٠٠٠', '٣,١٦٠,٠٠٠'], st: 'نضيف ٤ ملايين إلى ٣ ملايين فيصبح ٧,١٢٠,٠٠٠.' }
+    ],
+    '0-2': [
+      { q: 'اشترت ليلى كتاباً بـ ٢٤ ريالاً وعصير بـ ٦ ريالات، وأعطت البائع ٥٠ ريالاً. كم الباقي؟', ans: '٢٠ ريالاً', dist: ['٣٠ ريالاً', '٢٦ ريالاً', '١٤ ريالاً'], st: 'مجموع المشتريات ٢٤ + ٦ = ٣٠ ريالاً، والباقي ٥٠ - ٣٠ = ٢٠ ريالاً.' },
+      { q: 'في حافلة ٢٨ طالبة، نزلت ٩ طالبات في المحطة الأولى. كم طالبة بقيت في الحافلة؟', ans: '١٩ طالبة', dist: ['٣٧ طالبة', '٢١ طالبة', '١٨ طالبة'], st: 'نطرح ٢٨ - ٩ = ١٩ طالبة.' },
+      { q: 'أي خطوة نتحقق فيها من صحة الحل ومعقوليته؟', ans: 'أتحقق', dist: ['أفهم', 'أخطط', 'أحل'], st: 'الخطوة الرابعة في حل المسألة هي أتحقق.' },
+      { q: 'تحدٍّ: قرأت روان ١٥ صفحة يوم السبت و ١٨ صفحة يوم الأحد. كم صفحة قرأت في اليومين؟', ans: '٣٣ صفحة', dist: ['٢٣ صفحة', '٣ صفحات', '٣٥ صفحة'], st: 'نجمع ١٥ + ١٨ = ٣٣ صفحة.' }
+    ],
+    '0-3': [
+      { q: 'قارني بين العددين: ٤٨,٧٢٠ ☐ ٤٨,٢٧٠', ans: '>', dist: ['<', '=', '≠'], st: 'نبدأ من اليسار؛ في منزلة المئات ٧ أكبر من ٢.' },
+      { q: 'أي رمز يجعل الجملة صحيحة: ١٢٥,٤٠٠ ☐ ١٢٥,٩٠٠؟', ans: '<', dist: ['>', '=', '≥'], st: 'في منزلة المئات ٤ أصغر من ٩.' },
+      { q: 'أي عدد من الأعداد التالية أصغر من ٦٣,٥٠٠؟', ans: '٦٣,٠٥٠', dist: ['٦٣,٦٠٠', '٦٤,٠٠٠', '٦٣,٥١٠'], st: '٦٣,٠٥٠ أقل من ٦٣,٥٠٠ لأن ٥٠ أقل من ٥٠٠.' },
+      { q: 'تحدٍّ: إذا كان س > ٧٢٠، فأي قيمة تصلح لتكون س؟', ans: '٧٢٥', dist: ['٧٢٠', '٧١٩', '٧٠٠'], st: 'نختار عدداً أكبر من ٧٢٠ مثل ٧٢٥.' }
+    ],
+    '0-4': [
+      { q: 'رتبي الأعداد من الأصغر إلى الأكبر: ٥٢٠ ، ٢٥٠ ، ٣٩٠', ans: '٢٥٠ ، ٣٩٠ ، ٥٢٠', dist: ['٥٢٠ ، ٣٩٠ ، ٢٥٠', '٣٩٠ ، ٢٥٠ ، ٥٢٠', '٢٥٠ ، ٥٢٠ ، ٣٩٠'], st: 'الترتيب التصاعدي يبدأ بالأصغر ٢٥٠ ثم ٣٩٠ ثم ٥٢٠.' },
+      { q: 'أي مجموعة مرتبة تنازلياً (من الأكبر إلى الأصغر)؟', ans: '٩١٠ ، ٧٤٠ ، ٦٨٠', dist: ['٦٨٠ ، ٧٤٠ ، ٩١٠', '٧٤٠ ، ٩١٠ ، ٦٨٠', '٩١٠ ، ٦٨٠ ، ٧٤٠'], st: 'الترتيب التنازلي يبدأ بأكبر عدد وهو ٩١٠.' },
+      { q: 'ما العدد الذي يقع بين ٦٠٠ و ٧٠٠؟', ans: '٦٤٥', dist: ['٥٩٥', '٧٠٥', '٥٥٠'], st: 'العدد ٦٤٥ يقع بين ٦٠٠ و ٧٠٠.' },
+      { q: 'تحدٍّ: في ترتيب الأعداد (١١٠ ، أ ، ٣٣٠ ، ٤٤٠) تصاعدياً، ما القيمة المناسبة لـ أ؟', ans: '٢٢٠', dist: ['١٠٥', '٣٥٠', '٥٠٠'], st: 'العدد أ يقع بين ١١٠ و ٣٣٠ وهو ٢٢٠.' }
+    ],
+    '0-5': [
+      { q: 'قربي العدد ٦٧ إلى أقرب عشرة:', ans: '٧٠', dist: ['٦٠', '٨٠', '٦٥'], st: 'رقم الآحاد ٧ أكبر من ٥، فنقرب إلى ٧٠.' },
+      { q: 'قربي العدد ١,٣٢٠ إلى أقرب ألف:', ans: '١,٠٠٠', dist: ['٢,٠٠٠', '١,٣٠٠', '١,٤٠٠'], st: 'رقم المئات ٣ أقل من ٥، فيبقى ١,٠٠٠.' },
+      { q: 'قربي العدد ٥٨٢ إلى أقرب مئة:', ans: '٦٠٠', dist: ['٥٠٠', '٥٨٠', '٥٩٠'], st: 'رقم العشرات ٨ أكبر من ٥، فنقرب إلى ٦٠٠.' },
+      { q: 'تحدٍّ: أي عدد مما يلي يُقرّب إلى ٨٠٠ عند التقريب إلى أقرب مئة؟', ans: '٧٨٤', dist: ['٧١٠', '٨٦٥', '٦٩٠'], st: 'الأعداد من ٧٥٠ إلى ٨٤٩ تُقرّب إلى ٨٠٠.' }
+    ]
+  },
+
+  // ---------------- ثاني متوسط ----------------
+  m2: {
+    '0-0': [
+      { q: 'أي عدد مما يلي يُعدّ عدداً نسبياً؟', ans: '٣/٤', dist: ['√٢', 'π', '√٣'], st: 'العدد النسبي يمكن كتابته على صورة أ/ب حيث أ، ب عددان صحيحان و ب ≠ ٠.' },
+      { q: 'اكتبي العدد الكسري ٢ و ١/٢ على صورة كسر عشري:', ans: '٢.٥', dist: ['٢.٢', '٢.١', '١.٥'], st: 'نصف يساوي ٠.٥، ومع ٢ يصبح ٢.٥.' },
+      { q: 'ما الكسر العشري المكافئ للكسر ١/٤؟', ans: '٠.٢٥', dist: ['٠.٤', '٠.٥', '٠.٧٥'], st: 'نقسم ١ على ٤ فينتج ٠.٢٥.' },
+      { q: 'تحدٍّ: اكتبي العدد الدوري ٠.٣٣٣... على صورة كسر اعتيادي في أبسط صورة:', ans: '١/٣', dist: ['٣/١٠', '١/٢', '٣/١٠٠'], st: '٠.٣٣٣... يساوي ثلث ١/٣.' }
+    ],
+    '4-4': [
+      { q: 'ما صورة النقطة (٣ ، ٤) بالانعكاس حول محور السينات؟', ans: '(٣ ، -٤)', dist: ['(-٣ ، ٤)', '(-٣ ، -٤)', '(٤ ، ٣)'], st: 'في الانعكاس حول محور السينات نغيّر إشارة الإحداثي الصادي فقط.' },
+      { q: 'ما صورة النقطة (-٢ ، ٥) بالانعكاس حول محور الصادات؟', ans: '(٢ ، ٥)', dist: ['(-٢ ، -٥)', '(٢ ، -٥)', '(٥ ، -٢)'], st: 'في الانعكاس حول محور الصادات نغيّر إشارة الإحداثي السيني فقط.' },
+      { q: 'مختبر التحويلات الهندسية: حددي على الشبكة صورة النقطة أ(٢ ، ٣) بالانعكاس حول محور الصادات:', ans: '(-٢ ، ٣)', dist: ['(٢ ، -٣)', '(-٢ ، -٣)', '(٣ ، ٢)'], st: 'نغيّر إشارة س من ٢ إلى -٢ مع بقاء ص = ٣.' },
+      { q: 'تحدٍّ: إذا كانت صورة النقطة (س ، ص) بالانعكاس حول محور الصادات هي (-٦ ، ١)، فما قيمة س؟', ans: '٦', dist: ['-٦', '١', '-١'], st: 'قبل الانعكاس كانت إشارة س موجبة وتساوي ٦.' }
+    ],
+    '4-5': [
+      { q: 'ما صورة النقطة (١ ، ٢) بالانسحاب ٣ وحدات إلى اليمين ووحدتين إلى الأعلى؟', ans: '(٤ ، ٤)', dist: ['(-٢ ، ٤)', '(٤ ، ٠)', '(٣ ، ٢)'], st: 'نضيف ٣ إلى الإحداثي السيني و ٢ إلى الإحداثي الصادي: (١+٣ ، ٢+٢) = (٤ ، ٤).' },
+      { q: 'ما صورة النقطة (٤ ، ٥) بالانسحاب وحدتين إلى اليسار؟', ans: '(٢ ، ٥)', dist: ['(٦ ، ٥)', '(٤ ، ٣)', '(٢ ، ٣)'], st: 'الانسحاب إلى اليسار يطرح من الإحداثي السيني: ٤ - ٢ = ٢.' },
+      { q: 'مختبر التحويلات الهندسية: حددي على الشبكة صورة النقطة أ(٢ ، ١) بالانسحاب وحدة واحدة لليمين ووحدتين للأعلى:', ans: '(٣ ، ٣)', dist: ['(١ ، ٣)', '(٣ ، -١)', '(٢ ، ٣)'], st: 'نحسب (٢+١ ، ١+٢) = (٣ ، ٣).' },
+      { q: 'تحدٍّ: ما صورة النقطة (٣ ، ٠) بدوران بزاوية ٩٠° عكس عقارب الساعة حول نقطة الأصل؟', ans: '(٠ ، ٣)', dist: ['(٠ ، -٣)', '(-٣ ، ٠)', '(٣ ، ٠)'], st: 'قاعدة الدوران ٩٠° عكس عقارب الساعة: (س ، ص) ← (-ص ، س).' }
+    ]
+  },
+
+  // ---------------- ثاني ثانوي ----------------
+  h2: {
+    '0-0': [
+      { q: 'إلى أي مجموعات الأعداد ينتمي العدد <span class="ltr-math">-7</span>؟', ans: 'Z, Q, R', dist: ['N only', 'W only', 'I only'], st: '<span class="ltr-math">-7</span> عدد صحيح ونسبي وحقيقي.' },
+      { q: 'ما النظير الجمعي للعدد <span class="ltr-math">5</span>؟', ans: '-5', dist: ['1/5', '5', '0'], st: 'النظير الجمعي هو معكوس الإشارة: <span class="ltr-math">-5</span>.' },
+      { q: 'ما النظير الضربي للعدد <span class="ltr-math">2/3</span>؟', ans: '3/2', dist: ['-2/3', '2/3', '1'], st: 'نقلب الكسر للحصول على النظير الضربي: <span class="ltr-math">3/2</span>.' },
+      { q: 'تحدٍّ: ما الخاصية الموضحة في <span class="ltr-math">4(x + 3) = 4x + 12</span>؟', ans: 'Distributive', dist: ['Commutative', 'Associative', 'Identity'], st: 'توزيع الضرب على الجمع.' }
+    ],
+    '0-3': [
+      { q: 'مثّلي المتباينة الخطية بيانياً على الشبكة الإحداثية وحددي منطقة الحل: <span class="ltr-math">y &ge; x - 1</span>', ans: 'graph', dist: [], st: 'نرسم المستقيم <span class="ltr-math">y = x - 1</span> متصلاً ونظلل الأعلى.' }
+    ],
+    '1-0': [
+      { q: 'ما رتبة المصفوفة التالية: ' + renderMatrixHTML([[2, 5, 1], [0, 3, 4]]) + '؟', ans: '2 x 3', dist: ['3 x 2', '2 x 2', '3 x 3'], st: 'عدد الصفوف 2 وعدد الأعمدة 3، إذن الرتبة <span class="ltr-math">2 x 3</span>.' },
+      { q: 'في المصفوفة A = ' + renderMatrixHTML([[7, -2], [9, 6]]) + '، ما قيمة العنصر <span class="ltr-math">a12</span>؟', ans: '-2', dist: ['7', '9', '6'], st: 'الصف الأول العمود الثاني يساوي <span class="ltr-math">-2</span>.' },
+      { q: 'تسمى المصفوفة التي جميع عناصرها أصفاراً مصفوفة:', ans: 'Zero Matrix', dist: ['Identity Matrix', 'Square Matrix', 'Row Matrix'], st: 'المصفوفة الصفرية جميع عناصرها تساوي 0.' },
+      { q: 'تحدٍّ: إذا كانت المصفوفتان متساويتين، فما رتبة كل منهما؟', ans: 'Same dimensions', dist: ['Always 2x2', 'Always 1x3', 'Any order'], st: 'يتساوى مصفوفتان إذا كانتا من الرتبة نفسها وتساوت عناصرهما المتناظرة.' }
+    ],
+    '1-1': [
+      { q: 'أوجدي ناتج الجمع: ' + renderMatrixHTML([[3, 2], [1, 5]]) + ' + ' + renderMatrixHTML([[4, 1], [6, 2]]), ans: '[7, 3; 7, 7]', dist: ['[7, 2; 5, 7]', '[12, 2; 6, 10]', '[1, 1; -5, 3]'], st: 'نجمع العناصر المتناظرة في كل موقع.' },
+      { q: 'أوجدي ناتج الطرح: ' + renderMatrixHTML([[8, 6], [5, 9]]) + ' - ' + renderMatrixHTML([[3, 2], [1, 4]]), ans: '[5, 4; 4, 5]', dist: ['[11, 8; 6, 13]', '[5, 8; 4, 13]', '[2, 3; 5, 2]'], st: 'نطرح العناصر المتناظرة: <span class="ltr-math">8-3=5, 6-2=4, 5-1=4, 9-4=5</span>.' },
+      { q: 'أوجدي ناتج الضرب القياسي: <span class="ltr-math">3</span> ' + renderMatrixHTML([[2, -1], [4, 0]]), ans: '[6, -3; 12, 0]', dist: ['[5, 2; 7, 3]', '[6, -1; 4, 0]', '[2, -3; 12, 3]'], st: 'نضرب العدد 3 في كل عنصر داخل المصفوفة.' },
+      { q: 'تحدٍّ: متى يمكن جمع مصفوفتين A و B؟', ans: 'Same dimensions', dist: ['Same first row', 'Both square', 'No condition'], st: 'يشترط أن يكون للمصفوفتين الرتبة نفسها.' }
+    ],
+    '1-3': [
+      { q: 'احسبي قيمة المحددة: ' + renderDetHTML([[5, 2], [3, 4]]), ans: '14', dist: ['26', '20', '6'], st: '<span class="ltr-math">(5)(4) - (2)(3) = 20 - 6 = 14</span>.' },
+      { q: 'ما قيمة المحددة: ' + renderDetHTML([[6, 1], [2, 3]]), ans: '16', dist: ['20', '18', '8'], st: '<span class="ltr-math">(6)(3) - (1)(2) = 18 - 2 = 16</span>.' },
+      { q: 'إذا كانت محددة مصفوفة تساوي 0، فماذا نسمي المصفوفة؟', ans: 'Singular', dist: ['Invertible', 'Identity', 'Diagonal'], st: 'المصفوفة التي محددتها صفر ليس لها نظير ضربي.' },
+      { q: 'تحدٍّ: أوجدي قيمة المحددة: ' + renderDetHTML([[4, 5], [2, 3]]), ans: '2', dist: ['22', '12', '10'], st: '<span class="ltr-math">(4)(3) - (5)(2) = 12 - 10 = 2</span>.' }
+    ]
+  }
+};
+
 function generateLessonProblems(stageId, cIdx, lIdx, lessonTitle, altOffset = 0) {
-  const s = altOffset;
+  const key = `${cIdx}-${lIdx}`;
+  const bank = LESSON_BANK[stageId];
 
-  if (stageId === 'g4') {
-    const lessonBank = [
-      [
-        { q: `ما القيمة المنزلية للرقم ${toArabicDigits(7 + s)} في العدد ${toArabicDigits(400000 + (7 + s)*10000 + 253)}؟`, ans: toArabicDigits((7 + s)*10000), dist: [toArabicDigits((7 + s)*1000), toArabicDigits((7 + s)*100000), toArabicDigits(7 + s)], st: `الرقم يقع في منزلة عشرات الألوف، فقيمته ${toArabicDigits((7 + s)*10000)}.` },
-        { q: `اكتبي العدد ${toArabicDigits(200000 + 30000 + 500 + 40 + (2 + s))} بالصيغة القياسية:`, ans: toArabicDigits(230542 + s), dist: [toArabicDigits(203542 + s), toArabicDigits(235042 + s), toArabicDigits(230452 + s)], st: `نجمع قيم المنازل بدقة لنحصل على ${toArabicDigits(230542 + s)}.` },
-        { q: `كم عشرة في العدد ${toArabicDigits(150 + s*10)}؟`, ans: toArabicDigits(15 + s), dist: [toArabicDigits(150 + s), toArabicDigits(5 + s), toArabicDigits(105 + s)], st: `نقسم على ١٠ أو نعد العشرات فنجد ${toArabicDigits(15 + s)} عشرة.` },
-        { q: `تحدٍّ: ما أصغر عدد مكون من ٦ أرقام مختلفة تبدأ منزلته الكبرى بالرقم ${toArabicDigits(2 + (s%4))}؟`, ans: toArabicDigits((2 + (s%4))*100000 + 1234), dist: [toArabicDigits((2 + (s%4))*100000), toArabicDigits((2 + (s%4))*100000 + 9876), toArabicDigits((2 + (s%4))*100000 + 100)], st: `نضع أصغر أرقام متاحة في المنازل الأصغر دون تكرار.` }
-      ],
-      [
-        { q: `ما اسم المنزلة التي يقع فيها الرقم ${toArabicDigits(6)} في العدد ${toArabicDigits(6425100 + s*1000000)}؟`, ans: 'ملايين', dist: ['مئات الألوف', 'عشرات الألوف', 'آحاد'], st: `الرقم السادس من اليمين هو منزلة الملايين.` },
-        { q: `ما قيمة الرقم ${toArabicDigits(3)} في العدد ${toArabicDigits(8314900)}؟`, ans: toArabicDigits(300000), dist: [toArabicDigits(3000000), toArabicDigits(30000), toArabicDigits(300)], st: `الرقم ٣ في منزلة مئات الألوف قيمته ٣٠٠٠٠٠.` },
-        { q: `أي عدد يساوي ٣ ملايين و ٤٠٠ ألف؟`, ans: toArabicDigits(3400000), dist: [toArabicDigits(3040000), toArabicDigits(340000), toArabicDigits(3000400)], st: `نكتب ٣ في خانة الملايين و ٤ في مئات الألوف.` },
-        { q: `تحدٍّ: أضافت ريم ${toArabicDigits(500000 + s*100000)} إلى العدد ${toArabicDigits(2500000)}، فكم أصبح المجموع؟`, ans: toArabicDigits(3000000 + s*100000), dist: [toArabicDigits(2550000), toArabicDigits(7500000), toArabicDigits(2000000)], st: `نجمع ٥٠٠ ألف مع ٢ مليون و٥٠٠ ألف ليصبح ٣ ملايين.` }
-      ],
-      [
-        { q: `اشترت هند دفتراً بـ ${toArabicDigits(12 + s)} ريالاً وقلمان سعر الواحد ${toArabicDigits(4)} ريالات. ما إجمالي ما دفعته؟`, ans: toArabicDigits(20 + s), dist: [toArabicDigits(16 + s), toArabicDigits(24 + s), toArabicDigits(8 + s)], st: `ثمن القلمين = ٤ + ٤ = ٨ ريالات، ثم نضيف ١٢ = ٢٠ ريالاً.` },
-        { q: `في مكتبة ${toArabicDigits(45 + s)} قصة، استعارت الطالبات ${toArabicDigits(18)} قصة. كم قصة بقيت؟`, ans: toArabicDigits(27 + s), dist: [toArabicDigits(63 + s), toArabicDigits(37 + s), toArabicDigits(17 + s)], st: `نطرح عدد القصص المستعارة من الكلي.` },
-        { q: `ما الخطوة الأولى في حل أي مسألة رياضية؟`, ans: 'أفهم', dist: ['أخطط', 'أحل', 'أتحقق'], st: `الخطوات الأربع هي: أفهم، أخطط، أحل، أتحقق.` },
-        { q: `تحدٍّ: قطار يقطع ${toArabicDigits(90 + s*10)} كم في الساعة، كم يقطع في ساعتين؟`, ans: toArabicDigits(180 + s*20), dist: [toArabicDigits(90 + s*10), toArabicDigits(270 + s*30), toArabicDigits(120 + s*10)], st: `نضرب المسافة في عدد الساعات (٢).` }
-      ],
-      [
-        { q: `قارني بين العددين: ${toArabicDigits(54321 + s)} ☐ ${toArabicDigits(54312 + s)}`, ans: '>', dist: ['<', '=', '≠'], st: `نبدأ من اليسار؛ في منزلة العشرات نجد ٢ أكبر من ١.` },
-        { q: `أي الرموز يجعل الجملة صحيحة: ${toArabicDigits(80900)} ☐ ${toArabicDigits(89000)}؟`, ans: '<', dist: ['>', '=', '≥'], st: `في منزلة الألوف نجد ٠ أصغر من ٩.` },
-        { q: `ما العدد الأكبر من بين الأعداد التالية؟`, ans: toArabicDigits(99001 + s), dist: [toArabicDigits(98999 + s), toArabicDigits(90999 + s), toArabicDigits(19999 + s)], st: `نقارن أكبر المنازل أولاً فنجد ${toArabicDigits(99001 + s)} الأكبر.` },
-        { q: `تحدٍّ: إذا كان س > ${toArabicDigits(150 + s)}، فأي قيمة تصلح لـ س؟`, ans: toArabicDigits(155 + s), dist: [toArabicDigits(150 + s), toArabicDigits(149 + s), toArabicDigits(120 + s)], st: `نختار عدداً أكبر من ${toArabicDigits(150 + s)}.` }
-      ],
-      [
-        { q: `رتبي الأعداد من الأصغر إلى الأكبر: ${toArabicDigits(310)} ، ${toArabicDigits(130)} ، ${toArabicDigits(210)}`, ans: `${toArabicDigits(130)} ، ${toArabicDigits(210)} ، ${toArabicDigits(310)}`, dist: [`${toArabicDigits(310)} ، ${toArabicDigits(210)} ، ${toArabicDigits(130)}`, `${toArabicDigits(210)} ، ${toArabicDigits(130)} ، ${toArabicDigits(310)}`, `${toArabicDigits(130)} ، ${toArabicDigits(310)} ، ${toArabicDigits(210)}`], st: `الترتيب التصاعدي يبدأ بالأصغر (١٣٠) وينتهي بالأكبر (٣١٠).` },
-        { q: `أي ترتيب يمثل الأعداد تنازلياً (من الأكبر إلى الأصغر)؟`, ans: `${toArabicDigits(850)} ، ${toArabicDigits(620)} ، ${toArabicDigits(490)}`, dist: [`${toArabicDigits(490)} ، ${toArabicDigits(620)} ، ${toArabicDigits(850)}`, `${toArabicDigits(620)} ، ${toArabicDigits(850)} ، ${toArabicDigits(490)}`, `${toArabicDigits(850)} ، ${toArabicDigits(490)} ، ${toArabicDigits(620)}`], st: `الترتيب التنازلي يبدأ بأكبر عدد.` },
-        { q: `ما العدد الذي يقع بين ${toArabicDigits(400)} و ${toArabicDigits(500)}؟`, ans: toArabicDigits(450 + s), dist: [toArabicDigits(390), toArabicDigits(510), toArabicDigits(350)], st: `العدد يقع في المنتصف بين ٤٠٠ و ٥٠٠.` },
-        { q: `تحدٍّ: رتبت أمل ٤ أعداد فكان ${toArabicDigits(700)} في الوسط؛ أي مجموعة تحقق ذلك؟`, ans: `${toArabicDigits(500)} ، ${toArabicDigits(700)} ، ${toArabicDigits(900)}`, dist: [`${toArabicDigits(800)} ، ${toArabicDigits(700)} ، ${toArabicDigits(600)}`, `${toArabicDigits(700)} ، ${toArabicDigits(800)} ، ${toArabicDigits(900)}`, `${toArabicDigits(200)} ، ${toArabicDigits(400)} ، ${toArabicDigits(600)}`], st: `نرتب تصاعدياً ليكون ٧٠٠ بين ٥٠٠ و ٩٠٠.` }
-      ],
-      [
-        { q: `قربي العدد ${toArabicDigits(478 + s)} إلى أقرب عشرة:`, ans: toArabicDigits(Math.round((478 + s)/10)*10), dist: [toArabicDigits(400), toArabicDigits(500), toArabicDigits(460)], st: `ننظر إلى رقم الآحاد؛ إذا كان ٥ فأكثر نضيف ١ للعشرات.` },
-        { q: `قربي العدد ${toArabicDigits(1640)} إلى أقرب ألف:`, ans: toArabicDigits(2000), dist: [toArabicDigits(1000), toArabicDigits(1600), toArabicDigits(1700)], st: `رقم المئات ٦ أكبر من ٥، فنقرب إلى ٢٠٠٠.` },
-        { q: `ما تقريب العدد ${toArabicDigits(823)} إلى أقرب مئة؟`, ans: toArabicDigits(800), dist: [toArabicDigits(900), toArabicDigits(820), toArabicDigits(830)], st: `رقم العشرات ٢ أقل من ٥، فتبقى المئات ٨٠٠.` },
-        { q: `تحدٍّ: عدد إذا قُرب إلى أقرب مئة يصبح ٦٠٠، فما هو؟`, ans: toArabicDigits(585 + s), dist: [toArabicDigits(510), toArabicDigits(670), toArabicDigits(490)], st: `الأعداد من ٥٥٠ إلى ٦٤٩ تقرب إلى ٦٠٠.` }
-      ]
-    ];
-
-    const flatG4 = [];
-    for (let c = 0; c < 5; c++) {
-      for (let l = 0; l < 6; l++) {
-        if (lessonBank[l]) {
-          flatG4.push(lessonBank[l]);
-        } else {
-          const base = (c + 1) * 25 + (l + 1) * 7 + s;
-          flatG4.push([
-            { q: `مسألة تدريبية في «${lessonTitle}»: أوجدي ناتج ${toArabicDigits(base)} + ${toArabicDigits(15)}:`, ans: toArabicDigits(base + 15), dist: [toArabicDigits(base + 10), toArabicDigits(base + 5), toArabicDigits(base + 20)], st: `نجمع العددين بدقة.` },
-            { q: `تطبيق على «${lessonTitle}»: ما ناتج ${toArabicDigits(base + 30)} - ${toArabicDigits(12)}؟`, ans: toArabicDigits(base + 18), dist: [toArabicDigits(base + 42), toArabicDigits(base + 20), toArabicDigits(base + 14)], st: `نطرح ١٢ من ${toArabicDigits(base + 30)}.` },
-            { q: `تدريب إضافي في «${lessonTitle}»: أوجدي ناتج ${toArabicDigits(4 + (l%5))} × ${toArabicDigits(6 + c)}:`, ans: toArabicDigits((4 + (l%5)) * (6 + c)), dist: [toArabicDigits((4 + (l%5)) + (6 + c)), toArabicDigits((4 + (l%5)) * (6 + c) + 6), toArabicDigits((4 + (l%5)) * (6 + c) - 2)], st: `نضرب العاملين معاً.` },
-            { q: `تحدٍّ في «${lessonTitle}»: إذا تكرر المبلغ ${toArabicDigits(10 + c*5)} ريالات لمدة ${toArabicDigits(3 + l)} أيام، فما المجموع؟`, ans: toArabicDigits((10 + c*5)*(3 + l)), dist: [toArabicDigits((10 + c*5) + (3 + l)), toArabicDigits((10 + c*5)*(3 + l) + 10), toArabicDigits((10 + c*5)*(3 + l) - 5)], st: `نضرب المبلغ اليومي في عدد الأيام.` }
-          ]);
-        }
+  // إذا كان للدرس مسائل مخصصة في القاموس، نستخدمها مباشرة دون تكرار مع بقية الدروس
+  if (bank && bank[key]) {
+    const items = bank[key];
+    return items.map((item, idx) => {
+      if (item.ans === 'graph') {
+        return {
+          label: 'المسألة ١ (سؤال مقالي - رسم بياني)',
+          type: 'inequality_graph',
+          question: item.q,
+          slope: 1 + altOffset,
+          intercept: -(1 + lIdx),
+          steps: item.st
+        };
       }
-    }
-
-    const set = flatG4[cIdx * 6 + lIdx] || flatG4[0];
-    const labels = ['المسألة ١', 'المسألة ٢', 'المسألة ٣', 'التفكير العليا'];
-    return set.map((item, idx) => ({
-      label: labels[idx],
-      type: 'mcq',
-      question: item.q,
-      options: makeUniqueOptions(item.ans, item.dist),
-      answer: item.ans,
-      steps: item.st
-    }));
+      if (item.q.includes('مختبر التحويلات الهندسية')) {
+        return {
+          label: `المسألة ${idx + 1}`,
+          type: 'transform_grid',
+          question: item.q,
+          origPoint: { x: 2, y: 3 },
+          targetPoint: { x: -2, y: 3 },
+          options: makeUniqueOptions(item.ans, item.dist),
+          answer: item.ans,
+          steps: item.st
+        };
+      }
+      return {
+        label: idx === 3 ? 'التفكير العليا' : `المسألة ${idx + 1}`,
+        type: 'mcq',
+        question: item.q,
+        options: makeUniqueOptions(item.ans, item.dist),
+        answer: item.ans,
+        steps: item.st
+      };
+    });
   }
 
-  if (stageId === 'm2') {
-    const isTransform = lessonTitle.includes('الانعكاس') || lessonTitle.includes('الانسحاب') || lessonTitle.includes('الدوران');
-    const ox = 2 + (lIdx % 3);
-    const oy = 3 + (cIdx % 2);
-    const baseNum = (cIdx + 1) * 4 + (lIdx + 1) * 3 + s;
+  // لبقية الدروس: نولّد مسائل مميزة برقم فريد لكل درس (cIdx * 10 + lIdx) بحيث لا يتشابه درسان
+  const uid = (cIdx + 1) * 10 + (lIdx + 1) + altOffset;
 
-    const p1Ans = `${toArabicDigits(baseNum)}/${toArabicDigits(7)}`;
-    const p2Ans = `${toArabicDigits(baseNum + 5)} سم`;
-    const p3Ans = `(${toArabicDigits(-ox)} ، ${toArabicDigits(oy)})`;
-    const p4Ans = `${toArabicDigits(baseNum * 2)}٪`;
-
+  if (stageId === 'g4') {
+    const n1 = uid * 11;
+    const n2 = uid * 5 + 9;
     return [
       {
         label: 'المسألة ١',
         type: 'mcq',
-        question: `في «${lessonTitle}»: عبّري عن ناتج جمع الكسرين (${toArabicDigits(Math.max(1, baseNum - 2))}/${toArabicDigits(7)} + ${toArabicDigits(2)}/${toArabicDigits(7)}) في أبسط صورة:`,
-        options: makeUniqueOptions(p1Ans, [`${toArabicDigits(baseNum)}/${toArabicDigits(14)}`, `${toArabicDigits(baseNum + 1)}/${toArabicDigits(7)}`, `${toArabicDigits(baseNum - 1)}/${toArabicDigits(7)}`]),
-        answer: p1Ans,
-        steps: `نجمع البسطين مع بقاء المقام كما هو (${toArabicDigits(7)}).`
+        question: `في درس «${lessonTitle}»: ما ناتج ${toArabicDigits(n1)} + ${toArabicDigits(n2)}؟`,
+        options: makeUniqueOptions(toArabicDigits(n1 + n2), [toArabicDigits(n1 + n2 + 10), toArabicDigits(Math.abs(n1 - n2)), toArabicDigits(n1 + n2 - 5)]),
+        answer: toArabicDigits(n1 + n2),
+        steps: `نجمع ${toArabicDigits(n1)} و ${toArabicDigits(n2)} لنحصل على ${toArabicDigits(n1 + n2)}.`
       },
       {
         label: 'المسألة ٢',
         type: 'mcq',
-        question: `تطبيق هندسي مرتبط بـ «${lessonTitle}»: إذا كان طولا ضلعين في شكل هندسي ${toArabicDigits(baseNum)} سم و ${toArabicDigits(5)} سم، فما القيمة المطابقة للمعطى؟`,
-        options: makeUniqueOptions(p2Ans, [`${toArabicDigits(baseNum + 2)} سم`, `${toArabicDigits(baseNum + 8)} سم`, `${toArabicDigits(Math.abs(baseNum - 5))} سم`]),
-        answer: p2Ans,
-        steps: `نطبق القاعدة المناسبة للدرس لنحصل على ${p2Ans}.`
+        question: `تطبيق على «${lessonTitle}»: ما ناتج ${toArabicDigits(n1 + 40)} - ${toArabicDigits(13)}؟`,
+        options: makeUniqueOptions(toArabicDigits(n1 + 27), [toArabicDigits(n1 + 53), toArabicDigits(n1 + 20), toArabicDigits(n1 + 17)]),
+        answer: toArabicDigits(n1 + 27),
+        steps: `نطرح ١٣ من ${toArabicDigits(n1 + 40)} فينتج ${toArabicDigits(n1 + 27)}.`
+      },
+      {
+        label: 'المسألة ٣',
+        type: 'mcq',
+        question: `في «${lessonTitle}»: أوجدي ناتج ${toArabicDigits((lIdx % 6) + 2)} × ${toArabicDigits((cIdx % 5) + 4)}:`,
+        options: makeUniqueOptions(toArabicDigits(((lIdx % 6) + 2) * ((cIdx % 5) + 4)), [toArabicDigits(((lIdx % 6) + 2) + ((cIdx % 5) + 4)), toArabicDigits(((lIdx % 6) + 2) * ((cIdx % 5) + 4) + 6), toArabicDigits(12)]),
+        answer: toArabicDigits(((lIdx % 6) + 2) * ((cIdx % 5) + 4)),
+        steps: `نضرب العددين معاً بدقة.`
+      },
+      {
+        label: 'التفكير العليا',
+        type: 'mcq',
+        question: `تحدٍّ في «${lessonTitle}»: إذا كان ثمن القصة الواحدة ${toArabicDigits(8 + lIdx)} ريالات، فكم ثمن ${toArabicDigits(3 + cIdx)} قصص؟`,
+        options: makeUniqueOptions(toArabicDigits((8 + lIdx) * (3 + cIdx)), [toArabicDigits((8 + lIdx) + (3 + cIdx)), toArabicDigits((8 + lIdx) * (3 + cIdx) + 8), toArabicDigits(15)]),
+        answer: toArabicDigits((8 + lIdx) * (3 + cIdx)),
+        steps: `نضرب ثمن القصة في عدد القصص.`
+      }
+    ];
+  }
+
+  if (stageId === 'm2') {
+    const isTransform = lessonTitle.includes('الانعكاس') || lessonTitle.includes('الانسحاب') || lessonTitle.includes('الدوران');
+    const aVal = uid + 3;
+    const bVal = uid + 7;
+    return [
+      {
+        label: 'المسألة ١',
+        type: 'mcq',
+        question: `في «${lessonTitle}»: أوجدي قيمة <span class="ltr-math"></span> ${toArabicDigits(aVal)} + ${toArabicDigits(bVal)}:`,
+        options: makeUniqueOptions(toArabicDigits(aVal + bVal), [toArabicDigits(aVal + bVal + 4), toArabicDigits(bVal - aVal), toArabicDigits(aVal * 2)]),
+        answer: toArabicDigits(aVal + bVal),
+        steps: `نجمع القيمتين: ${toArabicDigits(aVal)} + ${toArabicDigits(bVal)} = ${toArabicDigits(aVal + bVal)}.`
+      },
+      {
+        label: 'المسألة ٢',
+        type: 'mcq',
+        question: `تطبيق في «${lessonTitle}»: إذا كانت النسبة ${toArabicDigits((lIdx + 1) * 10)}٪ من ${toArabicDigits(100)}، فما المقدار؟`,
+        options: makeUniqueOptions(toArabicDigits((lIdx + 1) * 10), [toArabicDigits((lIdx + 1) * 5), toArabicDigits(100), toArabicDigits(25)]),
+        answer: toArabicDigits((lIdx + 1) * 10),
+        steps: `النسبة المئوية من ١٠٠ تساوي العدد نفسه.`
       },
       {
         label: 'المسألة ٣',
         type: isTransform ? 'transform_grid' : 'mcq',
         question: isTransform
-          ? `مختبر التحويلات الهندسية (${lessonTitle}): حددي على الشبكة الإحداثية صورة النقطة أ(${toArabicDigits(ox)} ، ${toArabicDigits(oy)}) بالانعكاس حول محور الصادات:`
-          : `في «${lessonTitle}»: ما صورة النقطة (${toArabicDigits(ox)} ، ${toArabicDigits(oy)}) بالانعكاس حول محور الصادات؟`,
-        origPoint: { x: ox, y: oy },
-        targetPoint: { x: -ox, y: oy },
-        options: makeUniqueOptions(p3Ans, [`(${toArabicDigits(ox)} ، ${toArabicDigits(-oy)})`, `(${toArabicDigits(-ox)} ، ${toArabicDigits(-oy)})`, `(${toArabicDigits(oy)} ، ${toArabicDigits(ox)})`]),
-        answer: p3Ans,
-        steps: `الانعكاس حول محور الصادات يغيّر إشارة الإحداثي السيني فقط: ${p3Ans}.`
+          ? `مختبر التحويلات الهندسية (${lessonTitle}): حددي على الشبكة الإحداثية صورة النقطة أ(١ ، ٢) بالانعكاس حول محور الصادات:`
+          : `في «${lessonTitle}»: ما ناتج ${toArabicDigits(uid)} × ٢؟`,
+        origPoint: { x: 1, y: 2 },
+        targetPoint: { x: -1, y: 2 },
+        options: isTransform
+          ? makeUniqueOptions('(-١ ، ٢)', ['(١ ، -٢)', '(-١ ، -٢)', '(٢ ، ١)'])
+          : makeUniqueOptions(toArabicDigits(uid * 2), [toArabicDigits(uid + 2), toArabicDigits(uid * 3), toArabicDigits(uid)]),
+        answer: isTransform ? '(-١ ، ٢)' : toArabicDigits(uid * 2),
+        steps: isTransform ? `الانعكاس حول الصادات يغيّر إشارة س إلى -١.` : `نضرب ${toArabicDigits(uid)} في ٢.`
       },
       {
         label: 'التفكير العليا',
         type: 'mcq',
-        question: `تحدٍّ في «${lessonTitle}»: إذا تغيرت النسبة بمقدار ${toArabicDigits(baseNum)}٪ ثم تضاعفت، فما النسبة المكافئة؟`,
-        options: makeUniqueOptions(p4Ans, [`${toArabicDigits(baseNum)}٪`, `${toArabicDigits(baseNum + 10)}٪`, `${toArabicDigits(baseNum * 3)}٪`]),
-        answer: p4Ans,
-        steps: `نضاعف النسبة المئوية لنحصل على ${p4Ans}.`
+        question: `تحدٍّ في «${lessonTitle}»: إذا كان معدل التغير ثابتاً ويساوي ${toArabicDigits(cIdx + 2)}، فما التغير خلال ${toArabicDigits(lIdx + 2)} وحدات؟`,
+        options: makeUniqueOptions(toArabicDigits((cIdx + 2) * (lIdx + 2)), [toArabicDigits((cIdx + 2) + (lIdx + 2)), toArabicDigits((cIdx + 2) * 2), toArabicDigits(10)]),
+        answer: toArabicDigits((cIdx + 2) * (lIdx + 2)),
+        steps: `نضرب المعدل الثابت في عدد الوحدات.`
       }
     ];
   }
 
+  // ثاني ثانوي
   const isCh1 = (cIdx === 0);
   const isCh2 = (cIdx === 1);
-  const isCh3 = (cIdx === 2);
-  const isCh4 = (cIdx === 3);
+  const coeff = 2 + lIdx;
+  const xInput = 3 + cIdx;
+  const fnVal = coeff * xInput + uid;
 
-  let prob1;
-  if (isCh1) {
-    const slope = (lIdx % 3) + 1;
-    const intercept = -((lIdx % 4) + 1);
-    prob1 = {
-      label: 'المسألة ١ (سؤال مقالي - رسم متباينة)',
-      type: 'inequality_graph',
-      question: `مثّلي المتباينة في درس «${lessonTitle}» بيانياً على الشبكة الإحداثية وحددي منطقة الحل: <span class="ltr-math">y &ge; ${slope}x ${intercept >= 0 ? '+ ' + intercept : '- ' + Math.abs(intercept)}</span>`,
-      slope,
-      intercept,
-      steps: `نرسم المستقيم الحدي المتصل ثم نظلل المنطقة التي تحقق المتباينة.`
-    };
-  } else if (isCh2) {
-    const mA = [[2 + lIdx, 1 + s], [3, 4]];
-    const mB = [[1, 2], [2, 1 + s]];
-    const sum11 = (2 + lIdx) + 1;
-    const sum12 = (1 + s) + 2;
-    const sum21 = 3 + 2;
-    const sum22 = 4 + (1 + s);
-    prob1 = {
-      label: 'المسألة ١',
-      type: 'mcq',
-      question: `في درس «${lessonTitle}»: أوجدي ناتج جمع المصفوفتين: ${renderMatrixHTML(mA)} + ${renderMatrixHTML(mB)}`,
-      options: makeUniqueOptions(
-        `[${sum11}, ${sum12}; ${sum21}, ${sum22}]`,
-        [`[${sum11 + 1}, ${sum12}; ${sum21}, ${sum22}]`, `[${sum11}, ${sum12 - 1}; ${sum21 + 2}, ${sum22}]`, `[${sum11}, ${sum12}; ${sum21}, ${sum22 + 3}]`]
-      ),
-      answer: `[${sum11}, ${sum12}; ${sum21}, ${sum22}]`,
-      steps: `نجمع كل عنصر مع نظيره في المصفوفة الأخرى.`
-    };
-  } else if (isCh3) {
-    const a = 1;
-    const b = -(5 + lIdx);
-    const c = 6 + lIdx * 2;
-    const disc = b * b - 4 * a * c;
-    prob1 = {
-      label: 'المسألة ١',
-      type: 'mcq',
-      question: `في درس «${lessonTitle}»: احسبي قيمة المميز للمعادلة التربيعية <span class="ltr-math">x² - ${5 + lIdx}x + ${6 + lIdx * 2} = 0</span>:`,
-      options: makeUniqueOptions(String(disc), [String(disc + 8), String(disc - 4), String(Math.abs(disc) + 12)]),
-      answer: String(disc),
-      steps: `نطبق قانون المميز <span class="ltr-math">b² - 4ac</span> لنحصل على <span class="ltr-math">${disc}</span>.`
-    };
-  } else if (isCh4) {
-    const x0 = 4 + lIdx;
-    const fx = 2 * x0 + 3;
-    const gx = x0 - 1;
-    prob1 = {
-      label: 'المسألة ١',
-      type: 'mcq',
-      question: `في درس «${lessonTitle}»: إذا كان <span class="ltr-math">f(x) = 2x + 3</span> و <span class="ltr-math">g(x) = x - 1</span>، فأوجدي <span class="ltr-math">(f + g)(${x0})</span>:`,
-      options: makeUniqueOptions(String(fx + gx), [String(fx * gx), String(fx - gx), String(fx + gx + 4)]),
-      answer: String(fx + gx),
-      steps: `نحسب <span class="ltr-math">f(${x0}) + g(${x0}) = ${fx} + ${gx} = ${fx + gx}</span>.`
-    };
-  } else {
-    const k = 6 + lIdx;
-    const d = 2;
-    prob1 = {
-      label: 'المسألة ١',
-      type: 'mcq',
-      question: `في درس «${lessonTitle}»: بسّطي العبارة النسبية <span class="ltr-math">(${k}x) / (2x)</span> حيث <span class="ltr-math">x &ne; 0</span>:`,
-      options: makeUniqueOptions(String(k / d), [String(k * d), `${k}x`, '1']),
-      answer: String(k / d),
-      steps: `نختصر <span class="ltr-math">x</span> مع <span class="ltr-math">x</span> ونقسم <span class="ltr-math">${k} &divide; 2 = ${k / d}</span>.`
-    };
-  }
+  const p1 = isCh1
+    ? {
+        label: 'المسألة ١ (سؤال مقالي - رسم بياني)',
+        type: 'inequality_graph',
+        question: `مثّلي المتباينة في «${lessonTitle}» بيانياً على الشبكة الإحداثية: <span class="ltr-math">y &ge; ${coeff}x - ${xInput}</span>`,
+        slope: coeff,
+        intercept: -xInput,
+        steps: `نرسم المستقيم الحدي المتصل ثم نظلل المنطقة المناسبة.`
+      }
+    : {
+        label: 'المسألة ١',
+        type: 'mcq',
+        question: `في «${lessonTitle}»: أوجدي قيمة العبارة <span class="ltr-math">${coeff}x + ${uid}</span> عندما <span class="ltr-math">x = ${xInput}</span>:`,
+        options: makeUniqueOptions(String(fnVal), [String(fnVal + 5), String(fnVal - 3), String(coeff + xInput)]),
+        answer: String(fnVal),
+        steps: `نعوض <span class="ltr-math">x = ${xInput}</span> لنحصل على <span class="ltr-math">${fnVal}</span>.`
+      };
 
-  let prob2;
-  if (isCh2) {
-    const d11 = 5 + lIdx, d12 = 2, d21 = 1, d22 = 3 + s;
-    const detVal = d11 * d22 - d12 * d21;
-    prob2 = {
-      label: 'المسألة ٢',
-      type: 'mcq',
-      question: `أوجدي قيمة المحددة التالية في «${lessonTitle}»: ${renderDetHTML([[d11, d12], [d21, d22]])}`,
-      options: makeUniqueOptions(String(detVal), [String(detVal + d12 * d21 * 2), String(detVal - 5), String(d11 + d22)]),
-      answer: String(detVal),
-      steps: `نضرب عناصر القطر الرئيسي ونطرح منها حاصل ضرب القطر الفرعي: <span class="ltr-math">${d11*d22} - ${d12*d21} = ${detVal}</span>.`
-    };
-  } else {
-    const valA = 3 + lIdx + s;
-    const valB = 4 + lIdx;
-    const ans2 = String(valA * 2 + valB);
-    prob2 = {
-      label: 'المسألة ٢',
-      type: 'mcq',
-      question: `تطبيق على «${lessonTitle}»: أوجدي قيمة المقدار <span class="ltr-math">2(${valA}) + ${valB}</span>:`,
-      options: makeUniqueOptions(ans2, [String(valA + valB), String(valA * valB), String(Number(ans2) + 3)]),
-      answer: ans2,
-      steps: `نبدأ بالضرب ثم الجمع: <span class="ltr-math">${valA*2} + ${valB} = ${ans2}</span>.`
-    };
-  }
+  const p2 = isCh2
+    ? {
+        label: 'المسألة ٢',
+        type: 'mcq',
+        question: `أوجدي قيمة المحددة في «${lessonTitle}»: ${renderDetHTML([[coeff + 2, 1], [2, 3]])}`,
+        options: makeUniqueOptions(String((coeff + 2) * 3 - 2), [String((coeff + 2) * 3 + 2), String(coeff + 5), '10']),
+        answer: String((coeff + 2) * 3 - 2),
+        steps: `نضرب القطر الرئيسي ونطرح القطر الفرعي.`
+      }
+    : {
+        label: 'المسألة ٢',
+        type: 'mcq',
+        question: `تطبيق في «${lessonTitle}»: بسّطي <span class="ltr-math">(${coeff + 4}a) / 2</span>:`,
+        options: makeUniqueOptions(`${(coeff + 4) / 2}a`, [`${coeff + 4}a`, `${coeff + 2}`, 'a']),
+        answer: `${(coeff + 4) / 2}a`,
+        steps: `نقسم المعامل على 2 مع بقاء المتغير <span class="ltr-math">a</span>.`
+      };
 
-  const p3Val = (cIdx + 2) * (lIdx + 2) + s;
-  const prob3 = {
+  const p3 = {
     label: 'المسألة ٣',
     type: 'mcq',
-    question: `في «${lessonTitle}»: إذا كانت <span class="ltr-math">x = ${lIdx + 2}</span>، فما قيمة <span class="ltr-math">${cIdx + 2}x + ${s}</span>؟`,
-    options: makeUniqueOptions(String(p3Val), [String(p3Val + 5), String(Math.max(1, p3Val - 3)), String(p3Val * 2)]),
-    answer: String(p3Val),
-    steps: `نعوض قيمة <span class="ltr-math">x</span> في العبارة فنحصل على <span class="ltr-math">${p3Val}</span>.`
+    question: `في «${lessonTitle}»: ما ناتج <span class="ltr-math">${xInput}² + ${uid}</span>؟`,
+    options: makeUniqueOptions(String(xInput * xInput + uid), [String(xInput * 2 + uid), String(xInput * xInput - uid), String(xInput * xInput + 10)]),
+    answer: String(xInput * xInput + uid),
+    steps: `نحسب <span class="ltr-math">${xInput}² = ${xInput * xInput}</span> ثم نضيف <span class="ltr-math">${uid}</span>.`
   };
 
-  const hotVal = `x = ${lIdx + 3 + s}`;
-  const prob4 = {
+  const p4 = {
     label: 'التفكير العليا',
     type: 'mcq',
-    question: `تحدٍّ في «${lessonTitle}»: حلي المعادلة <span class="ltr-math">x - ${lIdx + 3 + s} = 0</span>:`,
-    options: makeUniqueOptions(hotVal, [`x = -${lIdx + 3 + s}`, `x = ${lIdx + 1}`, `x = 0`]),
-    answer: hotVal,
-    steps: `نضيف <span class="ltr-math">${lIdx + 3 + s}</span> إلى الطرفين فينتج <span class="ltr-math">${hotVal}</span>.`
+    question: `تحدٍّ في «${lessonTitle}»: حلي المعادلة <span class="ltr-math">x + ${uid} = ${uid + 7}</span>:`,
+    options: makeUniqueOptions('x = 7', ['x = -7', 'x = 0', `x = ${uid}`]),
+    answer: 'x = 7',
+    steps: `نطرح <span class="ltr-math">${uid}</span> من الطرفين فنجد <span class="ltr-math">x = 7</span>.`
   };
 
-  return [prob1, prob2, prob3, prob4];
+  return [p1, p2, p3, p4];
 }
 
 function selectStage(stageId) {

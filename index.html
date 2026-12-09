@@ -19,7 +19,6 @@ input{font:inherit;max-width:100%;padding:10px;border:1px solid #b8a3eb;border-r
 </style><script>
 const profile71=(()=>{
  const root='student-profile-v71';
- const classes=['رابع ابتدائي','ثاني متوسط 1','ثاني متوسط 2','ثاني ثانوي 1','ثاني ثانوي 2'];
  const key=root+':directory';
  const shared=new Set(['academy-review-mode','academy-sound','academy-v26-voice']);
  const prefix=id=>root+':'+id+':';
@@ -36,16 +35,11 @@ const profile71=(()=>{
  function commit(next){
   localStorage.setItem(key,JSON.stringify(next));
  }
- function create(raw,className){
+ function create(raw){
   const name=raw.normalize('NFC').trim().replace(/\s+/g,' ');
-  const selectedClass=String(className||'').trim();
   if(name.length<2||name.length>60)return {error:'اكتبي اسمًا من حرفين إلى ٦٠ حرفًا.'};
-  if(!classes.includes(selectedClass))return {error:'اختاري الصف والشعبة من القائمة.'};
-  const existing=data.profiles.find(p=>p.name.toLocaleLowerCase()===name.toLocaleLowerCase()&&(!p.className||p.className===selectedClass));
-  if(existing){
-   if(existing.className!==selectedClass){data={...data,profiles:data.profiles.map(p=>p.id===existing.id?{...p,className:selectedClass}:p)};commit(data)}
-   select(existing.id);return {}
-  }
+  const existing=data.profiles.find(p=>p.name.toLocaleLowerCase()===name.toLocaleLowerCase());
+  if(existing){select(existing.id);return {}}
   const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
   const copied=[];
   try{
@@ -59,7 +53,7 @@ const profile71=(()=>{
      }
     }
    }
-   commit({active:id,profiles:[...data.profiles,{id,name,className:selectedClass}]});
+   commit({active:id,profiles:[...data.profiles,{id,name}]});
   }catch(e){
    for(const k of copied){try{localStorage.removeItem(k)}catch(_){}}
    throw e;
@@ -70,15 +64,7 @@ const profile71=(()=>{
   if(!data.profiles.some(p=>p.id===id))throw Error('unknown profile');
   commit({...data,active:id});
  }
- function setClass(className){
-  const selectedClass=String(className||'').trim();
-  const active=current();
-  if(!active)return {error:'احفظي اسمك أولًا.'};
-  if(!classes.includes(selectedClass))return {error:'اختاري الصف والشعبة من القائمة.'};
-  data={...data,profiles:data.profiles.map(p=>p.id===active.id?{...p,className:selectedClass}:p)};
-  commit(data);return {};
- }
- return {current,all:()=>data.profiles.slice(),create,select,setClass,keyFor};
+ return {current,all:()=>data.profiles.slice(),create,select,keyFor};
 })();
 const academyStorage71={
  getItem(k){return localStorage.getItem(profile71.keyFor(k))},
@@ -1820,7 +1806,7 @@ document.querySelector('header').childNodes[0].textContent='أكاديمية ا�
 // V60 — adventure maps, offline vector artwork, optional avatar selection. Preserve navigation guards.
 const realm60=[
 {cls:'rose',noun:'جزيرة',names:['قلعة الأرقام','حديقة الجمع والطرح','بحيرة البيانات','غابة الأنماط','وادي المضاعفات','قصر الضرب'],avatars:['الفراشة','المستكشفة','حارسة النجوم'],symbols:['🦋','🌷','⭐'],color:'#9c316c',light:'#fff1fa',accent:'#e8a4c9',dark:'#663151'},
-{cls:'jade',noun:'جزيرة',names:['معبد الأعداد النسبية','جسر فيثاغورس','وادي التشابه','كنز النسب المئوية','قلعة التحويلات'],avatars:['المستكشفة','حارسة الكنز','قائدة الرحلة'],symbols:['🧭','💎','🗝️'],color:'#126b59',light:'#e5faf1',accent:'#8ccbb3',dark:'#124b48'},
+{cls:'jade',noun:'جزيرة',names:['عالم الأعداد النسبية','جسر فيثاغورس','وادي التشابه','كنز النسب المئوية','قلعة التحويلات'],avatars:['المستكشفة','حارسة الكنز','قائدة الرحلة'],symbols:['🧭','💎','🗝️'],color:'#126b59',light:'#e5faf1',accent:'#8ccbb3',dark:'#124b48'},
 {cls:'indigo',noun:'محطة',names:['بوابة الدوال','مختبر المصفوفات','مدينة كثيرات الحدود','مركز الجذور'],avatars:['عالمة المستقبل','مهندسة الشيفرات','قائدة الإمبراطورية'],symbols:['🔬','⚙️','🚀'],color:'#50409e',light:'#f1edff',accent:'#afa4ed',dark:'#292457'}];
 let chosen60=load28('academy-v60-avatar',{});if(!chosen60||typeof chosen60!=='object'||Array.isArray(chosen60))chosen60={};
 const vcount60=(w,start=0,n=counts28[w])=>Array.from({length:n},(_,i)=>!!keys[w+'-'+(start+i)]).filter(Boolean).length;
@@ -2018,20 +2004,7 @@ backup53=function(){
  }
  return data;
 };
-const shareCard62=document.createElement('article');
-shareCard62.className='card share62';
-shareCard62.innerHTML='<h2>مشاركة الأكاديمية</h2><p><a href="'+academyURL62+'">رابط أكاديمية العباقرة</a></p><button type="button">مشاركة الرابط</button><p role="status"></p>';
-shareCard62.querySelector('button').onclick=async ()=>{
- const status=shareCard62.querySelector('[role=status]');
- try{
-  if(navigator.share)await navigator.share({title:'أكاديمية العباقرة',url:academyURL62});
-  else if(navigator.clipboard)await navigator.clipboard.writeText(academyURL62);
-  else {status.textContent=academyURL62;return;}
-  status.textContent=navigator.share?'اكتملت المشاركة.':'نُسخ الرابط.';
- }catch(e){if(e.name!=='AbortError')status.textContent=academyURL62;}
-};
-document.getElementById('extras').append(shareCard62);
-document.querySelector('header').childNodes[0].textContent='أكاديمية العباقرة | الإصدار ٦٢';
+document.querySelector('header').childNodes[0].textContent='أكاديمية العباقرة | الإصدار ٨٠';
 </script>
 
 <style>
@@ -2099,7 +2072,7 @@ renderHome60=function(){
 const nav68=document.createElement('nav');
 nav68.id='academy-views';
 nav68.setAttribute('aria-label','طريقة دخول الأكاديمية');
-nav68.innerHTML='<button type="button" data-academy-view="student">دخول الطالبة</button><button type="button" data-academy-view="review">معاينة المعلمة والمديرة</button><p role="status"></p>';
+nav68.innerHTML='<button type="button" data-academy-view="student">دخول الطالبة</button><button type="button" data-academy-view="review">دخول المعلمة</button><p role="status"></p>';
 home.querySelector('.hero').after(nav68);
 mode15.hidden=true;
 function updateMode68(){
@@ -2201,18 +2174,6 @@ world=function(w){
 .profile71 p{margin:5px 0}.profile71 form{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:12px 0}.profile71 label{display:grid;gap:4px;flex:1 1 180px;font-size:.9rem}.profile71 input,.profile71 select{min-height:44px;width:100%;font:inherit}.profile71 button{min-height:44px;margin:0}.profile71 .breakdown71{display:flex;flex-wrap:wrap;gap:6px 12px;list-style:none;padding:0;margin:8px 0;color:#51476e;font-size:.9rem}.profile71 details{margin-top:12px}.profile71 summary{font-weight:bold;cursor:pointer;color:#4e3585}.profile71 progress{width:100%;height:14px;accent-color:#7651b4}.profile71 .resume71{margin-top:8px}.profile71 [role=alert]{color:#a0203a}
 </style>
 <script>
-const attendanceEndpoint71='https://script.google.com/macros/s/AKfycbzdCuAvIcIS_IimHGJvQvUKaJbyK52glyH8VFgM8fx6Bw8BSMayzKwaHoZv1BdM12DM/exec';
-function classSelectMarkup71(){return '<label>الصف والشعبة<select required data-class71><option value="">اختاري صفك وشعبتك</option>'+['رابع ابتدائي','ثاني متوسط 1','ثاني متوسط 2','ثاني ثانوي 1','ثاني ثانوي 2'].map(x=>'<option value="'+x+'">'+x+'</option>').join('')+'</select></label>'}
-function recordAttendance71(){
- if(teacher15||!name71?.className||name71.className==='رابع ابتدائي')return;
- try{
-  const query='?action=visit&name='+encodeURIComponent(name71.name)+'&class='+encodeURIComponent(name71.className)+'&t='+Date.now();
-  const beacon=new Image();beacon.referrerPolicy='no-referrer';beacon.src=attendanceEndpoint71+query;
- }catch(e){}
-}
-const trackerStyle71=document.createElement('style');
-trackerStyle71.textContent='.profile71 select{display:block;width:100%;margin:8px 0;padding:10px;border:1px solid #b8a3eb;border-radius:10px;background:#fff;color:#263653;font:inherit}.profile71 button{margin:6px 0}';
-document.head.append(trackerStyle71);
 const studentPanel71=document.createElement('section');
 studentPanel71.className='profile71';
 studentPanel71.setAttribute('aria-labelledby','student-title71');
@@ -2222,19 +2183,12 @@ const validLast71=record=>record&&Number.isInteger(record.w)&&Number.isInteger(r
 function studentPanelRender71(){
  studentPanel71.hidden=teacher15;
  if(teacher15)return;
- studentPanel71.innerHTML='<h2 id="student-title71"></h2><p class="muted" data-description71></p><div data-classbox71></div><div data-progress71></div><details data-switch71><summary>تبديل الطالبة أو إضافة ملف</summary><div data-picker71></div><form data-new71><label>اسم الطالبة<input required minlength="2" maxlength="60" type="text" autocomplete="off" placeholder="اكتبي اسمك"></label>'+classSelectMarkup71()+'<button type="submit">حفظ الاسم والصف والبدء</button></form></details><p role="alert" data-error71></p>';
+ studentPanel71.innerHTML='<h2 id="student-title71"></h2><p class="muted" data-description71></p><div data-progress71></div><details data-switch71><summary>تبديل الطالبة أو إضافة ملف</summary><div data-picker71></div><form data-new71><label>اسم الطالبة<input required minlength="2" maxlength="60" type="text" autocomplete="off" placeholder="اكتبي اسمك"></label><button type="submit">حفظ الاسم والبدء</button></form></details><p role="alert" data-error71></p>';
  const title=studentPanel71.querySelector('h2');
  const description=studentPanel71.querySelector('[data-description71]');
  const switcher=studentPanel71.querySelector('[data-switch71]');
  title.textContent=name71?'أهلًا '+name71.name:'ملف الطالبة';
- description.textContent=name71?'يحفظ هذا المتصفح تقدمك في ملفك. اختاري صفك وشعبتك لتسجيل دخولك.':'اكتبي اسمك واختاري صفك وشعبتك للبدء.';
- const classBox=studentPanel71.querySelector('[data-classbox71]');
- if(name71){
-  classBox.innerHTML='<form data-existing-class71>'+classSelectMarkup71()+'<button type="submit">حفظ الصف والشعبة</button></form>';
-  const classForm=classBox.querySelector('form');const classSelect=classForm.querySelector('select');classSelect.value=name71.className||'';
-  classForm.onsubmit=e=>{e.preventDefault();changeProfile71(()=>profile71.setClass(classSelect.value))};
-  if(!name71.className)switcher.open=true;
- }else{classBox.hidden=true}
+ description.textContent=name71?'يحفظ هذا المتصفح تقدمك في ملفك.':'اكتبي اسمك أو اختاري ملفك حتى تكملي من مكانك عند العودة.';
  if(name71){
   const total=counts28.reduce((a,b)=>a+b,0);
   const done=counts28.reduce((sum,_,w)=>sum+vcount60(w),0);
@@ -2279,7 +2233,7 @@ function studentPanelRender71(){
   picker.append(form);
  }
  const create=studentPanel71.querySelector('[data-new71]');
- create.onsubmit=e=>{e.preventDefault();changeProfile71(()=>profile71.create(create.querySelector('input').value,create.querySelector('[data-class71]').value))};
+ create.onsubmit=e=>{e.preventDefault();changeProfile71(()=>profile71.create(create.querySelector('input').value))};
 }
 function changeProfile71(change){
  const alert=studentPanel71.querySelector('[data-error71]');
@@ -2290,11 +2244,9 @@ function changeProfile71(change){
  }catch(e){alert.textContent='تعذّر حفظ الملف في هذا المتصفح. جرّبي نافذة عادية تسمح بحفظ البيانات.'}
 }
 function requireStudent71(){
- if(teacher15)return true;
- if(name71&&name71.className)return true;
+ if(teacher15||name71)return true;
  const alert=studentPanel71.querySelector('[data-error71]');
- alert.textContent=name71?'اختاري الصف والشعبة ثم اضغطي حفظ الصف والشعبة.':'اكتبي اسمك واختاري صفك وشعبتك أولًا.';
- studentPanel71.querySelector('details[data-switch71]')?.setAttribute('open','');
+ alert.textContent='اختاري ملفك أو احفظي اسمك أولًا.';
  studentPanel71.querySelector('input')?.focus();
  return false;
 }
@@ -2311,7 +2263,6 @@ pathLesson=function(w,k){
 const back71=back;
 back=function(){back71();studentPanelRender71()};
 studentPanelRender71();
-recordAttendance71();
 </script>
 
 <style>
@@ -2493,10 +2444,44 @@ recordAttendance71();
 
 </script>
 <script>
-document.querySelector('header').childNodes[0].textContent='أكاديمية العباقرة | الإصدار ٧٥';
-const publishedCard75=document.createElement('a');
-publishedCard75.href=academyURL62;
-publishedCard75.innerHTML='<img src="academy-link-card.png" alt="بطاقة مبادرة أكاديمية العباقرة، إعداد Aisha Jabour" width="1200" height="630">';
-shareCard62.querySelector('h2').after(publishedCard75);
+document.querySelector('header').childNodes[0].textContent='أكاديمية العباقرة | الإصدار ٨٠';
+// معاينة الرابط تُعرض من بيانات Open Graph أعلى الصفحة، دون بطاقة داخل لوحة المعلمة.
+</script>
+<script>
+// Keep teacher-only maintenance tools out of the student-facing home screen.
+for (const card of document.querySelectorAll('#extras > .card')) {
+  const label = card.textContent || '';
+  if ([
+    'حفظ نسخة احتياطية من التقدم',
+    'سجل المحاولات على الجهاز',
+    'متابعة إنتاج الفيديوهات والتسجيلات',
+    'خريطة المنهج ومراجع الدروس'
+  ].some(item => label.includes(item))) card.remove();
+}
+</script>
+<script>
+// Guide students to create a local progress profile when they first open the lab.
+const labHome79 = foundationHome;
+foundationHome = function(){
+  if (teacher15 || name71) { labHome79(); return; }
+  const panel = document.querySelector('.profile71');
+  const details = panel?.querySelector('[data-switch71]');
+  if (details) details.open = true;
+  const alert = panel?.querySelector('[data-error71]');
+  if (alert) alert.textContent = 'لحفظ تقدمك، اكتبي اسمك في ملف الطالبة ثم اضغطي «حفظ الاسم والبدء». بعدها افتحي المختبر.';
+  panel?.scrollIntoView({behavior:'smooth', block:'center'});
+  panel?.querySelector('[data-new71] input')?.focus({preventScroll:true});
+};
+</script>
+<script>
+// Dedicated student entry: open directly in student mode and hide the role switcher.
+const studentEntry80 = new URLSearchParams(location.search).get('view') === 'student';
+if (studentEntry80) {
+  teacher15 = false;
+  nav68.hidden = true;
+  mode15.hidden = true;
+  const toggleMode80 = toggle15;
+  toggle15 = function(){ if (!studentEntry80) toggleMode80(); };
+}
 </script>
 </body></html>

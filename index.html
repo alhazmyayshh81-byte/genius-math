@@ -2020,8 +2020,15 @@ document.querySelector('header').childNodes[0].textContent='أكاديمية ا�
 .academy-film63 summary{cursor:pointer;font-weight:700;padding:.55rem 0;color:#382964}
 .academy-film63 video{display:block;width:100%;max-width:960px;margin:0 auto;border-radius:10px;background:#221943}
 .academy-film63 .playFilm72{margin-block:8px;min-height:44px}.academy-film63 a{display:inline-block;margin:.6rem 0 .2rem;padding:.55rem 0;overflow-wrap:anywhere}
+.academy-anime84{margin-block:1rem;border:1px solid #c9b8e1;border-radius:16px;padding:.7rem 1rem;background:#faf7ff}
+.academy-anime84 summary{cursor:pointer;font-weight:700;padding:.55rem 0;color:#382964}
+.academy-anime84 iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;min-height:180px;border:0;border-radius:10px;background:#221943}
+.academy-anime84 a{display:inline-block;padding:.6rem 0;overflow-wrap:anywhere}
+
 </style>
 <script>
+// Official HeyGen embed IDs, matched by exact lesson title: 37 M2 + 26 H2. No G4 changes.
+const academyAnime84={"1":["8420b73b297d543f692fb4493ccdc72d","29cb80f0e1f8049d447bbfeac882bcdb","6de5efe6d9f7862b9054daac97218cc6","2355fcf7babdc37ec1023d8a518919e0","cc6c00d3e11de5e8300b6a5b9e896f86","40908a370b294ee3319b99bbd662491f","16e5eadbf9f8a966cee3cd84585379e0","609ae47e5032299045b669c180161b59","db50eaee5c533a6cce38d22f285f8611","33a5d40372528e061f4f1b76fce9ee86","3871d38e4ecb718b56a02ef7577f59ae","a0e5e98a89bc703072a4727c6e6ae352","612e6329b612de966fc3c25cbf228c0c","9a435ed7526cce7d238dfe82a7a3bc66","ca4ef7475139e620432a2c1e98696336","0ffc3a5c11be56c5e898e0779b9a306e","54dd5bd1c5b81146e2bf95b18061e084","b2bc82d0b0edcd42bd0596a5f06a87f0","2eb0d7dc8fdbd05e262552e2942e2ba6","9bb9778a89125a5af82cac8f2de4ecf8","2af85d2a79ada96b4e62034af749bb69","6aaebb3e8b3cac56eae4797438f99942","d61515f67d0c8d4e41f2a43264ce7d29","2f497a850240c4b682a46821a21c3a29","d0a1de8157ae43d41cee64dde0188f3a","407ae72ef84d6219557ff20dfc1b9f78","1dd500570c62b58262ac17f1a4cc129e","98f87aac8ac6ef902a8abd84ee6aee1b","a4bf01ee7c50c8f56d9db9f7626f9300","68a581d799265ae1e19aca42abc929fc","94e478e4609be584d29bfdc5324b1a43","c33df56b1eea53ab41822399a1db9936","56679de72ad84da0d34a2f43a75d3107","b0e0ac7d8dce1f38a60ec5139c04c4bd","174f6bbc08e133df589116eade03f9b0","a356e93bdf1c8a8081b1b80c049af4bd","37d0464e3155d0cd8a13e9e2e1885827"],"2":["076ab01b49b5f4b804ed8ea8fe6c2b6d","d3c3fcc20a2b7f4c375ec0c66a81beb2","dfbaabe8636f4dd759ca239e5c3a61cb","071d7564f47d023107721168345384c9","8fb2d4762deddc6cb6ee5f97f748bab5","de776baf6ce478cb54db9e3f31ea0377","6acb663eb31cc413d92ff3e8dcfd48c3","0caaa055efd40ca23ba15a7771fe79d7","ebb1821effa50da63c9cfafcc6bc8a46","f783375ae2a43c17e8355a65c5c121fc","0f62026408350bdc1c3c4b62a7be08f7","14f334e4df03b9d40112fe29d2d6cebc","e87dc9cf7b892789432d7c0e851a16bd","656a047a6ed0357119af3f0f80d898af","cde9941028e774914bf5706c1e4a6a76","62562e682bfeb2c209ecf331e8616cd6","42aaa5f3cc2fb7043fff0928cd2a4f44","33454b24158a51dc786de984039671cd","3eba867429141a13136cad5b168e417b","378098ad183de9adeea474b5a14d6650","7d8512e83694c2878e78eade13d33c5a","1a0643706eedb254a0e9476956be866d","69d2cbc39ee80bd131e91dc011cf023d","112f758f0dada8c8ec3a60be23d92209","7eda263a35b79c38b2564cf03534f3e5","853e4e7b4e7180fee9166a29d3c7cedc"]};
 const pathBefore63=pathLesson;
 pathLesson=function(w,k){
  pathBefore63(w,k);
@@ -2051,6 +2058,30 @@ pathLesson=function(w,k){
  });
  panel.addEventListener('toggle',()=>{if(!panel.open)video.pause()});
  card.insertBefore(panel,card.querySelector('.scene25'));
+ const animeId=academyAnime84[w]?.[k];
+ if(animeId){
+  const anime=document.createElement('details');
+  anime.className='academy-anime84';anime.open=true;
+  const heading=document.createElement('summary');heading.textContent='الفيديو الكرتوني الجديد بالصوت';
+  const mount=document.createElement('div');
+  const note=document.createElement('p');note.className='muted';note.textContent='يحتاج الفيديو الجديد إلى اتصال بالإنترنت.';
+  const direct=document.createElement('a');direct.href='https://app.heygen.com/embeds/'+animeId;direct.target='_blank';direct.rel='noopener noreferrer';direct.textContent='فتح الفيديو في مشغّل مستقل';
+  function stopAnime84(){mount.replaceChildren()}
+  function startAnime84(){
+   if(mount.firstChild)return;
+   pause25();document.querySelectorAll('#detail video,#detail audio').forEach(media=>media.pause());
+   panel.open=false;
+   const frame=document.createElement('iframe');frame.src=direct.href;frame.title='شرح '+review26[w][k].title;frame.allow='encrypted-media; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';mount.append(frame);
+  }
+  anime.append(heading,mount,note,direct);
+  panel.open=false;panel.querySelector('summary').textContent='الفيديو السابق (احتياطي)';
+  panel.addEventListener('toggle',()=>{if(panel.open){anime.open=false;stopAnime84()}});
+  anime.addEventListener('toggle',()=>{if(anime.open)startAnime84();else stopAnime84()});
+  card.insertBefore(anime,panel);startAnime84();
+  // Stop the embedded player if the student starts another audio/video within the lesson.
+  card.addEventListener('play',()=>{if(anime.open){anime.open=false;stopAnime84()}},true);
+ }
+
 };
 const baseInventory63=mediaDashboard59;
 mediaDashboard59=async function(){

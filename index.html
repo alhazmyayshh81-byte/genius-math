@@ -2539,4 +2539,22 @@ if (studentEntry80) {
   toggle15 = function(){ if (!studentEntry80) toggleMode80(); };
 }
 </script>
+<script>
+// Secure teacher shortcut: the Google Sheet remains owner-restricted.
+(function(){
+  if(new URLSearchParams(location.search).get('view')!=='review')return;
+  const panel=document.createElement('section');
+  panel.className='card';
+  panel.id='teacher-tracking85';
+  panel.setAttribute('aria-label','متابعة الطالبات');
+  panel.innerHTML='<h2>متابعة الطالبات</h2><p class="muted">اطّلعي على الأسماء والفصول وتواريخ الدخول وعدد الزيارات. يتطلب فتح السجل حساب Google المصرّح له.</p><button type="button">فتح سجل متابعة الطالبات</button>';
+  panel.querySelector('button').onclick=()=>window.open('https://docs.google.com/spreadsheets/d/1NFyaS2gJ5wCPmCi8Fe6cHcnQHPChPdyiGTCRV__UNT0/edit','_blank','noopener,noreferrer');
+  nav68.after(panel);
+  const render=()=>{panel.hidden=!teacher15||new URLSearchParams(location.search).get('view')!=='review';};
+  const backBefore=back;
+  back=function(){backBefore();render();};
+  nav68.addEventListener('click',()=>queueMicrotask(render));
+  render();
+})();
+</script>
 </body></html>

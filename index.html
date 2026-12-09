@@ -2197,6 +2197,12 @@ function studentPanelRender71(){
  const switcher=studentPanel71.querySelector('[data-switch71]');
  title.textContent=name71?'أهلًا '+name71.name:'ملف الطالبة';
  description.textContent=name71?'يحفظ هذا المتصفح تقدمك في ملفك. '+(name71.className?'الفصل: '+name71.className:'اختاري فصلك لتسجيل دخولك في سجل المتابعة.'):'اكتبي اسمك واختاري فصلك حتى تكملي من مكانك عند العودة.';
+ if(name71&&!name71.className){
+  const classForm=document.createElement('form');
+  classForm.innerHTML='<label>الفصل الدراسي<select required><option value="">اختاري فصلك</option><option>ثاني متوسط 1</option><option>ثاني متوسط 2</option><option>ثاني ثانوي 1</option><option>ثاني ثانوي 2</option></select></label><button type="submit">حفظ الفصل</button>';
+  classForm.onsubmit=e=>{e.preventDefault();changeProfile71(()=>profile71.setClass(name71.id,classForm.querySelector('select').value))};
+  description.after(classForm);
+ }
  if(name71){
   const total=counts28.reduce((a,b)=>a+b,0);
   const done=counts28.reduce((sum,_,w)=>sum+vcount60(w),0);

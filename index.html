@@ -35,10 +35,12 @@ const profile71=(()=>{
  function commit(next){
   localStorage.setItem(key,JSON.stringify(next));
  }
- function create(raw){
+ function create(raw,className){
   const name=raw.normalize('NFC').trim().replace(/\s+/g,' ');
+  const allowedClasses=['ثاني متوسط 1','ثاني متوسط 2','ثاني ثانوي 1','ثاني ثانوي 2'];
   if(name.length<2||name.length>60)return {error:'اكتبي اسمًا من حرفين إلى ٦٠ حرفًا.'};
-  const existing=data.profiles.find(p=>p.name.toLocaleLowerCase()===name.toLocaleLowerCase());
+  if(!allowedClasses.includes(className))return {error:'اختاري فصلك الدراسي.'};
+  const existing=data.profiles.find(p=>p.name.toLocaleLowerCase()===name.toLocaleLowerCase()&&p.className===className);
   if(existing){select(existing.id);return {}}
   const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
   const copied=[];
@@ -53,7 +55,7 @@ const profile71=(()=>{
      }
     }
    }
-   commit({active:id,profiles:[...data.profiles,{id,name}]});
+   commit({active:id,profiles:[...data.profiles,{id,name,className}]});
   }catch(e){
    for(const k of copied){try{localStorage.removeItem(k)}catch(_){}}
    throw e;
@@ -64,7 +66,13 @@ const profile71=(()=>{
   if(!data.profiles.some(p=>p.id===id))throw Error('unknown profile');
   commit({...data,active:id});
  }
- return {current,all:()=>data.profiles.slice(),create,select,keyFor};
+ function setClass(id,className){
+  const allowedClasses=['ثاني متوسط 1','ثاني متوسط 2','ثاني ثانوي 1','ثاني ثانوي 2'];
+  if(!allowedClasses.includes(className))return {error:'اختاري فصلك الدراسي.'};
+  const profiles=data.profiles.map(p=>p.id===id?{...p,className}:p);
+  data={...data,profiles};commit(data);return {};
+ }
+ return {current,all:()=>data.profiles.slice(),create,select,setClass,keyFor};
 })();
 const academyStorage71={
  getItem(k){return localStorage.getItem(profile71.keyFor(k))},
@@ -2183,12 +2191,12 @@ const validLast71=record=>record&&Number.isInteger(record.w)&&Number.isInteger(r
 function studentPanelRender71(){
  studentPanel71.hidden=teacher15;
  if(teacher15)return;
- studentPanel71.innerHTML='<h2 id="student-title71"></h2><p class="muted" data-description71></p><div data-progress71></div><details data-switch71><summary>تبديل الطالبة أو إضافة ملف</summary><div data-picker71></div><form data-new71><label>اسم الطالبة<input required minlength="2" maxlength="60" type="text" autocomplete="off" placeholder="اكتبي اسمك"></label><button type="submit">حفظ الاسم والبدء</button></form></details><p role="alert" data-error71></p>';
+ studentPanel71.innerHTML='<h2 id="student-title71"></h2><p class="muted" data-description71></p><div data-progress71></div><details data-switch71><summary>تبديل الطالبة أو إضافة ملف</summary><div data-picker71></div><form data-new71><label>اسم الطالبة<input required minlength="2" maxlength="60" type="text" autocomplete="off" placeholder="اكتبي اسمك"></label><label>الفصل الدراسي<select data-class71 required><option value="">اختاري فصلك</option><option>ثاني متوسط 1</option><option>ثاني متوسط 2</option><option>ثاني ثانوي 1</option><option>ثاني ثانوي 2</option></select></label><button type="submit">حفظ الاسم والبدء</button></form></details><p role="alert" data-error71></p>';
  const title=studentPanel71.querySelector('h2');
  const description=studentPanel71.querySelector('[data-description71]');
  const switcher=studentPanel71.querySelector('[data-switch71]');
  title.textContent=name71?'أهلًا '+name71.name:'ملف الطالبة';
- description.textContent=name71?'يحفظ هذا المتصفح تقدمك في ملفك.':'اكتبي اسمك أو اختاري ملفك حتى تكملي من مكانك عند العودة.';
+ description.textContent=name71?'يحفظ هذا المتصفح تقدمك في ملفك. '+(name71.className?'الفصل: '+name71.className:'اختاري فصلك لتسجيل دخولك في سجل المتابعة.'):'اكتبي اسمك واختاري فصلك حتى تكملي من مكانك عند العودة.';
  if(name71){
   const total=counts28.reduce((a,b)=>a+b,0);
   const done=counts28.reduce((sum,_,w)=>sum+vcount60(w),0);
@@ -2233,7 +2241,7 @@ function studentPanelRender71(){
   picker.append(form);
  }
  const create=studentPanel71.querySelector('[data-new71]');
- create.onsubmit=e=>{e.preventDefault();changeProfile71(()=>profile71.create(create.querySelector('input').value))};
+ create.onsubmit=e=>{e.preventDefault();changeProfile71(()=>profile71.create(create.querySelector('input').value,create.querySelector('[data-class71]').value))};
 }
 function changeProfile71(change){
  const alert=studentPanel71.querySelector('[data-error71]');
@@ -2263,6 +2271,16 @@ pathLesson=function(w,k){
 const back71=back;
 back=function(){back71();studentPanelRender71()};
 studentPanelRender71();
+const trackerUrl82='https://script.google.com/macros/s/AKfycby3AQzIbKYPN4tgf6rh535mDAug89ccmoc4nDXkM4t2IJdIXlFHBwdPTkcWqmTl__15/exec';
+function recordVisit82(profile){
+ if(teacher15||!profile?.name||!profile?.className)return;
+ const day=new Date().toISOString().slice(0,10),key='academy-visit82:'+profile.id+':'+day;
+ try{if(sessionStorage.getItem(key))return;}catch(e){}
+ const query=new URLSearchParams({action:'visit',name:profile.name,class:profile.className});
+ fetch(trackerUrl82+'?'+query.toString(),{method:'GET',mode:'no-cors',cache:'no-store',keepalive:true})
+  .then(()=>{try{sessionStorage.setItem(key,'1')}catch(e){}}).catch(()=>{});
+}
+recordVisit82(name71);
 </script>
 
 <style>

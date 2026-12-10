@@ -2549,6 +2549,14 @@ if (studentEntry80) {
   panel.setAttribute('aria-label','متابعة الطالبات');
   panel.innerHTML='<h2>متابعة الطالبات</h2><p class="muted">اطّلعي على الأسماء والفصول وتواريخ الدخول وعدد الزيارات. يتطلب فتح السجل حساب Google المصرّح له.</p><button type="button">فتح سجل متابعة الطالبات</button>';
   panel.querySelector('button').onclick=()=>window.open('https://docs.google.com/spreadsheets/d/1NFyaS2gJ5wCPmCi8Fe6cHcnQHPChPdyiGTCRV__UNT0/edit','_blank','noopener,noreferrer');
+  const visitors=document.createElement('button');
+  visitors.type='button';
+  visitors.textContent='📊 إحصائيات الزوار';
+  visitors.onclick=()=>window.open('https://docs.google.com/spreadsheets/d/1NFyaS2gJ5wCPmCi8Fe6cHcnQHPChPdyiGTCRV__UNT0/edit#gid=8600101','_blank','noopener,noreferrer');
+  const visitorsNote=document.createElement('p');
+  visitorsNote.className='muted';
+  visitorsNote.textContent='تقرير خاص: الزيارات المسجلة حاليًا. إحصاءات الزائرات من خارج القائمة قيد الربط.';
+  panel.append(visitors,visitorsNote);
   nav68.after(panel);
   const render=()=>{panel.hidden=!teacher15||new URLSearchParams(location.search).get('view')!=='review';};
   const backBefore=back;

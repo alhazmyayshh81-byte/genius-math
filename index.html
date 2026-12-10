@@ -2227,7 +2227,7 @@ function studentPanelRender71(){
  const description=studentPanel71.querySelector('[data-description71]');
  const switcher=studentPanel71.querySelector('[data-switch71]');
  title.textContent=name71?'أهلًا '+name71.name:'ملف الطالبة';
- description.textContent=name71?'يحفظ هذا المتصفح تقدمك في ملفك. '+(name71.className?'الفصل: '+name71.className:'اختاري فصلك لتسجيل دخولك في سجل المتابعة.'):'اكتبي اسمك واختاري فصلك حتى تكملي من مكانك عند العودة.';
+ description.textContent=name71?'يحفظ هذا المتصفح تقدمك في ملفك ويرسل آخر تقدم للمعلمة عند الاتصال بالإنترنت. '+(name71.className?'الفصل: '+name71.className:'اختاري فصلك لتسجيل دخولك في سجل المتابعة.'):'اكتبي اسمك واختاري فصلك حتى تكملي من مكانك عند العودة. تُسجّل الزيارات وتقدم الدروس للمعلمة.';
  if(name71&&!name71.className){
   const classForm=document.createElement('form');
   classForm.innerHTML='<label>الفصل الدراسي<select required><option value="">اختاري فصلك</option><option>ثاني متوسط 1</option><option>ثاني متوسط 2</option><option>ثاني ثانوي 1</option><option>ثاني ثانوي 2</option></select></label><button type="submit">حفظ الفصل</button>';
@@ -2555,7 +2555,7 @@ if (studentEntry80) {
   visitors.onclick=()=>window.open('https://docs.google.com/spreadsheets/d/1NFyaS2gJ5wCPmCi8Fe6cHcnQHPChPdyiGTCRV__UNT0/edit#gid=8600101','_blank','noopener,noreferrer');
   const visitorsNote=document.createElement('p');
   visitorsNote.className='muted';
-  visitorsNote.textContent='تقرير خاص: الزيارات المسجلة حاليًا. إحصاءات الزائرات من خارج القائمة قيد الربط.';
+  visitorsNote.textContent='تقرير خاص: زيارات الطالبات والزائرات من خارج القائمة والزيارات دون اسم. الأرقام تمثل جلسات، وليست أشخاصًا فريدين.';
   panel.append(visitors,visitorsNote);
   nav68.after(panel);
   const render=()=>{panel.hidden=!teacher15||new URLSearchParams(location.search).get('view')!=='review';};
@@ -2564,5 +2564,73 @@ if (studentEntry80) {
   nav68.addEventListener('click',()=>queueMicrotask(render));
   render();
 })();
+</script>
+<script>
+
+(function(){
+  // Teacher-only link; the sheet's Google sharing permissions enforce access.
+  const panel=document.getElementById('teacher-tracking85');
+  if(panel){
+    const b=document.createElement('button');b.type='button';b.textContent='🗺️ خريطة تقدم الطالبات';
+    b.onclick=()=>window.open('https://docs.google.com/spreadsheets/d/1NFyaS2gJ5wCPmCi8Fe6cHcnQHPChPdyiGTCRV__UNT0/edit#gid=8600103','_blank','noopener,noreferrer');
+    panel.append(b);
+    const note=document.createElement('p');note.className='muted';note.textContent='التقدم يصل من جهاز الطالبة عند الاتصال بالإنترنت؛ الاسم والفصل مدخلان ذاتيًا، وليسا تحققًا رسميًا من الهوية.';
+    panel.append(note);
+  }
+  if(new URLSearchParams(location.search).get('view')==='review'||teacher15)return;
+  const p=profile71.current();
+  const clazz=String(p?.className||'');
+  const stage=clazz.includes('متوسط')?1:clazz.includes('ثانوي')?2:null;
+  const day=()=>new Date(Date.now()+3*3600000).toISOString().slice(0,10);
+  function makeId(){
+    try{return crypto.randomUUID()}catch(e){return 'session-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2)}
+  }
+  let state={id:makeId(),day:day(),profile:p?.id||''};
+  function session(){
+    const key='academy-visitor-v86';
+    try{
+      const old=JSON.parse(sessionStorage.getItem(key)||'null');
+      if(old&&old.day===day()&&/^[a-zA-Z0-9-]{16,80}$/.test(old.id)&&(!old.profile||old.profile===state.profile)){
+        state.id=old.id;state.day=old.day;
+      }else if(state.day!==day()){state.id=makeId();state.day=day()}
+      sessionStorage.setItem(key,JSON.stringify(state));
+    }catch(e){if(state.day!==day()){state.id=makeId();state.day=day()}}
+    return state.id;
+  }
+  function lessonPosition(w){
+    let last=null,places={};
+    try{last=JSON.parse(academyStorage71.getItem('academy-last-lesson-v71')||'null');places=JSON.parse(academyStorage71.getItem('academy-v73-place')||'{}')||{}}catch(e){}
+    let j=Number.isInteger(places[w])&&places[w]>=0&&places[w]<groups28[w].length?places[w]:null;
+    if(validLast71(last)&&last.w===w){
+      let index=0,offset=0;
+      for(let i=0;i<groups28[w].length;i++){if(last.k<offset+groups28[w][i]){index=i;break}offset+=groups28[w][i]}
+      if(j===null)j=index;
+      if(j===index)return realm60[w].names[j]+' • '+label28(w,last.k);
+    }
+    return j===null?'لم تبدأ الدروس':realm60[w].names[j]+' • موقع الخريطة';
+  }
+  let signature='',timer=null;
+  function sync(){
+    if(teacher15)return;
+    const fields={action:'academyTrack',session:session()};
+    if(p?.name&&clazz&&stage!==null){
+      fields.name=p.name;fields.class=clazz;fields.lesson=lessonPosition(stage);fields.completed=String(vcount60(stage));
+    }
+    const payload=new URLSearchParams(fields);
+    const key=payload.toString();
+    if(signature===key)return;
+    signature=key;
+    fetch("https://script.google.com/macros/s/AKfycbwb_osOKwma0tEIdcLCdP6eUxxAnOvZCUQRWOMV-UEzr10MbYVpX2zxwc29ZsDN1xAL/exec",{method:'POST',mode:'no-cors',cache:'no-store',keepalive:true,body:payload}).catch(()=>{if(signature===key)signature=''});
+  }
+  function schedule(){clearTimeout(timer);timer=setTimeout(sync,350)}
+  const saveBefore=saveKeys;saveKeys=function(){const result=saveBefore.apply(this,arguments);schedule();return result};
+  const lessonBefore=pathLesson;pathLesson=function(){const result=lessonBefore.apply(this,arguments);schedule();return result};
+  document.addEventListener('click',e=>{if(e.target?.closest?.('.location73,#nextPlace73'))schedule()},true);
+  window.addEventListener('online',()=>{signature='';sync()});
+  window.addEventListener('pageshow',()=>{signature='';sync()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){signature='';sync()}});
+  setTimeout(sync,650);
+})();
+
 </script>
 </body></html>

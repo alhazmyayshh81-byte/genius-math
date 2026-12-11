@@ -72,7 +72,17 @@ const profile71=(()=>{
   const profiles=data.profiles.map(p=>p.id===id?{...p,className}:p);
   data={...data,profiles};commit(data);return {};
  }
- return {current,all:()=>data.profiles.slice(),create,select,setClass,keyFor};
+ function setIdentity(id,raw,className){
+  const name=String(raw||'').normalize('NFC').trim().replace(/\s+/g,' ');
+  const allowedClasses=['ثاني متوسط 1','ثاني متوسط 2','ثاني ثانوي 1','ثاني ثانوي 2'];
+  if(name.length<2||name.length>60)return {error:'اكتبي اسمك الكامل (من حرفين إلى ٦٠ حرفًا).'};
+  if(!allowedClasses.includes(className))return {error:'اختاري فصلك الدراسي.'};
+  if(!data.profiles.some(p=>p.id===id))return {error:'لم يُعثر على ملف الطالبة.'};
+  if(data.profiles.some(p=>p.id!==id&&p.name===name&&p.className===className))return {error:'يوجد ملف آخر بهذا الاسم والفصل، افتحيه من قائمة الملفات.'};
+  const next={...data,profiles:data.profiles.map(p=>p.id===id?{...p,name,className}:p)};
+  commit(next);data=next;return {};
+ }
+ return {current,all:()=>data.profiles.slice(),create,select,setClass,setIdentity,keyFor};
 })();
 const academyStorage71={
  getItem(k){return localStorage.getItem(profile71.keyFor(k))},
@@ -2222,12 +2232,20 @@ const validLast71=record=>record&&Number.isInteger(record.w)&&Number.isInteger(r
 function studentPanelRender71(){
  studentPanel71.hidden=teacher15;
  if(teacher15)return;
- studentPanel71.innerHTML='<h2 id="student-title71"></h2><p class="muted" data-description71></p><div data-progress71></div><details data-switch71><summary>تبديل الطالبة أو إضافة ملف</summary><div data-picker71></div><form data-new71><label>اسم الطالبة<input required minlength="2" maxlength="60" type="text" autocomplete="off" placeholder="اكتبي اسمك"></label><label>الفصل الدراسي<select data-class71 required><option value="">اختاري فصلك</option><option>ثاني متوسط 1</option><option>ثاني متوسط 2</option><option>ثاني ثانوي 1</option><option>ثاني ثانوي 2</option></select></label><button type="submit">حفظ الاسم والبدء</button></form></details><p role="alert" data-error71></p>';
+ studentPanel71.innerHTML='<h2 id="student-title71"></h2><p class="muted" data-description71></p><div data-progress71></div><details data-switch71><summary>تبديل الطالبة أو إضافة ملف</summary><div data-picker71></div><form data-new71><label>اسم الطالبة<input required minlength="2" maxlength="60" type="text" autocomplete="off" placeholder="اكتبي اسمك الكامل كما في سجل المدرسة"></label><label>الفصل الدراسي<select data-class71 required><option value="">اختاري فصلك</option><option>ثاني متوسط 1</option><option>ثاني متوسط 2</option><option>ثاني ثانوي 1</option><option>ثاني ثانوي 2</option></select></label><button type="submit">حفظ الاسم والبدء</button></form></details><p role="alert" data-error71></p>';
  const title=studentPanel71.querySelector('h2');
  const description=studentPanel71.querySelector('[data-description71]');
  const switcher=studentPanel71.querySelector('[data-switch71]');
  title.textContent=name71?'أهلًا '+name71.name:'ملف الطالبة';
- description.textContent=name71?'يحفظ هذا المتصفح تقدمك في ملفك ويرسل آخر تقدم للمعلمة عند الاتصال بالإنترنت. '+(name71.className?'الفصل: '+name71.className:'اختاري فصلك لتسجيل دخولك في سجل المتابعة.'):'اكتبي اسمك واختاري فصلك حتى تكملي من مكانك عند العودة. تُسجّل الزيارات وتقدم الدروس للمعلمة.';
+ description.textContent=name71?'يحفظ هذا المتصفح تقدمك في ملفك ويرسل آخر تقدم للمعلمة عند الاتصال بالإنترنت. '+(name71.className?'الفصل: '+name71.className:'اختاري فصلك لتسجيل دخولك في سجل المتابعة.'):'اكتبي اسمك الكامل كما في سجل المدرسة، واختاري فصلك الصحيح حتى تتمكن معلمتك من متابعة تقدمك. تُسجّل بيانات الزيارة والتقدم في سجلها الخاص.';
+ if(name71){
+  const edit=document.createElement('details');
+  edit.innerHTML='<summary>تصحيح اسمي أو فصلي (مع حفظ تقدمي)</summary><form><label>الاسم الكامل كما في سجل المدرسة<input type="text" required minlength="2" maxlength="60" autocomplete="off"></label><label>الفصل<select required><option value="">اختاري فصلك</option><option>ثاني متوسط 1</option><option>ثاني متوسط 2</option><option>ثاني ثانوي 1</option><option>ثاني ثانوي 2</option></select></label><button type="submit">حفظ التصحيح</button></form>';
+  const input=edit.querySelector('input'),select=edit.querySelector('select');
+  input.value=name71.name;select.value=name71.className||'';
+  edit.querySelector('form').onsubmit=e=>{e.preventDefault();changeProfile71(()=>profile71.setIdentity(name71.id,input.value,select.value))};
+  description.after(edit);
+ }
  if(name71&&!name71.className){
   const classForm=document.createElement('form');
   classForm.innerHTML='<label>الفصل الدراسي<select required><option value="">اختاري فصلك</option><option>ثاني متوسط 1</option><option>ثاني متوسط 2</option><option>ثاني ثانوي 1</option><option>ثاني ثانوي 2</option></select></label><button type="submit">حفظ الفصل</button>';
@@ -2311,7 +2329,7 @@ studentPanelRender71();
 const trackerUrl82='https://script.google.com/macros/s/AKfycby3AQzIbKYPN4tgf6rh535mDAug89ccmoc4nDXkM4t2IJdIXlFHBwdPTkcWqmTl__15/exec';
 function recordVisit82(profile){
  if(teacher15||!profile?.name||!profile?.className)return;
- const day=new Date().toISOString().slice(0,10),key='academy-visit82:'+profile.id+':'+day;
+ const day=new Date(Date.now()+3*3600000).toISOString().slice(0,10),key='academy-visit82:'+profile.id+':'+day+':'+profile.name+':'+profile.className;
  try{if(sessionStorage.getItem(key))return;}catch(e){}
  const query=new URLSearchParams({action:'visit',name:profile.name,class:profile.className});
  fetch(trackerUrl82+'?'+query.toString(),{method:'GET',mode:'no-cors',cache:'no-store',keepalive:true})
@@ -2574,6 +2592,9 @@ if (studentEntry80) {
     const b=document.createElement('button');b.type='button';b.textContent='🗺️ خريطة تقدم الطالبات';
     b.onclick=()=>window.open('https://docs.google.com/spreadsheets/d/1NFyaS2gJ5wCPmCi8Fe6cHcnQHPChPdyiGTCRV__UNT0/edit#gid=8600103','_blank','noopener,noreferrer');
     panel.append(b);
+    const names=document.createElement('button');names.type='button';names.textContent='👥 أسماء جميع الزائرات';
+    names.onclick=()=>window.open('https://docs.google.com/spreadsheets/d/1NFyaS2gJ5wCPmCi8Fe6cHcnQHPChPdyiGTCRV__UNT0/edit#gid=597260307','_blank','noopener,noreferrer');
+    panel.append(names);
     const note=document.createElement('p');note.className='muted';note.textContent='التقدم يصل من جهاز الطالبة عند الاتصال بالإنترنت؛ الاسم والفصل مدخلان ذاتيًا، وليسا تحققًا رسميًا من الهوية.';
     panel.append(note);
   }

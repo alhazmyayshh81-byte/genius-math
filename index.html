@@ -2335,7 +2335,7 @@ function recordVisit82(profile){
  fetch(trackerUrl82+'?'+query.toString(),{method:'GET',mode:'no-cors',cache:'no-store',keepalive:true})
   .then(()=>{try{sessionStorage.setItem(key,'1')}catch(e){}}).catch(()=>{});
 }
-recordVisit82(name71);
+// Tracking v87 uses one POST endpoint to avoid duplicate attendance counts.
 </script>
 
 <style>
@@ -2633,10 +2633,9 @@ if (studentEntry80) {
   let signature='',timer=null;
   function sync(){
     if(teacher15)return;
-    const fields={action:'academyTrack',session:session()};
-    if(p?.name&&clazz&&stage!==null){
-      fields.name=p.name;fields.class=clazz;fields.lesson=lessonPosition(stage);fields.completed=String(vcount60(stage));
-    }
+    const fields={action:'academyTrack',session:session(),version:'87'};
+    if(p?.name){fields.name=p.name;if(clazz)fields.class=clazz;}
+    if(p?.name&&clazz&&stage!==null){fields.lesson=lessonPosition(stage);fields.completed=String(vcount60(stage));}
     const payload=new URLSearchParams(fields);
     const key=payload.toString();
     if(signature===key)return;

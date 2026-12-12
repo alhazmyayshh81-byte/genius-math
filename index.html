@@ -75,7 +75,7 @@ const profile71=(()=>{
  function setIdentity(id,raw,className){
   const name=String(raw||'').normalize('NFC').trim().replace(/\s+/g,' ');
   const allowedClasses=['ثاني متوسط 1','ثاني متوسط 2','ثاني ثانوي 1','ثاني ثانوي 2'];
-  if(name.length<2||name.length>60)return {error:'اكتبي اسمك الكامل (من حرفين إلى ٦٠ حرفًا).'};
+  if(name.length<2||name.length>60)return {error:'اكتبي اسمك (من حرفين إلى ٦٠ حرفًا).'};
   if(!allowedClasses.includes(className))return {error:'اختاري فصلك الدراسي.'};
   if(!data.profiles.some(p=>p.id===id))return {error:'لم يُعثر على ملف الطالبة.'};
   if(data.profiles.some(p=>p.id!==id&&p.name===name&&p.className===className))return {error:'يوجد ملف آخر بهذا الاسم والفصل، افتحيه من قائمة الملفات.'};
@@ -2232,15 +2232,15 @@ const validLast71=record=>record&&Number.isInteger(record.w)&&Number.isInteger(r
 function studentPanelRender71(){
  studentPanel71.hidden=teacher15;
  if(teacher15)return;
- studentPanel71.innerHTML='<h2 id="student-title71"></h2><p class="muted" data-description71></p><div data-progress71></div><details data-switch71><summary>تبديل الطالبة أو إضافة ملف</summary><div data-picker71></div><form data-new71><label>اسم الطالبة<input required minlength="2" maxlength="60" type="text" autocomplete="off" placeholder="اكتبي اسمك الكامل كما في سجل المدرسة"></label><label>الفصل الدراسي<select data-class71 required><option value="">اختاري فصلك</option><option>ثاني متوسط 1</option><option>ثاني متوسط 2</option><option>ثاني ثانوي 1</option><option>ثاني ثانوي 2</option></select></label><button type="submit">حفظ الاسم والبدء</button></form></details><p role="alert" data-error71></p>';
+ studentPanel71.innerHTML='<h2 id="student-title71"></h2><p class="muted" data-description71></p><div data-progress71></div><details data-switch71><summary>تبديل الطالبة أو إضافة ملف</summary><div data-picker71></div><form data-new71><label>اسم الطالبة<input required minlength="2" maxlength="60" type="text" autocomplete="off" placeholder="الاسم الأول والثاني أو الأول والأخير"></label><label>الفصل الدراسي<select data-class71 required><option value="">اختاري فصلك</option><option>ثاني متوسط 1</option><option>ثاني متوسط 2</option><option>ثاني ثانوي 1</option><option>ثاني ثانوي 2</option></select></label><button type="submit">حفظ الاسم والبدء</button></form></details><p role="alert" data-error71></p>';
  const title=studentPanel71.querySelector('h2');
  const description=studentPanel71.querySelector('[data-description71]');
  const switcher=studentPanel71.querySelector('[data-switch71]');
  title.textContent=name71?'أهلًا '+name71.name:'ملف الطالبة';
- description.textContent=name71?'يحفظ هذا المتصفح تقدمك في ملفك ويرسل آخر تقدم للمعلمة عند الاتصال بالإنترنت. '+(name71.className?'الفصل: '+name71.className:'اختاري فصلك لتسجيل دخولك في سجل المتابعة.'):'اكتبي اسمك الكامل كما في سجل المدرسة، واختاري فصلك الصحيح حتى تتمكن معلمتك من متابعة تقدمك. تُسجّل بيانات الزيارة والتقدم في سجلها الخاص.';
+ description.textContent=name71?'يحفظ هذا المتصفح تقدمك في ملفك ويرسل آخر تقدم للمعلمة عند الاتصال بالإنترنت. '+(name71.className?'الفصل: '+name71.className:'اختاري فصلك لتسجيل دخولك في سجل المتابعة.'):'اكتبي اسمك الأول والثاني أو الأول والأخير، واختاري فصلك الصحيح. إذا تشابه الاسم مع طالبة أخرى، اكتبي اسمك الكامل حتى يتم ربط تقدمك. تُسجّل بيانات الزيارة والتقدم في سجلها الخاص.';
  if(name71){
   const edit=document.createElement('details');
-  edit.innerHTML='<summary>تصحيح اسمي أو فصلي (مع حفظ تقدمي)</summary><form><label>الاسم الكامل كما في سجل المدرسة<input type="text" required minlength="2" maxlength="60" autocomplete="off"></label><label>الفصل<select required><option value="">اختاري فصلك</option><option>ثاني متوسط 1</option><option>ثاني متوسط 2</option><option>ثاني ثانوي 1</option><option>ثاني ثانوي 2</option></select></label><button type="submit">حفظ التصحيح</button></form>';
+  edit.innerHTML='<summary>تصحيح اسمي أو فصلي (مع حفظ تقدمي)</summary><form><label>الاسم الأول والثاني أو الأول والأخير<input type="text" required minlength="2" maxlength="60" autocomplete="off"></label><label>الفصل<select required><option value="">اختاري فصلك</option><option>ثاني متوسط 1</option><option>ثاني متوسط 2</option><option>ثاني ثانوي 1</option><option>ثاني ثانوي 2</option></select></label><button type="submit">حفظ التصحيح</button></form>';
   const input=edit.querySelector('input'),select=edit.querySelector('select');
   input.value=name71.name;select.value=name71.className||'';
   edit.querySelector('form').onsubmit=e=>{e.preventDefault();changeProfile71(()=>profile71.setIdentity(name71.id,input.value,select.value))};
@@ -2633,7 +2633,7 @@ if (studentEntry80) {
   let signature='',timer=null;
   function sync(){
     if(teacher15)return;
-    const fields={action:'academyTrack',session:session(),version:'87'};
+    const fields={action:'academyTrack',session:session(),version:'88'};
     if(p?.name){fields.name=p.name;if(clazz)fields.class=clazz;}
     if(p?.name&&clazz&&stage!==null){fields.lesson=lessonPosition(stage);fields.completed=String(vcount60(stage));}
     const payload=new URLSearchParams(fields);

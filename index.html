@@ -531,16 +531,16 @@ function fmt28(w,v){return w===2?String(v):ar(v)}
 function generate28(w,k,s){if(w===0){let q=placeQuestion(k,s);return {k,s,prompt:q.q,answer:q.answer,options:q.opts||null,explanation:q.ex,visual:q.visual||'',skill:remPrimary24(k,s)}}let q=(w===1?midQ17:secQ18)(k);return {k,s,prompt:q[0],answer:q[1],options:null,explanation:q[2]||(w===1?mid17:sec18)[k][1],visual:'',skill:(w===1?remMid24:remSec24)[k]}}
 function makeExam28(w,kind,k){let plan=[];if(kind==='chapter'){let groups=groups28[w],start=groups.slice(0,k).reduce((a,b)=>a+b,0);for(let j=0;j<2;j++)for(let x=0;x<groups[k];x++){let l=start+x;plan.push([l,w===0?j%topics(l).length:0])}while(plan.length<10){let l=start+plan.length%groups[k];plan.push([l,w===0?plan.length%topics(l).length:0])}}else{for(let j=0;j<10;j++)plan.push([k,w===0?j%topics(k).length:0])}let seen=new Set();return plan.map(([l,s])=>{let q;for(let n=0;n<80;n++){q=generate28(w,l,s);if(!seen.has(q.prompt))break}seen.add(q.prompt);return q})}
 function examAllowed28(w,kind,k){if(!Number.isInteger(w)||!counts28[w]||!Number.isInteger(k)||k<0)return false;if(kind==='lesson')return k<counts28[w]&&(teacher15||!k||!!keys[w+'-'+(k-1)]);let group=groups28[w],n=group[k];if(!n)return false;let start=group.slice(0,k).reduce((a,b)=>a+b,0);return teacher15||Array.from({length:n},(_,i)=>keys[w+'-'+(start+i)]).every(Boolean)}
-function examCard28(w,kind,k){if(!examAllowed28(w,kind,k))return;lesson22=null;let title=kind==='chapter'?worlds[w][2][k]:label28(w,k),id=`${w}:${kind}:${k}`,prev=exams28[id];show(`<h1>بطاقة الاختبار</h1><section class="card exam28"><small>${kind==='chapter'?'اختبار نهاية الفصل':'اختبار إتقان الدرس'}</small><h2>${esc11(title)}</h2>${examRetryLesson89(w,kind)?`<p>الأسئلة تظهر واحدةً تلو الأخرى. إذا أخطأتِ، أعيدي السؤال نفسه حتى تتقنيه دون فقد إجاباتك السابقة.</p><p>معيار الإتقان: إكمال جميع الأسئلة بشكل صحيح. تظهر نتيجة المحاولة الأولى منفصلة عن الإتقان.</p>`:`<p>الأسئلة تظهر واحدةً تلو الأخرى. لن تظهر الحلول قبل التسليم. لا يُحتسب التصحيح اللاحق في الدرجة.</p><p>معيار الاجتياز: ${fmt28(w,90)}٪.</p>`}<p>${teacher15?'معاينة المعلمة — لا تُحفظ النتائج.':'تُحفظ النتيجة على هذا الجهاز.'}</p>${prev?`<p>آخر نتيجة: ${fmt28(w,prev.score)} / ${fmt28(w,prev.total)}${examRetryLesson89(w,kind)&&Number.isInteger(prev.firstScore)?` • من أول محاولة: ${fmt28(w,prev.firstScore)} / ${fmt28(w,prev.total)}`:''}</p>`:''}<button onclick="examStart28(${w},'${kind}',${k})">ابدئي الاختبار</button><button onclick="${kind==='lesson'?`pathLesson(${w},${k})`:`world(${w})`}">عودة</button></section>`)}
+function examCard28(w,kind,k){if(!examAllowed28(w,kind,k))return;lesson22=null;let title=kind==='chapter'?worlds[w][2][k]:label28(w,k),id=`${w}:${kind}:${k}`,prev=exams28[id],draft=examDraftLoad91(w,kind,k);show(`<h1>بطاقة الاختبار</h1><section class="card exam28"><small>${kind==='chapter'?'اختبار نهاية الفصل':'اختبار إتقان الدرس'}</small><h2>${esc11(title)}</h2>${examRetryLesson89(w,kind)?`<p>الأسئلة تظهر واحدةً تلو الأخرى. إذا أخطأتِ، أعيدي السؤال نفسه حتى تتقنيه دون فقد إجاباتك السابقة.</p><p>معيار الإتقان: إكمال جميع الأسئلة بشكل صحيح. تظهر نتيجة المحاولة الأولى منفصلة عن الإتقان.</p>`:`<p>الأسئلة تظهر واحدةً تلو الأخرى. لن تظهر الحلول قبل التسليم. لا يُحتسب التصحيح اللاحق في الدرجة.</p><p>معيار الاجتياز: ${fmt28(w,90)}٪.</p>`}<p>${teacher15?'معاينة المعلمة — لا تُحفظ النتائج.':'تُحفظ النتيجة على هذا الجهاز.'}</p>${prev?`<p>آخر نتيجة: ${fmt28(w,prev.score)} / ${fmt28(w,prev.total)}${examRetryLesson89(w,kind)&&Number.isInteger(prev.firstScore)?` • من أول محاولة: ${fmt28(w,prev.firstScore)} / ${fmt28(w,prev.total)}`:''}</p>`:''}${draft?`<p role="status">${draft.index===draft.questions.length?'أُجيبت جميع الأسئلة؛ اعتمدي نتيجتك.':`أكملتِ ${fmt28(w,draft.index)} من ${fmt28(w,draft.questions.length)}. ستعودين إلى السؤال ${fmt28(w,draft.index+1)}.`} ${esc11(examDraftStatus91(draft))}</p>`:''}<button onclick="examStart28(${w},'${kind}',${k})">${draft?(draft.index===draft.questions.length?'اعتماد النتيجة':'استكملي الاختبار'):'ابدئي الاختبار'}</button><button onclick="${kind==='lesson'?`pathLesson(${w},${k})`:`world(${w})`}">عودة</button></section>`)}
 function examRetryLesson89(w,kind){return (w===1||w===2)&&kind==='lesson'}
-function examStart28(w,kind,k){if(!examAllowed28(w,kind,k))return;lesson22=null;exam28={w,kind,k,questions:makeExam28(w,kind,k),index:0,responses:[],finished:false};if(examRetryLesson89(w,kind))exam28.retries89={};examDraw28()}
+function examStart28(w,kind,k){if(!examAllowed28(w,kind,k))return;lesson22=null;exam28=examDraftLoad91(w,kind,k)||{w,kind,k,questions:makeExam28(w,kind,k),index:0,responses:[],finished:false};if(examRetryLesson89(w,kind)){exam28.retries89=exam28.retries89||{};examDraftSave91(exam28)}if(exam28.index===exam28.questions.length)return examFinish28();examDraw28()}
 function examDraw28(){let r=exam28,q=r.questions[r.index],f=v=>fmt28(r.w,v);show(`<h1>${r.kind==='chapter'?'اختبار الفصل':'اختبار الدرس'}</h1><p>${f(r.index+1)} من ${f(r.questions.length)} • ${esc11(label28(r.w,q.k))}</p><progress value="${r.index}" max="${r.questions.length}"></progress><div class="card exam28"><h2 dir="auto">${esc11(q.prompt)}</h2>${q.visual}${q.options?q.options.map((o,j)=>`<button class="option" onclick="examSubmit28(${j})">${esc11(o)}</button>`).join(''):`<form id="examForm28"><label>الإجابة<input name="ans" required inputmode="text" autocomplete="off" placeholder="اكتبي إجابتك"></label><p class="muted">اكتبي الكسر الدقيق إذا كان الناتج غير منتهٍ ولم يُطلب التقريب.</p><button>${r.index===r.questions.length-1?'تسليم الاختبار':'السؤال التالي'}</button></form>`}</div><button onclick="examExit28()">إنهاء دون اعتماد نتيجة</button>`);let form=document.getElementById('examForm28');if(form)form.onsubmit=e=>{e.preventDefault();examSubmit28(new FormData(form).get('ans'))}}
 function examSubmit28(a){let r=exam28;if(!r||r.finished||r.responses.length!==r.index)return;let q=r.questions[r.index],answer=q.options?q.options[a]:a,ok=q.options?answer===q.answer:correctAnswer(a,q.answer);r.responses.push({answer:String(answer),ok});log24(`assessment:${r.w}:${r.kind}:${r.k}`,q.prompt,answer,ok);if(ok)celebrate('right');r.index++;if(r.index<r.questions.length)examDraw28();else examFinish28()}
 function examFinish28(){let r=exam28;if(!r||r.finished||r.responses.length!==r.questions.length)return;r.finished=true;r.score=r.responses.filter(x=>x.ok).length;if(r.retries89)r.firstScore=r.responses.filter((x,i)=>x.ok&&!r.retries89[i]).length;r.pass=r.score/r.questions.length>=.9;if(!teacher15){exams28[`${r.w}:${r.kind}:${r.k}`]={score:r.score,total:r.questions.length,pass:r.pass,date:new Date().toISOString(),...(r.retries89?{firstScore:r.firstScore}:{})};save24('academy-v28-exams',exams28);if(r.pass){if(r.kind==='chapter'){certProgress25[r.w+'-'+r.k]=true;save24('academy-v25-chapters',certProgress25)}else{keys[r.w+'-'+r.k]=true;saveKeys()}}}if(r.pass)celebrate('lesson');examResult28()}
 function examResult28(){let r=exam28;if(!r?.finished)return;let f=v=>fmt28(r.w,v),pct=Math.floor(r.score/r.questions.length*100),miss=r.questions.map((q,i)=>({q,i})).filter(({i})=>!r.responses[i].ok);show(`<div class="card victory15"><h1>${r.pass?'🏆 تم الإتقان':'مراجعة ثم محاولة جديدة'}</h1><p>${f(r.score)} / ${f(r.questions.length)} — ${f(pct)}٪</p></div>${miss.length?`<section class="card"><h2>بطاقات مراجعة الأخطاء</h2><p>افتحي كل بطاقة للاطلاع على الإجابة والشرح، ثم راجعي المهارة المقترحة.</p>${miss.map(({q,i})=>`<details class="review28"><summary>${f(i+1)} | ${esc11(q.prompt)}</summary>${q.visual}<p>إجابتك: ${esc11(r.responses[i].answer)}</p><p>الناتج الصحيح: ${esc11(f(q.answer))}</p><p>${esc11(q.explanation)}</p><button onclick="examRemedy28(${i})">مراجعة ${esc11(F24[q.skill][0])}</button><button onclick="examPractice28(${i})">مسألة بديلة</button></details>`).join('')}</section>`:''}${r.pass&&r.kind==='chapter'?`<button onclick="certificate25(${r.w},${r.k})">شهادة الإنجاز</button>`:''}${r.pass&&r.kind==='lesson'&&r.k+1<counts28[r.w]?`<button onclick="pathLesson(${r.w},${r.k+1})">الدرس التالي</button>`:''}<button onclick="examStart28(${r.w},'${r.kind}',${r.k})">${r.pass?'تقييم اختياري جديد':'إعادة الاختبار'}</button><button onclick="${r.kind==='lesson'?`pathLesson(${r.w},${r.k})`:`world(${r.w})`}">العودة</button>`)}
 function examRemedy28(i){let q=exam28.questions[i];remedy24(q.skill,()=>examResult28())}
 function examPractice28(i){let r=exam28,q=r.questions[i],alt;for(let n=0;n<100;n++){alt=generate28(r.w,q.k,q.s);if(alt.prompt!==q.prompt)break}show(`<h1>مسألة علاجية مكافئة</h1><div class="card exam28"><h2>${esc11(alt.prompt)}</h2>${alt.visual}${alt.options?alt.options.map((o,j)=>`<button class="option" data-idx="${j}">${esc11(o)}</button>`).join(''):'<form id="alt28"><input name="ans" required><button>تحققي</button></form>'}</div><button onclick="examResult28()">العودة إلى بطاقة النتيجة</button>`);function check(a){let ok=alt.options?alt.options[a]===alt.answer:correctAnswer(a,alt.answer);log24('assessment-remedy',alt.prompt,alt.options?alt.options[a]:a,ok);celebrate(ok?'right':'retry');show(`<h1>${ok?'⭐ ✦ ⭐':'حاولي مرة أخرى'}</h1>${ok?'':`<div class="card">${esc11(alt.explanation)}<p>${esc11(fmt28(r.w,alt.answer))}</p></div>`}<button onclick="${ok?'examResult28()':`examPractice28(${i})`}">${ok?'العودة للنتيجة':'مسألة بديلة'}</button>`)}detail.querySelectorAll('[data-idx]').forEach(b=>b.onclick=()=>check(+b.dataset.idx));let form=document.getElementById('alt28');if(form)form.onsubmit=e=>{e.preventDefault();check(new FormData(form).get('ans'))}}
-function examExit28(){let r=exam28;exam28=null;if(r.kind==='lesson')pathLesson(r.w,r.k);else world(r.w)}
+function examExit28(){let r=exam28;if(!r)return;if(examRetryLesson89(r.w,r.kind)&&!r.finished&&!examDraftSave91(r)&&!teacher15&&!window.confirm('تعذر حفظ الاختبار على الجهاز. سيبقى تقدمك في الصفحة الحالية فقط. هل تريدين العودة للدرس؟'))return;exam28=null;if(r.kind==='lesson')pathLesson(r.w,r.k);else world(r.w)}
 // Keep optional practice and all existing practical activities; change formal assessment entry points.
 chapter16=j=>examCard28(0,'chapter',j);midChapter17=j=>examCard28(1,'chapter',j);secChapter18=j=>examCard28(2,'chapter',j);
 const oldMidStart28=midStart17,oldSecStart28=secStart18;
@@ -649,8 +649,8 @@ makeExam28=function(w,kind,k){let start=kind==='chapter'?groups28[w].slice(0,k).
 function inputHint30(q){return q.mode==='mixed'?'اكتبي عددًا كسريًا مبسطًا مثل ٢ ٣/٤.':q.mode==='fraction'?'اكتبي الناتج المبسط ككسر أو عدد كسري (مثل ٧/٣ أو ٢ ١/٣)، أو عدد صحيح.':q.mode==='decimal'?'اكتبي الناتج العشري، مثل ٢٫٧٥.':'اكتبي الإجابة الدقيقة، إلا إذا طُلب التقريب.'}
 function quizInput30(q,handler,id){return q.options?q.options.map((o,j)=>`<button class="option" data-q30="${j}" dir="auto">${esc11(o)}</button>`).join(''):`<form id="${id}"><label>الإجابة<input name="ans" required inputmode="text" autocomplete="off" dir="ltr" placeholder="${q.mode==='mixed'?'٢ ٣/٤':''}"></label><p class="muted">${inputHint30(q)}</p><button>${handler==='exam'?'تثبيت الإجابة':'تحققي من الحل'}</button></form>`}
 function wire30(id,fn){detail.querySelectorAll('[data-q30]').forEach(b=>b.onclick=()=>fn(+b.dataset.q30));let f=document.getElementById(id);if(f)f.onsubmit=e=>{e.preventDefault();fn(new FormData(f).get('ans'))}}
-examDraw28=function(){let r=exam28,q=r.questions[r.index],f=v=>fmt28(r.w,v);show(`<h1>${r.kind==='chapter'?'اختبار الفصل':'اختبار الدرس'}</h1><p>${f(r.index+1)} من ${f(r.questions.length)} • ${esc11(label28(r.w,q.k))}</p><progress value="${r.index}" max="${r.questions.length}"></progress>${r.retries89?.[r.index]?`<p role="status" class="card" style="background:#fff6dc;color:#654400;border:1px solid #e5c673">حاولي مرة أخرى 🌷 ما زلتِ في السؤال ${f(r.index+1)}. إجاباتك السابقة محفوظة في هذا الاختبار.</p>`:''}<div class="card exam28"><h2 dir="auto">${esc11(q.prompt)}</h2>${q.visual||''}${quizInput30(q,'exam','exam30')}</div><button onclick="examExit28()">إنهاء دون اعتماد نتيجة</button>`);wire30('exam30',examSubmit28)};
-examSubmit28=function(a){let r=exam28;if(!r||r.finished||r.responses.length!==r.index)return;let q=r.questions[r.index];if(q.options&&(!Number.isInteger(a)||a<0||a>=q.options.length)||!q.options&&!String(a??'').trim())return;let answer=q.options?q.options[a]:a,ok=check30(q,a);log24(`assessment:${r.w}:${r.kind}:${r.k}`,q.prompt,answer,ok);if(r.retries89&&!ok){r.retries89[r.index]=(r.retries89[r.index]||0)+1;celebrate('retry');return examDraw28()}r.responses.push({answer:String(answer),ok});r.index++;if(r.index<r.questions.length)examDraw28();else examFinish28()};
+examDraw28=function(){let r=exam28,q=r.questions[r.index],f=v=>fmt28(r.w,v);show(`<h1>${r.kind==='chapter'?'اختبار الفصل':'اختبار الدرس'}</h1><p>${f(r.index+1)} من ${f(r.questions.length)} • ${esc11(label28(r.w,q.k))}</p><progress value="${r.index}" max="${r.questions.length}"></progress>${r.retries89?.[r.index]?`<p role="status" class="card" style="background:#fff6dc;color:#654400;border:1px solid #e5c673">حاولي مرة أخرى 🌷 ما زلتِ في السؤال ${f(r.index+1)}. إجاباتك السابقة محفوظة في هذا الاختبار.</p>`:''}<div class="card exam28"><h2 dir="auto">${esc11(q.prompt)}</h2>${q.visual||''}${quizInput30(q,'exam','exam30')}</div>${examRetryLesson89(r.w,r.kind)?`<p class="muted" role="status">${esc11(examDraftStatus91(r))}</p>`:'' }<button onclick="examExit28()">${examRetryLesson89(r.w,r.kind)?'حفظ الاختبار والعودة للدرس':'إنهاء دون اعتماد نتيجة'}</button>`);wire30('exam30',examSubmit28)};
+examSubmit28=function(a){let r=exam28;if(!r||r.finished||r.responses.length!==r.index)return;let q=r.questions[r.index];if(q.options&&(!Number.isInteger(a)||a<0||a>=q.options.length)||!q.options&&!String(a??'').trim())return;let answer=q.options?q.options[a]:a,ok=check30(q,a);log24(`assessment:${r.w}:${r.kind}:${r.k}`,q.prompt,answer,ok);if(r.retries89&&!ok){r.retries89[r.index]=(r.retries89[r.index]||0)+1;examDraftSave91(r);celebrate('retry');return examDraw28()}r.responses.push({answer:String(answer),ok});r.index++;if(examRetryLesson89(r.w,r.kind))examDraftSave91(r);if(r.index<r.questions.length)examDraw28();else examFinish28()};
 examResult28=function(){let r=exam28;if(!r?.finished)return;let f=v=>fmt28(r.w,v);show(`<div class="card victory15"><h1>${r.pass?'🏆 تم الإتقان':'مراجعة ثم محاولة جديدة'}</h1><p>${f(r.score)} / ${f(r.questions.length)} — ${f(Math.floor(r.score/r.questions.length*100))}٪${r.retries89?' — الإتقان بعد التصحيح':''}</p>${r.retries89?`<p>الإجابات الصحيحة من المحاولة الأولى: ${f(r.firstScore)} / ${f(r.questions.length)}</p>`:''}</div><section class="card"><h2>بطاقات الإجابات والحلول</h2><p>افتحي البطاقة لمراجعة الإجابة الصحيحة وخطواتها.</p>${r.questions.map((q,i)=>`<details class="review28"><summary>${f(i+1)} | ${r.responses[i].ok?(r.retries89?.[i]?'✓ بعد التصحيح':'✓'):'مراجعة'} | ${esc11(q.prompt)}</summary>${q.visual||''}<p>إجابتك: <b dir="auto">${esc11(r.responses[i].answer)}</b></p><p>الناتج الصحيح: <b dir="auto">${esc11(response30(r.w,q))}</b></p><p>${esc11(q.explanation)}</p>${r.responses[i].ok?'':`<button onclick="examRemedy28(${i})">مراجعة المهارة</button><button onclick="examPractice28(${i})">مسألة مكافئة</button>`}</details>`).join('')}</section>${r.pass&&r.kind==='chapter'?`<button onclick="certificate25(${r.w},${r.k})">شهادة الإنجاز</button>`:''}${r.pass&&r.kind==='lesson'&&r.k+1<counts28[r.w]?`<button onclick="pathLesson(${r.w},${r.k+1})">الدرس التالي</button>`:''}<button onclick="examStart28(${r.w},'${r.kind}',${r.k})">${r.pass?'تقييم اختياري جديد':'إعادة الاختبار'}</button><button onclick="${r.kind==='lesson'?`pathLesson(${r.w},${r.k})`:`world(${r.w})`}">العودة</button>`)};
 let guided30=null;
 function begin30(w,k,s=-1){guided30={w,k,plan:s<0?Array.from({length:conceptCount30(w,k)},(_,i)=>i):[s],i:0,used:new Set(),q:null,correct:0,first:true};draw30()}
@@ -2001,7 +2001,8 @@ const examBefore62=examFinish28;
 examFinish28=function(){
  examBefore62();
  const r=exam28;
- if(teacher15||!r?.finished)return;
+ if(!r?.finished)return;
+ if(teacher15){examDraftClear91(r);return;}
  try{
   const stored=JSON.parse(academyStorage71.getItem('academy-v28-exams')||'{}');
   const expected=exams28[`${r.w}:${r.kind}:${r.k}`];
@@ -2010,6 +2011,7 @@ examFinish28=function(){
    const key=r.kind==='chapter'?'academy-v25-chapters':'academy-v5-keys';
    if(JSON.parse(academyStorage71.getItem(key)||'{}')[r.w+'-'+r.k]!==true)throw Error('reward write');
   }
+  examDraftClear91(r);
  }catch(e){persistenceWarning62('النتيجة ظاهرة في هذه الجلسة. تعذر حفظها في المتصفح. صدّري نسخة احتياطية من الصفحة الرئيسية قبل الإغلاق.');}
 };
 const backupBefore62=backup53;
@@ -2518,7 +2520,58 @@ function recordVisit82(profile){
 
 </script>
 <script>
-document.querySelector('header').childNodes[0].textContent='أكاديمية العباقرة | الإصدار ٩٠ — تحديث الاختبارات';
+
+/* V91: preserve the exact lesson attempt for the active learner profile. */
+const examDraftCache91=new Map();
+function examDraftScope91(){return teacher15?'preview':profile71.current()?.id||null}
+function examDraftKey91(w,k){return 'academy-v91-lesson-draft-'+w+'-'+k}
+function examDraftCacheKey91(w,k){let scope=examDraftScope91();return scope===null?null:scope+':'+examDraftKey91(w,k)}
+function examDraftValid91(d,w,k){
+ const scalar=v=>typeof v==='string'||typeof v==='number'&&Number.isFinite(v);
+ if(!d||d.version!==1||d.w!==w||d.k!==k||d.kind!=='lesson'||!Array.isArray(d.questions)||!d.questions.length||d.questions.length>200||!Number.isInteger(d.index)||d.index<0||d.index>d.questions.length||!Array.isArray(d.responses)||d.responses.length!==d.index||!d.retries89||typeof d.retries89!=='object'||Array.isArray(d.retries89))return false;
+ if(!d.questions.every(q=>q&&q.k===k&&typeof q.prompt==='string'&&scalar(q.answer)&&(q.options==null||Array.isArray(q.options)&&q.options.length>=2&&q.options.every(scalar))&&(q.visual==null||typeof q.visual==='string')&&(q.exact==null||Array.isArray(q.exact)&&q.exact.length===2&&q.exact.every(Number.isSafeInteger))))return false;
+ if(!d.responses.every(r=>r&&r.ok===true&&typeof r.answer==='string'))return false;
+ return Object.entries(d.retries89).every(([i,n])=>/^\d+$/.test(i)&&Number(i)<=d.index&&Number(i)<d.questions.length&&Number.isSafeInteger(n)&&n>0);
+}
+function examDraftLoad91(w,kind,k){
+ if(!examRetryLesson89(w,kind))return null;
+ const cacheKey=examDraftCacheKey91(w,k);if(!cacheKey)return null;
+ const memory=examDraftCache91.get(cacheKey);
+ let raw=memory?.raw||null,onDevice=false;
+ if(!teacher15&&!memory?.pending){
+  try{raw=academyStorage71.getItem(examDraftKey91(w,k));onDevice=!!raw}catch(e){}
+ }
+ if(!raw)return null;
+ try{
+  const d=JSON.parse(raw);
+  if(!examDraftValid91(d,w,k))return null;
+  return {...d,finished:false,draftSaved91:onDevice&&!teacher15};
+ }catch(e){return null}
+}
+function examDraftSave91(r){
+ if(!r||!examRetryLesson89(r.w,r.kind)||r.finished)return false;
+ const cacheKey=examDraftCacheKey91(r.w,r.k);if(!cacheKey)return false;
+ const {w,kind,k,questions,index,responses,retries89}=r;
+ try{
+  const raw=JSON.stringify({version:1,w,kind,k,questions,index,responses,retries89});
+  if(teacher15){examDraftCache91.set(cacheKey,{raw,pending:true});r.draftSaved91=false;return true}
+  examDraftCache91.set(cacheKey,{raw,pending:true});
+  academyStorage71.setItem(examDraftKey91(w,k),raw);
+  examDraftCache91.delete(cacheKey);r.draftSaved91=true;return true;
+ }catch(e){r.draftSaved91=false;return false}
+}
+function examDraftClear91(r){
+ if(!r||!examRetryLesson89(r.w,r.kind))return;
+ const cacheKey=examDraftCacheKey91(r.w,r.k);if(!cacheKey)return;
+ examDraftCache91.delete(cacheKey);
+ if(!teacher15)try{academyStorage71.removeItem(examDraftKey91(r.w,r.k))}catch(e){persistenceWarning62('تم اعتماد النتيجة، لكن تعذر حذف المسودة القديمة من هذا المتصفح.')}
+}
+function examDraftStatus91(r){
+ if(teacher15)return 'معاينة مؤقتة — يمكنك العودة للاختبار في الصفحة الحالية.';
+ return r.draftSaved91?'تم حفظ تقدمك على هذا الجهاز؛ يمكنك استكمال الاختبار لاحقًا من السؤال نفسه.':'تعذّر الحفظ على الجهاز. يمكنك الاستكمال في هذه الصفحة فقط؛ لا تغلقيها.';
+}
+
+document.querySelector('header').childNodes[0].textContent='أكاديمية العباقرة | الإصدار ٩١ — حفظ الاختبارات';
 // معاينة الرابط تُعرض من بيانات Open Graph أعلى الصفحة، دون بطاقة داخل لوحة المعلمة.
 </script>
 <script>

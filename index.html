@@ -2707,4 +2707,100 @@ if (studentEntry80) {
 })();
 
 </script>
+
+<style id="graduation-style92">
+.graduationPanel92{background:linear-gradient(145deg,#fffdf4,#fff9e8);border:1px solid #e1c47d;color:#554426;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.graduationPanel92 h2{color:#74551e;margin:0 0 4px;font-size:1.25rem}.graduationPanel92 p{margin:0;max-width:40rem}.graduationPanel92 button{background:linear-gradient(135deg,#75521c,#a57929);color:#fff;font-weight:700}
+.graduation92{--cert:#27634f;position:relative;text-align:center;background:#fffdf5;border:7px double #c59b49;border-radius:16px;padding:clamp(24px,5vw,60px) clamp(14px,5vw,56px);margin:16px auto;color:#263b33;box-shadow:0 10px 30px #6f53271c;overflow:hidden;max-width:950px}
+.graduation92[data-stage="0"]{--cert:#844e75}.graduation92[data-stage="2"]{--cert:#48457d}
+.graduation92::before,.graduation92::after{content:"";position:absolute;width:90px;height:90px;border:2px solid #c59b49;transform:rotate(45deg);pointer-events:none}.graduation92::before{top:-52px;right:-52px}.graduation92::after{bottom:-52px;left:-52px}
+.graduation92 header{color:var(--cert);background:transparent;box-shadow:none;border:0;border-radius:0;font-size:clamp(16px,2vw,22px);padding:0;text-align:center}
+.graduation92 .graduationSeal92{margin:12px auto 0;width:70px;height:70px;border:3px double #bc913b;display:grid;place-items:center;border-radius:50%;color:#8a631b;font-size:35px;background:#fff1c9}
+.graduation92 h1{font-size:clamp(24px,4.8vw,44px);color:var(--cert);margin:10px 0;line-height:1.4}
+.graduation92 .graduationName92{font-size:clamp(23px,4vw,39px);margin:8px 0 15px;color:var(--cert);overflow-wrap:anywhere;line-height:1.5;font-weight:700;border-bottom:1px solid #d2b56a;padding:0 10px 10px;display:inline-block;min-width:55%}
+.graduation92 p{margin:8px 0;line-height:1.75}.graduation92 .graduationMetrics92{display:flex;justify-content:center;gap:12px 24px;flex-wrap:wrap;color:var(--cert);font-weight:700;margin:15px auto}
+.graduation92 .graduationFooter92{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;border-top:1px solid #d2b56a;margin-top:20px;padding-top:14px;font-size:.9rem;text-align:right}.graduation92 .graduationFooter92 p{margin:0}
+.graduation92 .graduationSample92{color:#9c2929;font-weight:700;border:1px solid #d79a93;border-radius:8px;padding:5px 10px;display:inline-block}
+@page graduation92{size:A4 landscape;margin:10mm}
+@media print{
+ body.graduationPrint92{background:white!important;color:#222!important;min-height:0!important}
+ body.graduationPrint92 main{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
+ body.graduationPrint92 main > :not(#detail),body.graduationPrint92 #detail > :not(#graduation92){display:none!important}
+ body.graduationPrint92 #detail{display:block!important;margin:0!important;padding:0!important}
+ body.graduationPrint92 #graduation92{page:graduation92;display:block!important;box-sizing:border-box;max-width:none!important;width:100%!important;margin:0!important;padding:12mm!important;border-radius:0;box-shadow:none!important;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body.graduationPrint92 #graduation92 h1{font-size:29pt}body.graduationPrint92 #graduation92 .graduationName92{font-size:23pt}body.graduationPrint92 #graduation92 p{font-size:12pt}
+ body.graduationPrint92 #graduation92 .graduationSeal92{height:16mm;width:16mm;margin-top:3mm;font-size:24pt}
+ body.graduationPrint92 #graduation92 .graduationFooter92{margin-top:5mm;padding-top:3mm}
+}
+</style>
+<script>
+/* V92: Graduation certificate is derived from existing earned lesson keys and chapter passes. */
+function graduationStatus92(w){
+ if(!Number.isInteger(w)||!groups28[w]||!Number.isInteger(counts28[w]))return null;
+ const total=counts28[w], chapters=groups28[w].length;
+ const lessons=Array.from({length:total},(_,k)=>keys[w+'-'+k]===true).filter(Boolean).length;
+ const passed=groups28[w].filter((_,j)=>certProgress25[w+'-'+j]===true).length;
+ return {total,chapters,lessons,passed,earned:lessons===total&&passed===chapters};
+}
+function graduationDate92(w){
+ const key='academy-v92-certificate-date-'+w;
+ let date;
+ try{date=academyStorage71.getItem(key)}catch(e){}
+ if(!date||!Number.isFinite(Date.parse(date))){
+  date=new Date().toISOString();
+  if(!teacher15)try{academyStorage71.setItem(key,date)}catch(e){}
+ }
+ return new Intl.DateTimeFormat('ar-SA-u-ca-gregory',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Riyadh'}).format(new Date(date));
+}
+function printGraduation92(){
+ if(!document.getElementById('graduation92')||detail.hidden)return;
+ document.body.classList.add('graduationPrint92');
+ window.print();
+}
+window.addEventListener('beforeprint',()=>document.body.classList.toggle('graduationPrint92',!!document.getElementById('graduation92')&&!detail.hidden));
+window.addEventListener('afterprint',()=>document.body.classList.remove('graduationPrint92'));
+function graduationCertificate92(w){
+ const s=graduationStatus92(w),profile=profile71.current(),preview=teacher15;
+ if(!s||(!preview&&(!s.earned||!profile?.name)))return;
+ const student=preview?'اسم الطالبة':profile.name;
+ const grade=worlds[w][1],worldName=worlds[w][0];
+ const date=preview?'تاريخ الإصدار':graduationDate92(w);
+ const fmt=n=>new Intl.NumberFormat('ar-SA').format(n);
+ show('<article id="graduation92" class="graduation92" data-stage="'+w+'" aria-label="شهادة إتمام رحلة الإتقان">'+
+ '<header>أكاديمية العباقرة للرياضيات</header><div class="graduationSeal92" aria-hidden="true">✦</div>'+
+ '<h1>شهادة إتمام رحلة الإتقان</h1>'+(preview?'<p class="graduationSample92">نموذج معاينة — ليس شهادة إنجاز فعلية</p>':'')+
+ '<p>تُمنح هذه الشهادة للطالبة المتميزة</p><div class="graduationName92">'+esc11(student)+'</div>'+
+ '<p>تقديرًا لإتمامها جميع دروس واختبارات فصول الرياضيات في <strong>'+esc11(grade)+'</strong> — الفصل الدراسي الأول، ضمن رحلة '+esc11(worldName)+'.</p>'+
+ '<div class="graduationMetrics92"><span>'+fmt(s.total)+' درسًا متقنًا</span><span>'+fmt(s.chapters)+' فصول مجتازة</span></div>'+
+ '<p>نبارك لكِ هذا الإنجاز ونتمنى لكِ مزيدًا من التميز والإبداع.</p>'+
+ '<div class="graduationFooter92"><div><p>إشراف المعلمة</p><strong>عائشة جعبور</strong></div><div><p>تاريخ الإصدار</p><strong>'+esc11(date)+'</strong></div></div></article>'+
+ '<button type="button" onclick="printGraduation92()">طباعة الشهادة / حفظ PDF</button><button type="button" onclick="world('+w+')">العودة إلى الخريطة</button>');
+}
+function graduationPanel92(w,where){
+ const s=graduationStatus92(w),profile=profile71.current();
+ if(!s||detail.hidden||(!teacher15&&!profile?.name))return;
+ if(where==='result'&&(teacher15||!s.earned))return;
+ const panel=document.createElement('section');panel.className='card graduationPanel92';
+ const fmt=n=>fmt28(w,n);
+ if(teacher15){
+  panel.innerHTML='<div><h2>شهادة إتمام المرحلة</h2><p>معاينة نموذج الشهادة النهائية.</p></div><button type="button">معاينة الشهادة</button>';
+ }else if(s.earned){
+  panel.innerHTML='<div><h2>🏆 مبارك يا عبقرية! حصلتِ على شهادة الإتمام</h2><p>أتممتِ جميع دروس وفصول هذه المرحلة في الفصل الدراسي الأول.</p></div><button type="button">عرض شهادة الإتمام</button>';
+ }else{
+  panel.innerHTML='<div><h2>شهادة إتمام المرحلة</h2><p>تُفتح بعد إتقان جميع الدروس واجتياز جميع اختبارات الفصول بنسبة ٩٠٪ على الأقل.</p><p>الدروس: '+fmt(s.lessons)+' / '+fmt(s.total)+' • الفصول: '+fmt(s.passed)+' / '+fmt(s.chapters)+'</p></div>';
+ }
+ const button=panel.querySelector('button');if(button)button.onclick=()=>graduationCertificate92(w);
+ if(where==='map'){const mast=detail.querySelector('.mapHead60');if(!mast)return;mast.after(panel);}
+ else if(where==='result'){const victory=detail.querySelector('.victory15');if(victory)victory.after(panel);else detail.prepend(panel);}
+ else detail.append(panel);
+}
+const graduationWorldBefore92=window.world;
+window.world=function(w){graduationWorldBefore92(w);graduationPanel92(w,'map')};
+const graduationCollectionBefore92=collection61;
+collection61=function(w){graduationCollectionBefore92(w);graduationPanel92(w,'collection')};
+const graduationResultBefore92=examResult28;
+examResult28=function(){graduationResultBefore92();const r=exam28;if(r?.finished&&r.pass)graduationPanel92(r.w,'result')};
+document.querySelector('header').childNodes[0].textContent='أكاديمية العباقرة | الإصدار ٩٢ — شهادة الإتمام';
+</script>
+
 </body></html>
